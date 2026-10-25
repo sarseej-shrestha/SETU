@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:e2e": "node scripts/browser-check.mjs",
     "format": "prettier --write src scripts *.json *.ts *.js *.md index.html",
-    "format:check": "prettier --check src scripts *.json *.ts *.js *.md index.html"
+    "format:check": "prettier --check src scripts *.json *.ts *.js *.md index.html",
+    "demo:record": "node scripts/record-demo.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

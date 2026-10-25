@@ -9,3 +9,5 @@ test-results/
 *.tsbuildinfo
 
 .npm-cache/
+demo-assets/.recording/
+demo-assets/.*.pending.mp4
