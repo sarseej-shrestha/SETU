@@ -19,13 +19,11 @@ const s = scenarios[0],
   damaged = stepState(s, 2).statuses;
 const tiny: Scenario = {
   ...s,
-  nodes: s.nodes
-    .slice(0, 3)
-    .map((n, i) => ({
-      ...n,
-      id: String(i),
-      kind: i === 2 ? "hospital" : "community",
-    })),
+  nodes: s.nodes.slice(0, 3).map((n, i) => ({
+    ...n,
+    id: String(i),
+    kind: i === 2 ? "hospital" : "community",
+  })),
   roads: [
     {
       id: "a",
