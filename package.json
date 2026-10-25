@@ -8,23 +8,27 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
-    "test:e2e": "node scripts/browser-check.mjs"
+    "test:e2e": "node scripts/browser-check.mjs",
+    "format": "prettier --write src scripts *.json *.ts *.js *.md index.html",
+    "format:check": "prettier --check src scripts *.json *.ts *.js *.md index.html"
   },
   "dependencies": {
+    "lucide-react": "1.31.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "lucide-react": "1.31.0",
     "recharts": "3.10.1"
   },
   "devDependencies": {
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.3",
-    "vite": "6.2.4",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7",
-    "tailwindcss": "3.4.19",
-    "postcss": "8.5.23",
     "autoprefixer": "10.4.20",
-    "playwright": "1.61.1"
+    "jsdom": "^27.0.1",
+    "playwright": "1.61.1",
+    "postcss": "8.5.23",
+    "prettier": "^3.9.10",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "6.2.4",
+    "vitest": "3.2.7"
   }
 }
