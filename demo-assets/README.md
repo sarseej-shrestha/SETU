@@ -1,43 +1,17 @@
-# Genuine screenshot capture
+# Local demonstration assets
 
-No screenshots were generated in the development session: the execution sandbox denied both local TCP listening (`EPERM`) and Chromium launch (`SIGABRT`). The production build and DOM-based interaction tests passed, but these do not verify browser appearance. No replacement images have been fabricated.
+Run `npm run demo:record` from the repository in a normal macOS Terminal. The workflow rehearses actual controls before recording headless Chromium with a visible pointer and chapter captions. See [the demonstration guide](../DEMO_GUIDE.md) for prerequisites, alternate targets, production-build mode, timing, and verification.
 
-Outside that sandbox, run:
+A successful run saves:
 
-```sh
-npm run dev
-# In another terminal in this project:
-npm run test:e2e
-```
+- `SETU-Nexus-Demo.mp4` — 1920×1080 H.264, 30 FPS, approximately 140 seconds.
+- `SETU-Nexus-Demo.webm` — original browser capture.
+- `SETU-Nexus-Demo-verification.json` — measured media metadata, interaction assertions, cursor coordinates and encoded-frame checks.
+- `01-dashboard.png`, `02-anticipate.png`, `03-respond.png`, `04-recover.png`, `05-results.png` — real viewport screenshots from that recording.
+- `.recording/<timestamp>/frames/` — representative encoded frames for visual review.
 
-With Chromium available, the script captures the running app at 1600×1100:
+`node scripts/browser-check.mjs --bundled` checks the built app, both regions and 1920×1080 / 1440×900 layouts. It saves full-page review captures and `contrast-report.json` under `.qa/`.
 
-1. `01-dashboard.png` — reset Overview.
-2. `02-anticipate.png` — guided Emerging threat.
-3. `03-respond.png` — guided Connectivity analysis.
-4. `04-recover.png` — guided Restoration optimization.
+Generated media and review directories are ignored by Git. Final recording assets are replaced only when all recording checks pass. Failure leaves existing files intact.
 
-To use a different running port, set `SETU_URL`. To use an installed Chromium executable, set `CHROMIUM_PATH`. Otherwise run `npx playwright install chromium` once with network access.
-
-Manual alternative: open the corresponding views, capture the actual application with the macOS screenshot utility, and save with the filenames above. The guide in `DEMO_GUIDE.md` explains the sequence. Use a laptop width of at least 1440 pixels for the recording.
-
-## Automated 105-second video
-
-```sh
-npm run demo:record
-```
-
-This command starts Vite on port 5173, launches a **visible** Chromium window at a 1920×1080 viewport, and rehearses all demonstration interactions before enabling video recording. Do not start a separate server first. If the application is already running, supply its address with `SETU_URL=http://127.0.0.1:5173 npm run demo:record` instead.
-
-The recording uses deliberate pauses across dashboard introduction, geometric flood exposure, simulated closures, community access analysis, a $300k recovery budget, exact optimization and baseline comparison, actual plan application, and the before-and-after chart. Assertions compare visible values against the application’s graph and optimization engines. The video is silent; no narration or claims of predictive ML are added.
-
-When a run succeeds, it writes:
-
-- `SETU-Nexus-Demo.mp4`: H.264, 1920×1080, 90–120 seconds, optimized for playback.
-- `SETU-Nexus-Demo.webm`: the original Playwright recording.
-- `SETU-Nexus-Demo-verification.json`: measured duration, codec, resolution, decoded-frame check and successful workflow steps.
-- `01-dashboard.png`, `02-anticipate.png`, `03-respond.png`, `04-recover.png`, `05-results.png`: genuine 1920×1080 viewport captures.
-
-FFmpeg and FFprobe must be on PATH. The MP4 receives its final filename only after duration/resolution checks and decoding every frame successfully. That validation is not a substitute for a final human visual review before submission.
-
-**Current execution result:** `npm run demo:record` was attempted, but the sandbox rejected TCP listening with `EPERM`. A separate visible Chromium launch also failed with macOS `Permission denied` and `SIGABRT`. The rehearsal, recording, screenshots and media verification have therefore not run successfully. No MP4 or substitute video was created. Run this workflow in an environment that permits local servers and browser launching.
+**This session:** the sandbox denied the local server bind and later headless Chromium launch. No updated video or screenshots were generated. Files already present before this task are preserved, are not evidence for the revised UI, and were additionally copied to `/private/tmp/setu-original-demo/`. Recording duration, visible cursor quality, rendered contrast and new screenshots remain pending a permitted browser run.

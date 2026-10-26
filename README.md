@@ -27,7 +27,7 @@ For browser checks, install Chromium with `npx playwright install chromium` if n
 
 ## Demonstrate
 
-Click **Run Disaster Simulation** and advance through eight steps. Previous and step indicators permit rehearsal. Reset restores normal conditions and the original $300k planning budget. The demo advances manually, allowing a 90-second narration without timer surprises. See [DEMO_GUIDE.md](DEMO_GUIDE.md).
+Click **Run Disaster Simulation** and advance through eight steps. Previous and step indicators permit rehearsal. Reset restores normal conditions and the original $300k planning budget. The demo advances manually, allowing narration at your own pace. See [DEMO_GUIDE.md](DEMO_GUIDE.md).
 
 - **Overview:** calculated metrics, interactive network, recovery chart and JSON report export.
 - **Anticipate:** adjust flood severity; geometric intersection calculates exposed roads and bridges.
@@ -45,8 +45,12 @@ The JSON export contains current infrastructure status, computed metrics, incide
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the objective function and algorithms and [LIMITATIONS.md](LIMITATIONS.md) for assumptions and planned capabilities. Genuine running-app screenshots can be generated into `demo-assets/` with the browser check. See its README for capture instructions and the current verification limit.
 
-## Verification in the development environment
+## Readability and demonstration verification
 
-`npm install` completed successfully, all 34 analytical and rendered-application tests passed, and the TypeScript/production build passed. The DOM interaction tests cover all eight guided steps, both regional scenarios, status changes, incident evidence, reset, and repair budget consumption. The default optimizer restores all 10 communities for $240k within a $300k budget.
+The dashboard uses shared semantic text, surface, status, control-border and focus tokens. Small dashboard labels are at least 11px; main controls and planner text increase to 12px on desktop. Closed, uncertain and exposed roads use distinct line patterns; status controls expose their selected state, community names are keyboard-operable, and the budget field has a visible focus indicator.
 
-The execution sandbox denied local TCP listening (`EPERM` on port 5173) and Chromium launch (`SIGABRT`). Consequently no running local URL, real-browser layout, browser-based offline workflow, or screenshots could be verified in that environment. `http://127.0.0.1:5173` is the configured startup target, not a verified running endpoint. Start the server in a normal terminal and run the included browser check before recording. All essential runtime data and assets are bundled; full browser offline verification remains pending.
+The recording workflow uses headless Chromium, a recording-only pointer overlay, and reserved chapter captions. It rehearses actual bridge closures, hospital routes, incident evidence, two budget-constrained optimizations, baseline comparison and applied restoration. See [DEMO_GUIDE.md](DEMO_GUIDE.md) for commands and outputs.
+
+Unit/DOM tests cover analytical results, the guided lifecycle, manual closure/route consequences, budget comparisons, cursor events, missing-control failures and WCAG palette calculations. The TypeScript/production build is also checked. Browser QA adds rendered contrast and screenshots at 1920×1080 and 1440×900 for every module and both regional scenarios.
+
+The restricted environment denied TCP listening (`EPERM`) and headless Chromium launch (`SIGABRT` / process permission errors) in this change session. New browser screenshots, rendered contrast checks, recording rehearsal and MP4 verification remain pending a permitted Terminal run. Existing untracked media predates the changes and was preserved; its presence does not validate this revision.

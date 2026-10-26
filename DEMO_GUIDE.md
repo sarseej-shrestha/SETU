@@ -1,20 +1,65 @@
-# 90-second SETU demonstration
+# SETU demonstration
 
-Start the local server, choose Louisiana, use a 1440×1000 or larger browser window, and reset the scenario. Hide unrelated windows. The demo is manual: pause narration at any point without racing a timer. Recording requires no external map connection.
+The recorded walkthrough follows **before → during → after** using the real Louisiana application. It targets approximately 140 seconds, with most time devoted to recovery. It is silent and uses chapter captions; all data remains labeled synthetic.
 
-| Time    | Action                                                                         | Narration                                                                                                                                                                                                  |
-| ------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0–10 s  | Click **Run Disaster Simulation**. Step 1.                                     | “SETU means bridge. We connect disaster awareness with infrastructure recovery, starting here in an illustrative Hammond-area network.”                                                                    |
-| 10–20 s | Next: Emerging threat.                                                         | “A simulated flood corridor expands across the network. Spatial intersection identifies exposed connections. This is an exercise, not a verified flood forecast.”                                          |
-| 20–30 s | Next: Disaster impact.                                                         | “Six exercise disruptions close roads and bridges. SETU removes these connections from the usable graph.”                                                                                                  |
-| 30–42 s | Next: Connectivity analysis. Point to changed metrics and community matrix.    | “The engine recalculates which communities can reach hospitals and shelters. Uncertain roads never count as confirmed access.”                                                                             |
-| 42–52 s | Next: Resource constraints.                                                    | “Recovery resources are limited to $300,000. Different repairs restore different service access, and combinations matter.”                                                                                 |
-| 52–67 s | Next: Restoration optimization. Show recommended plan and severity comparison. | “Exact search evaluates affordable repair combinations. It maximizes population access and community reconnection, then compares against a damage-severity baseline.”                                      |
-| 67–78 s | Next: Recovery.                                                                | “The calculated plan reopens selected connections. The same graph engine recomputes community and essential-service access.”                                                                               |
-| 78–90 s | Next: Results. Point to impact chart.                                          | “SETU makes recovery tradeoffs visible. The same engine powers a Nepal-inspired scenario. Today’s prototype uses clearly labeled synthetic data; verified networks and predictive models are future work.” |
+| Time      | Visible operation and consequence                                                                                                                                                                          |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0–10 s    | SETU — Predict. Protect. Recover. Normal dashboard, Louisiana context, ten communities with both essential services.                                                                                       |
+| 10–25 s   | Anticipate: increase flood severity from 5% to 100%. Check that geometric exposure increases without automatically closing roads.                                                                          |
+| 25–47 s   | Respond: apply six predefined impact closures. Inspect North river bridge, reopen it and calculate its hospital route. Close it manually; verify the route becomes unreachable and service coverage falls. |
+| 47–64 s   | Record a simulated incident with evidence. Inspect the ten-community access matrix; validate medical and shelter access independently.                                                                     |
+| 64–85 s   | Recover: review all six repair candidates. Set $150k, run exact optimization, and examine the baseline comparison.                                                                                         |
+| 85–103 s  | Increase to $300k and rerun. Inspect recommended repairs, cost, budget remaining, and severity-first baseline.                                                                                             |
+| 103–116 s | Apply the recommended combination. Verify actual graph improvement and $60k remaining. Some closed infrastructure remains; full service access does not require every road to reopen.                      |
+| 116–140 s | Overview: compare calculated exercise checkpoints. Return to the restored dashboard and clean SETU closing caption.                                                                                        |
 
-Use Previous or the eight progress indicators to rehearse any step. Finish & reset clears the exercise. The full guided plan is applied by step 7; do not separately press Apply recommended plan during this sequence. In free exploration, that button applies repairs and reduces the remaining budget.
+Captions occupy a reserved strip above the app. A pale pointer follows actual browser mouse coordinates, eases into controls, hovers, and pulses on real pointerdown events. It is injected only into rehearsal/recording pages. Missing controls and mismatched graph results fail the run.
 
-For interactive questions, close the guide and use Respond to select a bridge, change its status and calculate a route. Use Recover to compare $150k, $300k and $500k budgets. Record an exercise incident with an evidence note. Export the current report if needed. A browser refresh resets the session.
+## Record from macOS Terminal
 
-The screenshot automation generates `demo-assets/01-dashboard.png`, `02-anticipate.png`, `03-respond.png` and `04-recover.png` directly from the running application. If Chromium is unavailable, visit Overview after reset, Anticipate at step 2, Respond at step 4, and Recover at step 6, and capture those views manually. Never substitute illustrated or fabricated screenshots.
+Install dependencies and Chromium once if needed. FFmpeg and FFprobe must be on PATH.
+
+```sh
+cd /Users/userselu/Downloads/SETU/setu-prototype
+npm install
+npx playwright install chromium
+npm run demo:record
+```
+
+The recorder checks the default server and reuses it if it identifies as SETU; otherwise it starts Vite once. `SETU_URL=http://127.0.0.1:5174 npm run demo:record` targets another running instance. An unavailable explicit URL fails rather than starting an unrelated server. `CHROMIUM_PATH` selects a browser executable; headless Chromium is always used.
+
+For a production-build capture without TCP listening:
+
+```sh
+npm run build
+SETU_BUNDLED=1 npm run demo:record
+```
+
+This mode fulfills Chromium requests with the unchanged `dist/` files. It runs the same React UI, data, graph calculations, and controls. It still requires permission to launch Chromium.
+
+Rehearse without recording:
+
+```sh
+SETU_BUNDLED=1 npm run demo:record -- --rehearse
+```
+
+Run the complete browser smoke test, 1920×1080 and 1440×900 visual captures, rendered text contrast checks, both regional scenarios, and recording rehearsal:
+
+```sh
+npm run build
+node scripts/browser-check.mjs --bundled
+```
+
+Without `--bundled`, `npm run test:e2e` uses or starts the local server. Browser QA captures go to `demo-assets/.qa/`, separate from final recording screenshots.
+
+## Outputs and review
+
+Final assets are promoted from a staging directory only after successful rehearsal, recording assertions, H.264 conversion, resolution/duration/30 FPS validation, full-frame decoding, and encoded cursor-region pixel checks. The recorder extracts checkpoint frames for visual review; their locations are stored in `SETU-Nexus-Demo-verification.json`. Review those frames and the complete MP4 before competition submission. Automated contrast checks cover rendered text, input values and placeholders; translucent SVG flood backing uses a conservative reference color. They do not replace visual review or a complete accessibility certification.
+
+Outputs: `demo-assets/SETU-Nexus-Demo.mp4`, source WebM, verification JSON, and `01-dashboard.png` through `05-results.png`. Media is ignored by Git. Failures retain staging diagnostics and leave existing final outputs untouched; an old MP4 or verification file does not prove that the latest run succeeded.
+
+The interactive eight-step **Run Disaster Simulation** remains available independently. Previous and progress controls reconstruct exercise snapshots. Free exploration demonstrates manual status changes, routes, incidents, and resource decisions; navigating the eight steps deliberately reconstructs their predefined state.
+
+## Current verification limit
+
+In this change session, TCP binding failed with `EPERM`, and the headless recording and browser audit were denied Chromium launch (`SIGABRT` / process permission errors). The browser rehearsal, new screenshots, and new MP4 were therefore **not produced or verified**. Existing untracked media predates these changes and was preserved, with an additional backup at `/private/tmp/setu-original-demo/`. Use the Terminal commands above to complete rendered QA and capture. Unit/DOM tests and the production build can run within the restricted environment.

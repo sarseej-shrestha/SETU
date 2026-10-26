@@ -11,3 +11,10 @@ test-results/
 .npm-cache/
 demo-assets/.recording/
 demo-assets/.*.pending.mp4
+
+# Locally generated demonstration media and review artifacts
+demo-assets/*.png
+demo-assets/*.mp4
+demo-assets/*.webm
+demo-assets/*verification.json
+demo-assets/.qa/
