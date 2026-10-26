@@ -170,4 +170,57 @@ describe("Rendered application consistency", () => {
       `${analyze(scenarios[0], stepState(scenarios[0], 2).statuses).coverage}%`,
     );
   });
+  it("manually closes a bridge and recalculates its hospital route", async () => {
+    await click("Run Disaster Simulation");
+    await click("Step 4: Connectivity analysis");
+    await click("operational");
+    const reopened = analyze(scenarios[0], {
+      ...stepState(scenarios[0], 2).statuses,
+      r12: "operational",
+    });
+    expect(metric("Essential-service access")).toBe(`${reopened.coverage}%`);
+    await click("Calculate route");
+    expect(container.querySelector(".route-result")?.textContent).toContain(
+      "simulated min",
+    );
+    await click("closed");
+    expect(container.querySelector(".route-result")?.textContent).toContain(
+      "No confirmed route",
+    );
+    expect(metric("Essential-service access")).toBe(
+      `${analyze(scenarios[0], stepState(scenarios[0], 2).statuses).coverage}%`,
+    );
+    expect(button("closed").getAttribute("aria-pressed")).toBe("true");
+  });
+  it("compares two genuine budget plans before applying a repair combination", async () => {
+    await click("Run Disaster Simulation");
+    await click("Step 5: Resource constraints");
+    const damaged = stepState(scenarios[0], 2).statuses;
+    for (const budget of [150, 300]) {
+      await click(`$${budget}k`);
+      expect(container.querySelector(".optimization-result")).toBeNull();
+      await click("Optimize restoration");
+      const plan = optimize(scenarios[0], damaged, budget);
+      expect(
+        container.querySelector(".optimization-result h3")?.textContent,
+      ).toBe(`Restore ${plan.best.reconnected} communities`);
+      expect(
+        [...container.querySelectorAll(".repair-row strong")].map(
+          (el) => el.textContent,
+        ),
+      ).toEqual(
+        plan.best.ids.map(
+          (id) => scenarios[0].roads.find((r) => r.id === id)!.name,
+        ),
+      );
+      expect(container.querySelector(".comparison")?.textContent).toContain(
+        `+${plan.baseline.reconnected} communities`,
+      );
+    }
+    await click("Apply recommended plan");
+    expect(metric("Essential-service access")).toBe("100%");
+    expect((container.querySelector("#budget") as HTMLInputElement).value).toBe(
+      "60",
+    );
+  });
 });

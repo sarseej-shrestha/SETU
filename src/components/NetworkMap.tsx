@@ -38,7 +38,7 @@ export default function NetworkMap({
         className="network-map"
         viewBox={`${500 - 500 / zoom} ${325 - 325 / zoom} ${1000 / zoom} ${650 / zoom}`}
         aria-label="Interactive synthetic infrastructure map"
-        role="img"
+        role="group"
       >
         <defs>
           <pattern
@@ -114,20 +114,21 @@ export default function NetworkMap({
             b = s.nodes.find((n) => n.id === r.to)!.xy,
             state = statuses[r.id] ?? "operational",
             color = route.includes(r.id)
-              ? "#a4f5de"
+              ? "var(--focus)"
               : state === "closed"
-                ? "#fa786c"
+                ? "var(--danger)"
                 : state === "uncertain"
-                  ? "#efc66b"
+                  ? "var(--warning)"
                   : exposed.includes(r.id)
-                    ? "#d6b56e"
-                    : "#63776f";
+                    ? "var(--warning)"
+                    : "var(--road)";
           return (
             <g
               key={r.id}
               role="button"
               tabIndex={0}
               aria-label={`Select ${r.name}`}
+              aria-description={`${state}${exposed.includes(r.id) ? ", flood exposed" : ""}`}
               onClick={() => onSelect(r.id)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -163,7 +164,15 @@ export default function NetworkMap({
                 y2={b[1]}
                 stroke={color}
                 strokeWidth={route.includes(r.id) ? 5 : 3}
-                strokeDasharray={state === "operational" ? undefined : "8 5"}
+                strokeDasharray={
+                  state === "closed"
+                    ? "8 5"
+                    : state === "uncertain"
+                      ? "2 5"
+                      : exposed.includes(r.id)
+                        ? "12 3"
+                        : undefined
+                }
               />
               <line
                 x1={a[0]}
@@ -207,12 +216,12 @@ export default function NetworkMap({
           const cut = access && !access.hospital && !access.shelter;
           const color =
             n.kind === "hospital"
-              ? "#7bbcff"
+              ? "var(--medical)"
               : n.kind === "shelter"
-                ? "#c1a1ed"
+                ? "var(--shelter)"
                 : cut
-                  ? "#fa786c"
-                  : "#70d6b3";
+                  ? "var(--danger)"
+                  : "var(--accent)";
           return (
             <g
               key={n.id}
@@ -221,7 +230,10 @@ export default function NetworkMap({
               aria-label={`Inspect ${n.name}`}
               onClick={() => onNode(n.id)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") onNode(n.id);
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onNode(n.id);
+                }
               }}
               className="node"
             >
@@ -252,14 +264,20 @@ export default function NetworkMap({
                   {n.kind === "hospital" ? "+" : "⌂"}
                 </text>
               )}
-              <text x={n.xy[0] + 15} y={n.xy[1] - 14} className="place-label">
+              <text
+                x={n.xy[0] > 740 ? n.xy[0] - 15 : n.xy[0] + 15}
+                y={n.xy[1] - 14}
+                textAnchor={n.xy[0] > 740 ? "end" : "start"}
+                className="place-label"
+              >
                 {n.name}
               </text>
               {cut && (
                 <text
-                  x={n.xy[0] + 15}
+                  x={n.xy[0] > 740 ? n.xy[0] - 15 : n.xy[0] + 15}
+                  textAnchor={n.xy[0] > 740 ? "end" : "start"}
                   y={n.xy[1] + 2}
-                  fill="#fa786c"
+                  fill="var(--danger)"
                   fontSize="10"
                 >
                   NO CONFIRMED SERVICE ACCESS

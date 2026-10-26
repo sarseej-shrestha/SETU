@@ -211,6 +211,7 @@ export default function App() {
               <button
                 key={p}
                 aria-label={p}
+                aria-current={page === p ? "page" : undefined}
                 className={page === p ? "nav active" : "nav"}
                 onClick={() => setPage(p)}
               >
@@ -322,7 +323,7 @@ export default function App() {
               </div>
               <div className="demo-description">
                 <span className="eyebrow">
-                  GUIDED DISASTER LIFECYCLE · 90 SECOND DEMO
+                  GUIDED DISASTER LIFECYCLE · EXPLORE AT YOUR PACE
                 </span>
                 <h3>{stepNames[demo]}</h3>
                 <p>{stepCopy[demo]}</p>
@@ -548,29 +549,38 @@ export default function App() {
                             ]}
                             margin={{ top: 12, right: 20, left: 0, bottom: 0 }}
                           >
-                            <CartesianGrid vertical={false} stroke="#26332f" />
+                            <CartesianGrid
+                              vertical={false}
+                              stroke="var(--border-subtle)"
+                            />
                             <XAxis
                               dataKey="name"
-                              tick={{ fill: "#9eafa9", fontSize: 11 }}
+                              tick={{
+                                fill: "var(--text-secondary)",
+                                fontSize: 12,
+                              }}
                               axisLine={false}
                               tickLine={false}
                             />
                             <YAxis
-                              tick={{ fill: "#7f948a", fontSize: 10 }}
+                              tick={{
+                                fill: "var(--text-secondary)",
+                                fontSize: 11,
+                              }}
                               axisLine={false}
                               tickLine={false}
                               width={45}
                             />
                             <Tooltip
                               contentStyle={{
-                                background: "#18251f",
-                                border: "1px solid #3c5248",
-                                color: "#eee",
+                                background: "var(--surface)",
+                                border: "1px solid var(--border)",
+                                color: "var(--text-primary)",
                               }}
                             />
                             <Bar
                               dataKey="residents"
-                              fill="#65cfa7"
+                              fill="var(--accent)"
                               radius={[4, 4, 0, 0]}
                               maxBarSize={80}
                             />
@@ -608,7 +618,17 @@ export default function App() {
                                 setRouteOn(true);
                               }}
                             >
-                              <td>{n.name}</td>
+                              <td>
+                                <button
+                                  className="community-button"
+                                  onClick={() => {
+                                    setNode(n.id);
+                                    setRouteOn(true);
+                                  }}
+                                >
+                                  {n.name}
+                                </button>
+                              </td>
                               <td>{n.population.toLocaleString()}</td>
                               <td
                                 className={
@@ -760,6 +780,9 @@ export default function App() {
                         ).map((state) => (
                           <button
                             key={state}
+                            aria-pressed={
+                              (statuses[selected] ?? "operational") === state
+                            }
                             className={
                               (statuses[selected] ?? "operational") === state
                                 ? `selected ${state}`
