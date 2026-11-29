@@ -1,0 +1,394 @@
+{
+  "nodes": [
+    {
+      "id": "SETU-000",
+      "type": "file",
+      "file": "05-Tasks/SETU-000.md",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-001",
+      "type": "file",
+      "file": "05-Tasks/SETU-001.md",
+      "x": 0,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-002",
+      "type": "file",
+      "file": "05-Tasks/SETU-002.md",
+      "x": 0,
+      "y": 440,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-003",
+      "type": "file",
+      "file": "05-Tasks/SETU-003.md",
+      "x": 0,
+      "y": 660,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-004",
+      "type": "file",
+      "file": "05-Tasks/SETU-004.md",
+      "x": 420,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-005",
+      "type": "file",
+      "file": "05-Tasks/SETU-005.md",
+      "x": 420,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-006",
+      "type": "file",
+      "file": "05-Tasks/SETU-006.md",
+      "x": 420,
+      "y": 440,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-007",
+      "type": "file",
+      "file": "05-Tasks/SETU-007.md",
+      "x": 420,
+      "y": 660,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-008",
+      "type": "file",
+      "file": "05-Tasks/SETU-008.md",
+      "x": 840,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-009",
+      "type": "file",
+      "file": "05-Tasks/SETU-009.md",
+      "x": 840,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-010",
+      "type": "file",
+      "file": "05-Tasks/SETU-010.md",
+      "x": 840,
+      "y": 440,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-011",
+      "type": "file",
+      "file": "05-Tasks/SETU-011.md",
+      "x": 840,
+      "y": 660,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-012",
+      "type": "file",
+      "file": "05-Tasks/SETU-012.md",
+      "x": 1260,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-013",
+      "type": "file",
+      "file": "05-Tasks/SETU-013.md",
+      "x": 1260,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-014",
+      "type": "file",
+      "file": "05-Tasks/SETU-014.md",
+      "x": 1260,
+      "y": 440,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-015",
+      "type": "file",
+      "file": "05-Tasks/SETU-015.md",
+      "x": 1260,
+      "y": 660,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-016",
+      "type": "file",
+      "file": "05-Tasks/SETU-016.md",
+      "x": 1680,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-017",
+      "type": "file",
+      "file": "05-Tasks/SETU-017.md",
+      "x": 1680,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-018",
+      "type": "file",
+      "file": "05-Tasks/SETU-018.md",
+      "x": 1680,
+      "y": 440,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-019",
+      "type": "file",
+      "file": "05-Tasks/SETU-019.md",
+      "x": 1680,
+      "y": 660,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-020",
+      "type": "file",
+      "file": "05-Tasks/SETU-020.md",
+      "x": 2100,
+      "y": 0,
+      "width": 320,
+      "height": 150
+    },
+    {
+      "id": "SETU-021",
+      "type": "file",
+      "file": "05-Tasks/SETU-021.md",
+      "x": 2100,
+      "y": 220,
+      "width": 320,
+      "height": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "SETU-000-SETU-001",
+      "fromNode": "SETU-000",
+      "toNode": "SETU-001"
+    },
+    {
+      "id": "SETU-001-SETU-002",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-002"
+    },
+    {
+      "id": "SETU-001-SETU-003",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-003"
+    },
+    {
+      "id": "SETU-002-SETU-003",
+      "fromNode": "SETU-002",
+      "toNode": "SETU-003"
+    },
+    {
+      "id": "SETU-001-SETU-004",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-004"
+    },
+    {
+      "id": "SETU-002-SETU-004",
+      "fromNode": "SETU-002",
+      "toNode": "SETU-004"
+    },
+    {
+      "id": "SETU-003-SETU-005",
+      "fromNode": "SETU-003",
+      "toNode": "SETU-005"
+    },
+    {
+      "id": "SETU-004-SETU-005",
+      "fromNode": "SETU-004",
+      "toNode": "SETU-005"
+    },
+    {
+      "id": "SETU-005-SETU-006",
+      "fromNode": "SETU-005",
+      "toNode": "SETU-006"
+    },
+    {
+      "id": "SETU-006-SETU-007",
+      "fromNode": "SETU-006",
+      "toNode": "SETU-007"
+    },
+    {
+      "id": "SETU-002-SETU-007",
+      "fromNode": "SETU-002",
+      "toNode": "SETU-007"
+    },
+    {
+      "id": "SETU-001-SETU-008",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-008"
+    },
+    {
+      "id": "SETU-001-SETU-009",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-009"
+    },
+    {
+      "id": "SETU-008-SETU-009",
+      "fromNode": "SETU-008",
+      "toNode": "SETU-009"
+    },
+    {
+      "id": "SETU-001-SETU-010",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-010"
+    },
+    {
+      "id": "SETU-004-SETU-010",
+      "fromNode": "SETU-004",
+      "toNode": "SETU-010"
+    },
+    {
+      "id": "SETU-001-SETU-011",
+      "fromNode": "SETU-001",
+      "toNode": "SETU-011"
+    },
+    {
+      "id": "SETU-011-SETU-012",
+      "fromNode": "SETU-011",
+      "toNode": "SETU-012"
+    },
+    {
+      "id": "SETU-007-SETU-012",
+      "fromNode": "SETU-007",
+      "toNode": "SETU-012"
+    },
+    {
+      "id": "SETU-011-SETU-013",
+      "fromNode": "SETU-011",
+      "toNode": "SETU-013"
+    },
+    {
+      "id": "SETU-007-SETU-014",
+      "fromNode": "SETU-007",
+      "toNode": "SETU-014"
+    },
+    {
+      "id": "SETU-010-SETU-014",
+      "fromNode": "SETU-010",
+      "toNode": "SETU-014"
+    },
+    {
+      "id": "SETU-012-SETU-014",
+      "fromNode": "SETU-012",
+      "toNode": "SETU-014"
+    },
+    {
+      "id": "SETU-013-SETU-014",
+      "fromNode": "SETU-013",
+      "toNode": "SETU-014"
+    },
+    {
+      "id": "SETU-014-SETU-015",
+      "fromNode": "SETU-014",
+      "toNode": "SETU-015"
+    },
+    {
+      "id": "SETU-007-SETU-016",
+      "fromNode": "SETU-007",
+      "toNode": "SETU-016"
+    },
+    {
+      "id": "SETU-010-SETU-016",
+      "fromNode": "SETU-010",
+      "toNode": "SETU-016"
+    },
+    {
+      "id": "SETU-015-SETU-017",
+      "fromNode": "SETU-015",
+      "toNode": "SETU-017"
+    },
+    {
+      "id": "SETU-012-SETU-018",
+      "fromNode": "SETU-012",
+      "toNode": "SETU-018"
+    },
+    {
+      "id": "SETU-013-SETU-018",
+      "fromNode": "SETU-013",
+      "toNode": "SETU-018"
+    },
+    {
+      "id": "SETU-014-SETU-018",
+      "fromNode": "SETU-014",
+      "toNode": "SETU-018"
+    },
+    {
+      "id": "SETU-015-SETU-019",
+      "fromNode": "SETU-015",
+      "toNode": "SETU-019"
+    },
+    {
+      "id": "SETU-016-SETU-019",
+      "fromNode": "SETU-016",
+      "toNode": "SETU-019"
+    },
+    {
+      "id": "SETU-018-SETU-019",
+      "fromNode": "SETU-018",
+      "toNode": "SETU-019"
+    },
+    {
+      "id": "SETU-020-SETU-019",
+      "fromNode": "SETU-020",
+      "toNode": "SETU-019"
+    },
+    {
+      "id": "SETU-012-SETU-020",
+      "fromNode": "SETU-012",
+      "toNode": "SETU-020"
+    },
+    {
+      "id": "SETU-013-SETU-020",
+      "fromNode": "SETU-013",
+      "toNode": "SETU-020"
+    },
+    {
+      "id": "SETU-019-SETU-021",
+      "fromNode": "SETU-019",
+      "toNode": "SETU-021"
+    }
+  ]
+}
