@@ -1,6 +1,6 @@
 ---
 id: SETU-004
-status: in_progress
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-001", "SETU-002"]
 branch: feat/s04-timed-graph
 target: 2026-12-05
-commits: []
-evidence: []
+commits: ["616ac9c"]
+evidence: ["Integration suite passed 25 checks covering safe waiting, traversal overlap, modes and connectivity."]
 ---
 # SETU-004 · Timed regional graph
 
@@ -20,9 +20,9 @@ Reject partial traversal across closures and verify mode, direction and safe wai
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected timed regional graph modules.
-- [ ] Reject partial traversal across closures and verify mode, direction and safe waiting.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected timed regional graph modules.
+- [x] Reject partial traversal across closures and verify mode, direction and safe waiting.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
