@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { createServer } from "vite";
+import { build, preview } from "vite";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "playwright";
 
 const config = JSON.parse(
@@ -80,14 +83,12 @@ assert.equal(
 );
 assert.equal(
   (
-    await admin
-      .from("resources")
-      .insert({
-        organization_id: b.org,
-        incident_id: first.data.id,
-        id: randomUUID(),
-        record: {},
-      })
+    await admin.from("resources").insert({
+      organization_id: b.org,
+      incident_id: first.data.id,
+      id: randomUUID(),
+      record: {},
+    })
   ).error.code,
   "23503",
 );
@@ -101,7 +102,9 @@ assert.equal(
   "42501",
 );
 
-const server = await createServer({
+const outDir = await mkdtemp(join(tmpdir(), "setu-offline-"));
+await build({
+  build: { outDir },
   define: {
     "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(config.API_URL),
     "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
@@ -110,7 +113,10 @@ const server = await createServer({
   },
   server: { host: "127.0.0.1", port: 0 },
 });
-await server.listen();
+const server = await preview({
+  build: { outDir },
+  preview: { host: "127.0.0.1", port: 0 },
+});
 try {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH,
@@ -124,12 +130,115 @@ try {
       await page.getByRole("button", { name: "Sign in" }).click();
     }
     await login(a);
-    await page.getByText("District exercise", { exact: true }).waitFor();
+    await page
+      .locator("li strong")
+      .getByText("District exercise", { exact: true })
+      .waitFor();
     await page.getByLabel("Title").fill("Browser incident");
     await page.getByRole("button", { name: "Create incident" }).click();
-    await page.getByText("Browser incident", { exact: true }).waitFor();
+    await page
+      .locator("li strong")
+      .getByText("Browser incident", { exact: true })
+      .waitFor();
     await page.reload();
-    await page.getByText("Browser incident", { exact: true }).waitFor();
+    await page
+      .locator("li strong")
+      .getByText("Browser incident", { exact: true })
+      .waitFor();
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await page
+      .getByLabel("Field observation")
+      .fill("Draft before disconnection");
+    await page.context().setOffline(true);
+    await page.reload();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("textarea")?.value ===
+        "Draft before disconnection",
+    );
+    await page
+      .getByLabel("Field observation")
+      .fill("Offline bridge inspection");
+    await page.getByRole("button", { name: "Queue report" }).click();
+    await page.getByText("queued", { exact: true }).waitFor();
+    await page.reload();
+    await page.getByText("queued", { exact: true }).waitFor();
+    await page.context().setOffline(false);
+    await page.getByRole("button", { name: "Synchronize now" }).click();
+    await page.getByText("accepted", { exact: true }).waitFor();
+    const reports = ok(
+      await a.client
+        .from("field_reports")
+        .select("description")
+        .eq("description", "Offline bridge inspection"),
+    );
+    assert.equal(reports.length, 1);
+    const saved = await page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const r = indexedDB.open("setu-field-v1");
+          r.onsuccess = () => {
+            const rows = r.result
+              .transaction("outbox")
+              .objectStore("outbox")
+              .getAll();
+            rows.onsuccess = () => {
+              resolve(rows.result[0]);
+              r.result.close();
+            };
+            rows.onerror = () => reject(rows.error);
+          };
+        }),
+    );
+    assert.deepEqual(
+      ok(await a.client.rpc("submit_report", saved.payload)),
+      saved.receipt,
+    );
+    assert.match(
+      (
+        await a.client.rpc("submit_report", {
+          ...saved.payload,
+          description: "changed",
+        })
+      ).error.message,
+      /payload_mismatch/,
+    );
+    await page.context().setOffline(true);
+    await page
+      .getByLabel("Field observation")
+      .fill("Awaiting membership verification");
+    await page.getByRole("button", { name: "Queue report" }).click();
+    await page.getByText("queued", { exact: true }).waitFor();
+    ok(await admin.from("memberships").delete().eq("organization_id", a.org));
+    await page.context().setOffline(false);
+    await page.getByRole("button", { name: "Synchronize now" }).click();
+    await page
+      .getByText(/Organization membership could not be verified/)
+      .waitFor();
+    assert.equal(
+      ok(
+        await admin
+          .from("field_reports")
+          .select("id")
+          .eq("organization_id", a.org),
+      ).length,
+      1,
+    );
+    const requests = await page.evaluate(async () => {
+      const keys = await caches.keys();
+      return (
+        await Promise.all(
+          keys.map(async (k) =>
+            (await (await caches.open(k)).keys()).map((r) => r.url),
+          ),
+        )
+      ).flat();
+    });
+    assert.ok(
+      requests.every((u) => new URL(u).origin === new URL(page.url()).origin),
+    );
     await page.getByRole("button", { name: "Sign out" }).click();
     await login(b);
     await page.getByText("No incidents in this organization.").waitFor();
@@ -143,7 +252,8 @@ try {
   }
 } finally {
   await server.close();
+  await rm(outDir, { recursive: true, force: true });
 }
 console.log(
-  "Verified two Supabase accounts, RLS, tenant FK, role denial, concurrent idempotency, payload conflict and browser persistence across reload and account switch.",
+  "Verified two Supabase accounts, RLS, tenant FK, role denial, concurrent idempotency, payload conflict and production service-worker offline reload, draft recovery, queued report replay, single server receipt and account switch.",
 );

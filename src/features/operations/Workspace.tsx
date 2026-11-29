@@ -1,5 +1,7 @@
+import Field from "./Field";
+import { cacheSnapshot, snapshot } from "./offline";
 import SourceWatch from "./SourceWatch";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   createClient,
   type Session,
@@ -17,14 +19,22 @@ function IncidentList({
   db,
   org,
   role,
+  user,
 }: {
   db: SupabaseClient;
   org: string;
   role: string;
+  user: string;
 }) {
   const [rows, setRows] = useState<Incident[]>([]);
   const [message, setMessage] = useState("Loading incidents…");
   const [refresh, setRefresh] = useState(0);
+  const [selected, setSelected] = useState("");
+  const chosen = rows.find((r) => r.id === selected) ?? rows[0];
+  const scope = useMemo(
+    () => (chosen ? { user, org, incident: chosen.id } : null),
+    [user, org, chosen?.id],
+  );
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState({
     title: "",
@@ -35,6 +45,19 @@ function IncidentList({
   useEffect(() => {
     let current = true;
     async function load() {
+      const key = JSON.stringify([user, org, "incidents"]);
+      if (!navigator.onLine) {
+        const saved = await snapshot<Incident[]>(key);
+        if (current) {
+          setRows(saved?.data ?? []);
+          setMessage(
+            saved
+              ? "Offline snapshot · " + saved.saved
+              : "No downloaded incident snapshot.",
+          );
+        }
+        return;
+      }
       const { data, error } = await db
         .from("incidents")
         .select("id,organization_id,title,timezone,revision,mode")
@@ -59,6 +82,8 @@ function IncidentList({
             throw new Error("Unexpected incident response");
           return record;
         });
+        await cacheSnapshot(key, items);
+        if (!current) return;
         setRows(items);
         setMessage(items.length ? "" : "No incidents in this organization.");
       } catch {
@@ -69,7 +94,7 @@ function IncidentList({
     return () => {
       current = false;
     };
-  }, [db, org, refresh]);
+  }, [db, org, refresh, user]);
   async function save(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
@@ -97,6 +122,31 @@ function IncidentList({
           </li>
         ))}
       </ul>
+      {chosen && scope && (
+        <>
+          <label>
+            Active incident
+            <select
+              value={chosen.id}
+              onChange={(e) => setSelected(e.target.value)}
+            >
+              {rows.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          {role !== "viewer" && (
+            <Field
+              coordinator={role === "coordinator"}
+              key={chosen.id}
+              db={db}
+              scope={scope}
+            />
+          )}
+        </>
+      )}
       {role === "coordinator" && (
         <form onSubmit={save}>
           <fieldset disabled={saving}>
@@ -163,6 +213,23 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
   const [message, setMessage] = useState("Loading memberships…");
   useEffect(() => {
     let active = true;
+    const key = JSON.stringify([user, "memberships"]);
+    if (!navigator.onLine) {
+      void snapshot<typeof memberships>(key).then((saved) => {
+        if (active) {
+          setMemberships(saved?.data ?? []);
+          setSelected(saved?.data[0]?.organization_id ?? "");
+          setMessage(
+            saved
+              ? "Offline membership snapshot · " + saved.saved
+              : "No downloaded memberships.",
+          );
+        }
+      });
+      return () => {
+        active = false;
+      };
+    }
     void db
       .from("memberships")
       .select("organization_id,role,organizations(name)")
@@ -171,6 +238,7 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
       .overrideTypes<typeof memberships, { merge: false }>()
       .then(({ data, error }) => {
         if (!active) return;
+        if (!error) void cacheSnapshot(key, data ?? []);
         setMemberships(data ?? []);
         setSelected(data?.[0]?.organization_id ?? "");
         setMessage(
@@ -208,6 +276,7 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
       {selected && (
         <IncidentList
           key={selected}
+          user={user}
           db={db}
           org={selected}
           role={memberships.find((m) => m.organization_id === selected)!.role}

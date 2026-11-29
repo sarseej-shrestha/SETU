@@ -13,3 +13,5 @@ At 78da8da, a layout probe found the document settled at 390 px, and Chromium re
 Three provider GET requests succeeded. See [[01-Source-Register]] for response identities. No founder hours were reported. Next action for calendar reconciliation is to record each founder's available hours for the two release windows.
 
 November 29. SETU-001 integrated at 64a890c. npm run contracts:check, npm run typecheck, npm test (50), npm run build, Python evaluation (14) and vault checks exited 0. The application still needs durable incident state.
+
+November 29 implementation. SETU-002 through 012 implementation SHAs are recorded on their task cards. The Python evaluation suite reached 39 passing checks. Real historical source data and exercise planning outputs remain distinct. The CLI permits frozen replay. Local Supabase integration exercised two accounts, RLS, racing approvals, stale lease owners and stock consumption. Production Chromium now runs the offline lifecycle via supabase/tests/tenant-workflow.mjs. No founder time was charged or estimated as actual. No hosted services changed.
