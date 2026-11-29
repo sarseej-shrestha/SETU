@@ -1,0 +1,61 @@
+{
+  "scene": "ENSEMBLE_FLOOD_20240227T000235_VV_NA020M_E087N024T3",
+  "source": "Copernicus Emergency Management Service Global Flood Monitoring (GFM), EODC",
+  "acquired": "2024-02-27T00:02:35Z",
+  "processed": "2024-04-25T15:05:22.586484Z",
+  "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -93.11389733501375,
+          29.67453611516699
+        ],
+        [
+          -92.9619907821886,
+          32.37517735323404
+        ],
+        [
+          -89.84796528132436,
+          32.169036744094356
+        ],
+        [
+          -90.10267891855584,
+          29.477931242024898
+        ],
+        [
+          -93.11389733501375,
+          29.67453611516699
+        ]
+      ]
+    ]
+  },
+  "aoi_crs84": [
+    -90.365,
+    30.5,
+    -90.36,
+    30.505
+  ],
+  "crs": "PROJCS[\"Azimuthal_Equidistant\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Azimuthal_Equidistant\"],PARAMETER[\"latitude_of_center\",52],PARAMETER[\"longitude_of_center\",-97.5],PARAMETER[\"false_easting\",8264722.17686],PARAMETER[\"false_northing\",4867518.35323],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+  "resolution": [
+    20.0,
+    20.0
+  ],
+  "window": [
+    13254,
+    9433,
+    28,
+    31
+  ],
+  "asset_hashes": {
+    "ensemble_flood_extent": "3aede624ccd90d4e98ec7997a9f2ff7284f3b6d2a6cf40742ca23d03c9a78fbc",
+    "reference_water_mask": "6cd34b2adf721bcd9f989491dedf819fca56d1df69db84996964e232f4e435af",
+    "exclusion_mask": "f59dbd51a1d98e09df3695df79e438c978f62bf3b9f799df88de69be25797486"
+  },
+  "inside_pixels": 680,
+  "valid_pixels": 680,
+  "eligible_pixels": 14,
+  "flood_pixels": 0,
+  "review": "pending",
+  "road_status": "unassessed"
+}

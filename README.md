@@ -91,3 +91,11 @@ uv run --project services/engine --frozen python -m setu.ingestion "$ORG_ID" nwp
 ```
 
 Each collection stores original bytes by hash and publishes revisions atomically. Source watch reads tenant-scoped state. The live opt-in test `uv run --project services/engine --frozen python supabase/tests/source_feeds.py` checks real pagination, repeat collection, station metadata, forecast issuance and rollback after collection failure.
+
+Reproduce the historical Tangipahoa GFM evidence window with the engine environment:
+
+```sh
+PYTHONPATH=services/engine/src uv run --project services/engine --frozen python -m setu.geospatial ENSEMBLE_FLOOD_20240227T000235_VV_NA020M_E087N024T3 -90.365 30.500 -90.360 30.505
+```
+
+Add `--publish-org "$ORG_ID"` with a scoped ingestion login to archive the source assets and publish the result for review. No automatic road restriction is produced.
