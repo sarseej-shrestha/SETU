@@ -103,7 +103,7 @@ assert.equal(
 );
 
 const outDir = await mkdtemp(join(tmpdir(), "setu-offline-"));
-await build({
+const buildOptions = {
   build: { outDir },
   define: {
     "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(config.API_URL),
@@ -112,7 +112,8 @@ await build({
     ),
   },
   server: { host: "127.0.0.1", port: 0 },
-});
+};
+await build(buildOptions);
 const server = await preview({
   build: { outDir },
   preview: { host: "127.0.0.1", port: 0 },
@@ -122,7 +123,8 @@ try {
     executablePath: process.env.CHROMIUM_PATH,
   });
   try {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    let page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.on("pageerror", (err) => console.error("Browser error", err.message));
     page.on("response", async (r) => {
@@ -379,6 +381,69 @@ try {
       ).length,
       1,
     );
+    if (process.argv.includes("--upgrade")) {
+      // Ship a second actual shell to the same origin while a report is queued.
+      await build({
+        ...buildOptions,
+        plugins: [
+          {
+            name: "release-verification-stamp",
+            transformIndexHtml: () => [
+              {
+                tag: "meta",
+                attrs: { name: "setu-upgrade-check", content: "second-build" },
+                injectTo: "head",
+              },
+            ],
+          },
+        ],
+      });
+      await page.evaluate(async () => {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.update();
+      });
+      await page.waitForFunction(
+        async () => Boolean((await navigator.serviceWorker.ready).waiting),
+        {},
+        { timeout: 15000 },
+      );
+      const origin = page.url();
+      await page.close();
+      page = await context.newPage();
+      page.setDefaultTimeout(15000);
+      await page.goto(origin);
+      await page
+        .locator('meta[name="setu-upgrade-check"]')
+        .waitFor({ state: "attached" });
+      ok(
+        await admin
+          .from("memberships")
+          .insert({
+            organization_id: a.org,
+            user_id: a.id,
+            role: "coordinator",
+          }),
+      );
+      await page.reload();
+      await page
+        .getByText("Awaiting membership verification · accepted", {
+          exact: false,
+        })
+        .first()
+        .waitFor();
+      assert.equal(
+        ok(
+          await a.client
+            .from("field_reports")
+            .select("id")
+            .eq("description", "Awaiting membership verification"),
+        ).length,
+        1,
+      );
+      console.log(
+        "Verified queued report survived production shell upgrade and received one server acknowledgment.",
+      );
+    }
     const requests = await page.evaluate(async () => {
       const keys = await caches.keys();
       return (

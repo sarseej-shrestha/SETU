@@ -1,5 +1,9 @@
-# Recovery Runbook
+# Restore and upgrade
 
-Restore database and snapshot artifacts into a new isolated target. Check references and replay a saved run. Measure elapsed recovery and last restored revision before considering rollback.
+Use an isolated local database for the drill. From the repository root with the scoped local stack running, execute `PYTHONPATH=services/engine/src uv run --project services/engine --frozen python supabase/tests/restore_drill.py --output /tmp/setu-restore.json`. The script exports a repeatable-read snapshot, writes a private custom-format PostgreSQL archive outside Git, creates a fresh database and verifies counts, artifact hashes, RLS, the exclusion constraint and deterministic replay against a compatible installed engine. Raw source payloads are stored in PostgreSQL. The drill refuses an incomplete backup when external storage objects exist.
 
-[[00-Home]]
+The November drill restored and verified a database containing 35 saved runs in 0.661 seconds. At validation the snapshot was 0.945 seconds old; measured row-count changes across the monitored tables were zero. The recovery check replayed one compatible complete run. These local measurements do not establish a hosted recovery objective. The source cluster's Supabase and worker roles already existed. For a separate host, provision matching roles and extension versions, restore all external objects alongside database state, verify references, replay and recheck tenant isolation before switching clients.
+
+Run `node supabase/tests/tenant-workflow.mjs --upgrade` to test two production app-shell builds at the same origin. The drill queues a report, revokes membership, replaces the shell, activates the new worker after closing the old page, restores membership and verifies a single server receipt. Unsent content remains partitioned by user and organization. Roll back the frontend and worker to the paired verified build when necessary; preserve drafts, receipts and the original database. Deploy schema changes with forward-compatible migrations and use the isolated restore before any destructive recovery.
+
+[[01-Release-Runbook]] · [[SETU-020]]
