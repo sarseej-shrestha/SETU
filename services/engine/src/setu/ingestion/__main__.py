@@ -1,5 +1,6 @@
 import argparse
 import os
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 import httpx
@@ -14,6 +15,7 @@ g = sub.add_parser("gdacs")
 g.add_argument("start")
 g.add_argument("end")
 g.add_argument("--mode", choices=["historical", "live"], required=True)
+sub.add_parser("gdacs-live")
 n = sub.add_parser("nwps")
 n.add_argument("station")
 args = p.parse_args()
@@ -25,6 +27,19 @@ with (
     if args.source == "gdacs":
         name = "GDACS/" + args.mode
         c.collect(name, lambda: c.gdacs(name, args.start, args.end, args.mode))
+    elif args.source == "gdacs-live":
+        name = "GDACS/discovery"
+        last = db.execute(
+            "select last_success from public.source_health where organization_id=%s and feed=%s",
+            (args.org, name),
+        ).fetchone()
+        today = datetime.now(UTC).date()
+        since = (
+            last[0].astimezone(UTC).date() if last and last[0] else today
+        ) - timedelta(days=2)
+        c.collect(
+            name, lambda: c.gdacs(name, since.isoformat(), today.isoformat(), "live")
+        )
     else:
         name = "NWPS/" + args.station.upper()
         c.collect(name, lambda: c.nwps(name, args.station.upper()))

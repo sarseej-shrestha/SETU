@@ -84,7 +84,12 @@ class Collector:
         seen = set()
         for page in range(1, max_pages + 1):
             query = urlencode(
-                dict(fromdate=start, todate=end, pagesize=page_size, pagenumber=page)
+                {
+                    "fromdate": start,
+                    "todate": end,
+                    "pagesize": page_size,
+                    "pagenumber": page,
+                }
             )
             data, digest = self.fetch(
                 "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?" + query
@@ -109,14 +114,14 @@ class Collector:
                     version,
                     mode,
                     digest,
-                    dict(
-                        title=props["name"],
-                        geometry=item["geometry"],
-                        episode=props["episodeid"],
-                        source_modified=props.get("datemodified"),
-                        issued_time=None,
-                        source="Global Disaster Awareness and Coordination System, GDACS",
-                    ),
+                    {
+                        "title": props["name"],
+                        "geometry": item["geometry"],
+                        "episode": props["episodeid"],
+                        "source_modified": props.get("datemodified"),
+                        "issued_time": None,
+                        "source": "Global Disaster Awareness and Coordination System, GDACS",
+                    },
                 )
             if len(items) < page_size:
                 return
@@ -135,19 +140,19 @@ class Collector:
             meta,
             "live",
             meta,
-            dict(
-                title=station["name"],
-                datums=station.get("datums"),
-                latitude=station["latitude"],
-                longitude=station["longitude"],
-                source="NOAA NWPS",
-            ),
+            {
+                "title": station["name"],
+                "datums": station.get("datums"),
+                "latitude": station["latitude"],
+                "longitude": station["longitude"],
+                "source": "NOAA NWPS",
+            },
         )
         data, digest = self.fetch(url + "/stageflow")
         for kind in ("observed", "forecast"):
             series = data[kind]
             if not isinstance(series["data"], list):
-                raise ValueError("invalid NWPS series")
+                raise TypeError("invalid NWPS series")
             revision = (
                 fingerprint(
                     json.dumps(series, sort_keys=True, separators=(",", ":")).encode()
@@ -161,16 +166,16 @@ class Collector:
                 revision,
                 "live",
                 digest,
-                dict(
-                    title=station["name"] + " " + kind,
-                    issued_time=series.get("issuedTime"),
-                    units=series.get("primaryUnits"),
-                    station_hash=meta,
-                    count=len(series["data"]),
-                    points=series["data"],
-                    source="NOAA NWPS",
-                    road_impact_mapping="unsupported",
-                ),
+                {
+                    "title": station["name"] + " " + kind,
+                    "issued_time": series.get("issuedTime"),
+                    "units": series.get("primaryUnits"),
+                    "station_hash": meta,
+                    "count": len(series["data"]),
+                    "points": series["data"],
+                    "source": "NOAA NWPS",
+                    "road_impact_mapping": "unsupported",
+                },
             )
 
     def collect(self, feed, operation):
