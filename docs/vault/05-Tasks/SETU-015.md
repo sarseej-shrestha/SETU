@@ -1,6 +1,6 @@
 ---
 id: SETU-015
-status: in_progress
+status: done
 priority: release
 owner: Raman
 reviewer: Sarseej
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-014"]
 branch: feat/s15-handover
 target: 2026-12-09
-commits: []
-evidence: []
+commits: ["fe39355"]
+evidence: ["Captured and printed immutable revision from the two-account production browser workflow. Repeat read matched. Integrated type check passed."]
 ---
 # SETU-015 · Versioned handover and complete loop
 
@@ -20,9 +20,9 @@ Print one revision with acknowledged assignments, residual groups and pending in
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected versioned handover and complete loop modules.
-- [ ] Print one revision with acknowledged assignments, residual groups and pending inspections.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected versioned handover and complete loop modules.
+- [x] Print one revision with acknowledged assignments, residual groups and pending inspections.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
