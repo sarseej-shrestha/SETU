@@ -1,6 +1,6 @@
 ---
 id: SETU-000
-status: in_progress
+status: blocked
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: []
 branch: chore/s00-repository-audit
 target: 2026-11-29
-commits: []
-evidence: []
+commits: ["fc2ef56", "9accf15"]
+evidence: ["49 baseline tests passed; browser mobile overflow reproduced", "7 water reference checks passed", "vault negative cases rejected"]
 ---
 # SETU-000 · Repository audit and baseline
 

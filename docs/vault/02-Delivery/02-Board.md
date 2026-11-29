@@ -1,6 +1,6 @@
 # Board
 
-- in_progress [[SETU-000]]
+- blocked [[SETU-000]]
 - backlog [[SETU-001]]
 - backlog [[SETU-002]]
 - backlog [[SETU-003]]

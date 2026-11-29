@@ -3,3 +3,5 @@
 2026-11-28 Chicago. Fresh sibling checkout at a0e7e9b. npm ci --offline exited 0. npm test exited 0 with 49 tests including independent exhaustive repair comparison. npm run typecheck and npm run build exited 0 with a bundle-size warning. npm run dev -- --port 5189 --strictPort served HTTP successfully. SETU_URL=http://127.0.0.1:5189 npm run test:e2e exited 1 at scripts/browser-check.mjs:88, document wider than 390 px. Founder hours unreported.
 
 [[00-Home]]
+
+Vault commit fc2ef56. Validator and four invalid-copy cases passed before integration. Reference commit 9accf15. From repository root with PYTHONPATH=services/engine/src, uv run --project services/engine --frozen pytest -q evaluation exited 0 (7 tests), and export_schema.py output matched the committed JSON. With 20 demanded people-hours and 7.5 supported by finite stock, the reference obtained 12.5 unmet. Actual founder labor remains unknown.

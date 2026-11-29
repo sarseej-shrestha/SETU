@@ -1,5 +1,7 @@
-# Implementation Status
+# Implementation status
 
-SETU-000 awaits founder capacity. Local baseline checks recorded in [[01-Session-Log]]. Resume by recording confirmed person-hours per founder and verifying the audit integration.
+Integration branch `release/december-2026`. Audit and vault fc2ef56, runnable reference 9accf15. SETU-000 awaits actual remaining capacity from both founders. No founder hours reported. The 140 task hours and 8 contingency hours remain estimates.
 
-[[00-Home]]
+The frozen Python exercise accepts explicit reachable intervals for one dedicated site per origin at a time. Seven checks pass. The schema regenerates byte-for-byte. Routing, observable histories, operational contracts and database commands remain open. SETU-001 and SETU-002 have initial artifacts and pending acceptance.
+
+Record founder availability, reconcile the calendar and close the audit before opening the contracts task branch. See [[01-Session-Log]].
