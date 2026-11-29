@@ -99,3 +99,11 @@ PYTHONPATH=services/engine/src uv run --project services/engine --frozen python 
 ```
 
 Add `--publish-org "$ORG_ID"` with a scoped ingestion login to archive the source assets and publish the result for review. No automatic road restriction is produced.
+
+To enable the bounded exercise for coordinators, install its validated template once using a trusted database connection:
+
+```sh
+PYTHONPATH=services/engine/src uv run --project services/engine --frozen python -m setu.worker.install_exercise tests/fixtures/reference/parallel-access.json
+```
+
+Supply `SETU_ADMIN_DSN` for that setup command. Start the persistent process with `PYTHONPATH=services/engine/src uv run --project services/engine --frozen python -m setu.worker`. Its separate `SETU_WORKER_DSN` must identify a login with the `setu_solver` role and one provisioned row per authorized organization in `ingestion_scopes`. Snapshots pin a digest of the running engine files. At `/operations`, review evidence, prepare an exercise, choose the deadline, target and crews, request a solve, then approve a specific policy. Source-backed regional forecasts and roads retain their own capability flags.

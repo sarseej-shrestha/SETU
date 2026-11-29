@@ -38,6 +38,8 @@ class Score:
     loss_people_hours: Fraction
     coverage: Fraction
     cost: int
+    residual_by_origin: tuple[tuple[str, Fraction], ...]
+    coverage_shortfall: Fraction
 
 
 @dataclass(frozen=True)
@@ -62,7 +64,9 @@ def evaluate(case, commands):
     served_hours = Fraction()
     deadline_served = Fraction()
     population = sum(s.people for s in case.services)
+    residual = []
     for site in case.services:
+        prior = served_hours
         deliveries = {}
         for c in commands:
             if c.load_ml and actions[c.action].target == site.origin:
@@ -95,10 +99,18 @@ def evaluate(case, commands):
             drawn = min(stock, needed)
             served_hours += drawn / site.rate_ml_h
             stock -= drawn
+        residual.append(
+            (
+                site.origin,
+                Fraction(site.people * horizon, 3600) - (served_hours - prior),
+            )
+        )
     return Score(
         Fraction(population * horizon, 3600) - served_hours,
         deadline_served / population,
         sum(actions[c.action].cost for c in commands),
+        tuple(residual),
+        max(Fraction(), case.floor - deadline_served / population),
     )
 
 
@@ -150,6 +162,15 @@ def solve(
 ) -> Result:
     end = monotonic() + timeout_s
     best = []
+    category_best = {}
+
+    def alternatives():
+        representatives = list(best)
+        for policy in category_best.values():
+            if policy not in representatives:
+                representatives.append(policy)
+        return tuple(sorted(representatives, key=lambda c: c.rank))
+
     count = 0
     try:
         validate(case)
@@ -188,7 +209,7 @@ def solve(
                         "feasible_incomplete"
                         if best
                         else "timeout_without_feasible_policy",
-                        tuple(best),
+                        alternatives(),
                         count,
                         "search interrupted or bounded",
                     )
@@ -217,13 +238,17 @@ def solve(
                     _key(initial),
                     tuple((o, _key(cs)) for o, cs in branches),
                 )
-                best.append(Candidate(initial, branches, tuple(metrics), rank))
+                candidate = Candidate(initial, branches, tuple(metrics), rank)
+                category = "inspection" if inspect else "unconditional"
+                if category not in category_best or rank < category_best[category].rank:
+                    category_best[category] = candidate
+                best.append(candidate)
                 best.sort(key=lambda c: c.rank)
                 del best[3:]
     except ValueError as exc:
         return Result("invalid_input", (), 0, str(exc))
     return Result(
         "complete_within_declared_space" if best else "no_feasible_policy",
-        tuple(best),
+        alternatives(),
         count,
     )

@@ -40,6 +40,7 @@ export default function Assignments({
   const [message, setMessage] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [fieldUser, setFieldUser] = useState("");
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState("0");
   useEffect(() => {
@@ -77,9 +78,11 @@ export default function Assignments({
     }
     void get();
     const update = () => setRefresh((n) => n + 1);
+    window.addEventListener("setu-assignments", update);
     window.addEventListener("setu-sync", update);
     return () => {
       active = false;
+      window.removeEventListener("setu-assignments", update);
       window.removeEventListener("setu-sync", update);
     };
   }, [db, scope, refresh]);
@@ -131,6 +134,39 @@ export default function Assignments({
           ))}
           {(coordinator || a.assignee === scope.user) && (
             <>
+              {coordinator && a.state === "reserved" && (
+                <>
+                  <label>
+                    Field account ID
+                    <input
+                      value={fieldUser}
+                      onChange={(e) => setFieldUser(e.target.value)}
+                    />
+                  </label>
+                  <button
+                    disabled={saving || !fieldUser.trim()}
+                    onClick={async () => {
+                      setSaving(true);
+                      try {
+                        const { error } = await db.rpc("set_assignment_owner", {
+                          org: scope.org,
+                          incident: scope.incident,
+                          assignment: a.id,
+                          expected: a.revision,
+                          field_user: fieldUser,
+                          request: crypto.randomUUID(),
+                        });
+                        setMessage(error?.message ?? "Assignment delegated");
+                        setRefresh((n) => n + 1);
+                      } finally {
+                        setSaving(false);
+                      }
+                    }}
+                  >
+                    Delegate assignment
+                  </button>
+                </>
+              )}
               {a.state === "reserved" && (
                 <button
                   disabled={saving}

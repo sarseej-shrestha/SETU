@@ -44,7 +44,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
-    revision = os.environ["SETU_ENGINE_REVISION"]
+    from .revision import engine_revision
+
+    revision = engine_revision()
     while True:
         try:
             with psycopg.connect(os.environ["SETU_WORKER_DSN"], autocommit=True) as db:

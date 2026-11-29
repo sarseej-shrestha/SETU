@@ -1,3 +1,5 @@
+import Compare from "./Compare";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Field from "./Field";
 import { cacheSnapshot, snapshot } from "./offline";
 import SourceWatch from "./SourceWatch";
@@ -11,6 +13,7 @@ import type { Incident } from "../../../contracts/generated/operations.v1";
 import { readOperationalRecord } from "../../lib/contracts/operational";
 import "./workspace.css";
 
+const queryClient = new QueryClient();
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const client = url && key ? createClient(url, key) : null;
@@ -35,6 +38,11 @@ function IncidentList({
     () => (chosen ? { user, org, incident: chosen.id } : null),
     [user, org, chosen?.id],
   );
+  useEffect(() => {
+    const reload = () => setRefresh((n) => n + 1);
+    window.addEventListener("setu-incidents", reload);
+    return () => window.removeEventListener("setu-incidents", reload);
+  }, []);
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState({
     title: "",
@@ -127,6 +135,7 @@ function IncidentList({
           <label>
             Active incident
             <select
+              aria-label="Active incident"
               value={chosen.id}
               onChange={(e) => setSelected(e.target.value)}
             >
@@ -137,6 +146,7 @@ function IncidentList({
               ))}
             </select>
           </label>
+          <Compare db={db} scope={scope} coordinator={role === "coordinator"} />
           {role !== "viewer" && (
             <Field
               coordinator={role === "coordinator"}
@@ -259,6 +269,7 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
         <label>
           Organization
           <select
+            aria-label="Organization"
             value={selected}
             onChange={(e) => setSelected(e.target.value)}
           >
@@ -271,7 +282,15 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
         </label>
       )}
       {selected && (
-        <SourceWatch key={"watch-" + selected} db={db} org={selected} />
+        <SourceWatch
+          coordinator={
+            memberships.find((m) => m.organization_id === selected)?.role ===
+            "coordinator"
+          }
+          key={"watch-" + selected}
+          db={db}
+          org={selected}
+        />
       )}
       {selected && (
         <IncidentList
@@ -307,49 +326,56 @@ export default function Workspace() {
     if (result.error) setMessage(result.error.message);
   }
   return (
-    <main className="operations-workspace">
-      <a href="/">Exercise dashboard</a>
-      <h1>Incident workspace</h1>
-      {!client ? (
-        <p role="status">
-          Incident storage is unavailable. Configure the Supabase URL and public
-          key for this deployment.
-        </p>
-      ) : session ? (
-        <>
-          <button
-            onClick={async () => {
-              const { error } = await client.auth.signOut();
-              if (error) setMessage(error.message);
-            }}
-          >
-            Sign out
-          </button>
-          <Organizations
-            key={session.user.id}
-            db={client}
-            user={session.user.id}
-          />
-        </>
-      ) : (
-        <form onSubmit={login}>
-          <label>
-            Email
-            <input autoComplete="username" type="email" name="email" required />
-          </label>
-          <label>
-            Password
-            <input
-              autoComplete="current-password"
-              type="password"
-              name="password"
-              required
+    <QueryClientProvider client={queryClient}>
+      <main className="operations-workspace">
+        <a href="/">Exercise dashboard</a>
+        <h1>Incident workspace</h1>
+        {!client ? (
+          <p role="status">
+            Incident storage is unavailable. Configure the Supabase URL and
+            public key for this deployment.
+          </p>
+        ) : session ? (
+          <>
+            <button
+              onClick={async () => {
+                const { error } = await client.auth.signOut();
+                if (error) setMessage(error.message);
+              }}
+            >
+              Sign out
+            </button>
+            <Organizations
+              key={session.user.id}
+              db={client}
+              user={session.user.id}
             />
-          </label>
-          <button>Sign in</button>
-        </form>
-      )}
-      {message && <p role="alert">{message}</p>}
-    </main>
+          </>
+        ) : (
+          <form onSubmit={login}>
+            <label>
+              Email
+              <input
+                autoComplete="username"
+                type="email"
+                name="email"
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                autoComplete="current-password"
+                type="password"
+                name="password"
+                required
+              />
+            </label>
+            <button>Sign in</button>
+          </form>
+        )}
+        {message && <p role="alert">{message}</p>}
+      </main>
+    </QueryClientProvider>
   );
 }

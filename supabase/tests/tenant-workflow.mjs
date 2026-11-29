@@ -38,7 +38,7 @@ async function account(role) {
   );
   const client = createClient(config.API_URL, config.PUBLISHABLE_KEY, options);
   ok(await client.auth.signInWithPassword({ email, password }));
-  return { client, email, password, org };
+  return { client, email, password, org, id: user.id };
 }
 const a = await account("coordinator"),
   b = await account("field");
@@ -123,6 +123,9 @@ try {
   });
   try {
     const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
+    page.on("pageerror",err=>console.error("Browser error",err.message));
+    page.on("response",async r=>{if(r.url().includes("/rpc/")&&r.status()>=400)console.error("Command failed",r.url().split("/").pop(),(await r.json()).message)});
     await page.goto(server.resolvedUrls.local[0] + "operations");
     async function login(user) {
       await page.getByLabel("Email", { exact: true }).fill(user.email);
@@ -145,6 +148,120 @@ try {
       .locator("li strong")
       .getByText("Browser incident", { exact: true })
       .waitFor();
+    const enginePython =
+      process.env.SETU_PYTHON || "services/engine/.venv/bin/python";
+    const engineEnv = {
+      ...process.env,
+      PYTHONPATH: "services/engine/src",
+      SETU_ADMIN_DSN: config.DB_URL,
+    };
+    execFileSync(
+      enginePython,
+      [
+        "-m",
+        "setu.worker.install_exercise",
+        "tests/fixtures/reference/parallel-access.json",
+      ],
+      { env: engineEnv },
+    );
+    await page.getByLabel("Active incident").selectOption(first.data.id);
+    await page.getByLabel("Field observation").fill("Observer at crossing");
+    await page.getByRole("button", { name: "Queue report" }).click();
+    await page.getByText("accepted", { exact: true }).waitFor();
+    await page
+      .getByRole("button", { name: "Refresh operational state" })
+      .click();
+    await page
+      .getByLabel("Review rationale")
+      .fill("Confirmed by exercise observer");
+    await page.getByRole("button", { name: "Accept evidence" }).click();
+    await page.locator('li[id^="evidence-"]').filter({hasText:"Observer at crossing · accepted"}).waitFor();
+    await page
+      .getByRole("button", { name: "Load bounded water exercise" })
+      .click();
+    await page.getByRole("button", { name: "Request ranked policies" }).click();
+    await page.getByText(/Job queued/).waitFor();
+    execFileSync(enginePython, ["supabase/tests/process_one.py", a.org], {
+      env: engineEnv,
+    });
+    await page
+      .getByRole("button", { name: "Approve policy 1", exact: true })
+      .click();
+    await page.getByText(/reserved 60 mL/).waitFor();
+    await page
+      .getByLabel("Observation evidence")
+      .fill("Inspected eastern approach");
+    await page.getByRole("button", { name: "Record east" }).click();
+    await page.getByRole("button", { name: "Refresh assignments" }).click();
+    ok(
+      await admin
+        .from("memberships")
+        .insert({ organization_id: a.org, user_id: b.id, role: "field" }),
+    );
+    for (const article of await page
+      .locator("article")
+      .filter({
+        has: page.getByRole("button", { name: "Delegate assignment" }),
+      })
+      .all()) {
+      await article.getByLabel("Field account ID").fill(b.id);
+      await article
+        .getByRole("button", { name: "Delegate assignment" })
+        .click();
+      await page.waitForFunction(
+        () =>
+          !Array.from(document.querySelectorAll("button")).some(
+            (b) => b.textContent === "Delegate assignment" && b.disabled,
+          ),
+        {},
+        { timeout: 5000 },
+      );
+    }
+    await page.getByRole("button", { name: "Sign out" }).click();
+    console.log("Switching to field account");
+    await login(b);
+    await page.getByLabel("Organization", { exact: true }).selectOption(a.org);
+    await page.getByLabel("Active incident").selectOption(first.data.id);
+    const assignment = page
+      .locator("article")
+      .filter({
+        has: page.getByRole("button", { name: "Acknowledge assignment" }),
+      })
+      .first();
+    await assignment
+      .getByRole("button", { name: "Acknowledge assignment" })
+      .click();
+    const acknowledged = page
+      .locator("article")
+      .filter({ has: page.getByRole("button", { name: "Start assignment" }) })
+      .first();
+    await acknowledged
+      .getByRole("button", { name: "Start assignment" })
+      .click();
+    const underway = page
+      .locator("article")
+      .filter({ has: page.getByRole("button", { name: "Record completion" }) })
+      .first();
+    await underway
+      .getByLabel("Outcome evidence")
+      .fill("Crew confirmed work complete");
+    await underway.getByRole("button", { name: "Record completion" }).click();
+    await page
+      .getByText(/· completed/)
+      .first()
+      .waitFor();
+    await page.getByRole("button", { name: "Sign out" }).click();
+    ok(
+      await admin
+        .from("memberships")
+        .delete()
+        .eq("user_id", b.id)
+        .eq("organization_id", a.org),
+    );
+    await login(a);
+    await page
+      .getByLabel("Active incident")
+      .selectOption({ label: "Browser incident" });
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -185,7 +302,7 @@ try {
               .objectStore("outbox")
               .getAll();
             rows.onsuccess = () => {
-              resolve(rows.result[0]);
+              resolve(rows.result.find(r=>r.payload.description==="Offline bridge inspection"));
               r.result.close();
             };
             rows.onerror = () => reject(rows.error);
@@ -222,7 +339,7 @@ try {
         await admin
           .from("field_reports")
           .select("id")
-          .eq("organization_id", a.org),
+          .eq("organization_id", a.org).eq("description","Offline bridge inspection"),
       ).length,
       1,
     );
@@ -240,6 +357,7 @@ try {
       requests.every((u) => new URL(u).origin === new URL(page.url()).origin),
     );
     await page.getByRole("button", { name: "Sign out" }).click();
+    console.log("Switching to field account");
     await login(b);
     await page.getByText("No incidents in this organization.").waitFor();
     assert.equal(await page.getByText("Browser incident").count(), 0);

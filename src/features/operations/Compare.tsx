@@ -1,0 +1,427 @@
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Scope } from "./offline";
+type Cmd = {
+  crew: string;
+  action: string;
+  start_s: number;
+  finish_s: number;
+  load_ml: number;
+};
+type Policy = {
+  policy_hash: string;
+  initial: Cmd[];
+  branches: [string, Cmd[]][];
+  metrics: [
+    string,
+    string,
+    {
+      coverage: string;
+      loss_people_hours: string;
+      cost: number;
+      residual_by_origin?: [string, string][];
+      coverage_shortfall?: string;
+    },
+  ][];
+};
+export type State = {
+  title: string;
+  timezone: string;
+  mode: string;
+  revision: number;
+  prepared: boolean;
+  reports: {
+    id: string;
+    received: string;
+    description: string;
+    review: string;
+  }[];
+  restrictions: { edge_id: string; reason: string }[];
+  input: null | {
+    horizon_s: number;
+    deadline_s: number;
+    coverage_basis_points: number;
+    stock_ml: number;
+    crews: { id: string; available_s: number }[];
+    assumptions: string[];
+    access_groups: string[][];
+    services: { origin: string; people: number; throughput_ml_h: number }[];
+  };
+  job: null | {
+    id: string;
+    status: string;
+    attempts: number;
+    revision: number;
+  };
+  run: null | {
+    id: string;
+    revision: number;
+    input_hash: string;
+    clock: string;
+    assumptions: string[];
+    result: {
+      status: string;
+      reason: string;
+      evaluated: number;
+      alternatives: Policy[];
+    };
+  };
+  assignments: {
+    id: string;
+    resource_id: string;
+    assignee: string | null;
+    state: string;
+    outcome: string | null;
+    policy_hash: string;
+    run_id: string;
+    commands: { crew: string; initial: Cmd[]; branches: [string, Cmd[]][] };
+  }[];
+  observations: {
+    run_id: string;
+    policy_hash: string;
+    outcome: string;
+    source_note: string;
+  }[];
+  stock: { lot: string; physical_ml: number; reserved_ml: number }[];
+};
+const commands = (cs: Cmd[]) =>
+  cs
+    .map(
+      (c) =>
+        c.crew +
+        " · " +
+        c.action +
+        " (" +
+        c.start_s +
+        "–" +
+        c.finish_s +
+        " s, " +
+        c.load_ml +
+        " mL)",
+    )
+    .join(", ") || "Wait or continue committed work";
+export default function Compare({
+  db,
+  scope,
+  coordinator,
+}: {
+  db: SupabaseClient;
+  scope: Scope;
+  coordinator: boolean;
+}) {
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [reason, setReason] = useState("");
+  const [target, setTarget] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [excluded, setExcluded] = useState<string[]>([]);
+  const query = useQuery<State>({
+    queryKey: ["incident-state", scope.user, scope.org, scope.incident],
+    queryFn: async () => {
+      const r = await db.rpc("get_operational_state", {
+        org: scope.org,
+        incident: scope.incident,
+      });
+      if (r.error || !r.data)
+        throw new Error(r.error?.message ?? "Incident unavailable");
+      return r.data;
+    },
+    refetchInterval: (q) =>
+      ["queued", "leased"].includes(q.state.data?.job?.status ?? "")
+        ? 1500
+        : false,
+    retry: 1,
+  });
+  useEffect(() => {
+    const update = () => {
+      void query.refetch();
+    };
+    window.addEventListener("setu-sync", update);
+    return () => window.removeEventListener("setu-sync", update);
+  }, [query.refetch]);
+  const d = query.data;
+  async function rpc(name: string, args: Record<string, unknown>) {
+    if (!navigator.onLine) {
+      setMsg("Server confirmation requires a connection.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const r = await db.rpc(name, {
+        org: scope.org,
+        incident: scope.incident,
+        request: crypto.randomUUID(),
+        ...args,
+      });
+      setMsg(r.error?.message ?? "Accepted by server");
+      await query.refetch();
+      window.dispatchEvent(new Event("setu-assignments"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!d)
+    return (
+      <p role="status">
+        {query.error?.message ??
+          (navigator.onLine
+            ? "Loading operational state…"
+            : "Operational comparison requires a connection.")}
+      </p>
+    );
+  const input = d.input,
+    run = d.run;
+  return (
+    <section>
+      <h2>Incident operations</h2>
+      <p>
+        Revision {d.revision} · {d.timezone} · {d.mode}
+      </p>
+      <button onClick={() => void query.refetch()}>
+        Refresh operational state
+      </button>
+      <p role="status">{msg}</p>
+      <h3>Evidence timeline</h3>
+      {d.reports.length === 0 ? (
+        <p>No field reports.</p>
+      ) : (
+        <>
+          <label>
+            Review rationale
+            <input value={reason} onChange={(e) => setReason(e.target.value)} />
+          </label>
+          <ul>
+            {d.reports.map((r) => (
+              <li id={"evidence-" + r.id} key={r.id}>
+                {r.description} · {r.review} ·{" "}
+                {new Date(r.received).toLocaleString("en", {
+                  timeZone: d.timezone,
+                })}
+                {coordinator &&
+                  r.review === "pending" &&
+                  ["accepted", "rejected"].map((decision) => (
+                    <button
+                      key={decision}
+                      disabled={busy || !reason.trim()}
+                      onClick={() =>
+                        void rpc("review_evidence", {
+                          evidence: r.id,
+                          expected: d.revision,
+                          decision,
+                          reason,
+                        })
+                      }
+                    >
+                      {decision === "accepted"
+                        ? "Accept evidence"
+                        : "Reject evidence"}
+                    </button>
+                  ))}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h3>Reviewed restrictions</h3>
+      {d.restrictions.length ? (
+        d.restrictions.map((r) => (
+          <p key={r.edge_id}>
+            {r.edge_id} · {r.reason}
+          </p>
+        ))
+      ) : (
+        <p>No confirmed restrictions recorded.</p>
+      )}
+      <h3>Compare policies</h3>
+      <p>
+        Limits per district: 2 crews, 6 response actions, 3 uncertain groups, 1
+        inspection epoch, 12 hours, 8 routes per pair and 10,000 policies.
+      </p>
+      {!input ? (
+        <>
+          <p>
+            {d.prepared
+              ? "Planning inputs are stale for this revision."
+              : "Validated planning inputs are unavailable."}
+          </p>
+          {coordinator && d.mode === "exercise" && !d.prepared && (
+            <button
+              disabled={busy}
+              onClick={() =>
+                void rpc("prepare_exercise", { expected: d.revision })
+              }
+            >
+              Load bounded water exercise
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          <p>{input.assumptions.join(" ")}</p>
+          <p>
+            Uncertain edges:{" "}
+            {input.access_groups.map((g) => g.join(", ")).join(" / ") || "none"}
+          </p>
+          <ul>
+            {input.services.map((s) => (
+              <li key={s.origin}>
+                {s.origin} · {s.people} people · {s.throughput_ml_h} mL/hour
+                capacity
+              </li>
+            ))}
+          </ul>
+          <label>
+            Coverage target (basis points)
+            <input
+              type="number"
+              min="0"
+              max="10000"
+              value={target || String(input.coverage_basis_points)}
+              onChange={(e) => setTarget(e.target.value)}
+            />
+          </label>
+          <label>
+            Deadline (seconds)
+            <input
+              type="number"
+              min="1"
+              max={input.horizon_s}
+              value={deadline || String(input.deadline_s)}
+              onChange={(e) => setDeadline(e.target.value)}
+            />
+          </label>
+          {input.crews.map((c) => (
+            <label key={c.id}>
+              <input
+                type="checkbox"
+                checked={!excluded.includes(c.id)}
+                onChange={(e) =>
+                  setExcluded(
+                    e.target.checked
+                      ? excluded.filter((id) => id !== c.id)
+                      : [...excluded, c.id],
+                  )
+                }
+              />
+              {c.id} · available at {c.available_s} s
+            </label>
+          ))}
+          {coordinator && (
+            <button
+              disabled={busy}
+              onClick={() =>
+                void rpc("compare_policies", {
+                  expected: d.revision,
+                  coverage_bp: Number(target || input.coverage_basis_points),
+                  deadline: Number(deadline || input.deadline_s),
+                  crew_ids: input.crews
+                    .map((c) => c.id)
+                    .filter((id) => !excluded.includes(id)),
+                })
+              }
+            >
+              Request ranked policies
+            </button>
+          )}
+        </>
+      )}
+      {d.job && (
+        <p>
+          Job {d.job.status} · attempt {d.job.attempts} · input revision{" "}
+          {d.job.revision}
+        </p>
+      )}
+      {run && (
+        <>
+          <p>
+            {run.result.status} · {run.result.evaluated} policies evaluated ·
+            input revision {run.revision}
+            {run.revision !== d.revision ? " · stale for approval" : ""}
+          </p>
+          <p>{run.result.reason}</p>
+          {run.result.alternatives.map((p, i) => (
+            <article key={p.policy_hash}>
+              <h4>Policy {i + 1}</h4>
+              <p>Initial commands: {commands(p.initial)}</p>
+              <ul>
+                {p.branches.map(([o, cs]) => (
+                  <li key={o}>
+                    {o} → {commands(cs)}
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                {p.metrics.map(([w, o, m]) => (
+                  <li key={w + o}>
+                    {w} / {o} · {m.loss_people_hours} unmet people-hours ·
+                    coverage {m.coverage} · operating cost {m.cost} · shortfall{" "}
+                    {m.coverage_shortfall ?? "unrecorded"} · residual by origin{" "}
+                    {m.residual_by_origin
+                      ?.map(([id, loss]) => id + " " + loss + " people-hours")
+                      .join(", ") ?? "unrecorded"}
+                  </li>
+                ))}
+              </ul>
+              {coordinator && (
+                <button
+                  disabled={busy || run.revision !== d.revision}
+                  onClick={() =>
+                    void rpc("approve_policy", {
+                      run: run.id,
+                      policy: p.policy_hash,
+                      expected: d.revision,
+                    })
+                  }
+                >
+                  Approve policy {i + 1}
+                </button>
+              )}
+            </article>
+          ))}
+        </>
+      )}
+      {d.stock.map((l) => (
+        <p key={l.lot}>
+          Physical stock {l.physical_ml} mL · reserved {l.reserved_ml} mL ·
+          available {l.physical_ml - l.reserved_ml} mL
+        </p>
+      ))}
+      {coordinator &&
+        d.assignments.slice(0, 1).map(
+          (a) =>
+            !d.observations.some(
+              (o) => o.run_id === a.run_id && o.policy_hash === a.policy_hash,
+            ) &&
+            a.commands.branches.some(([o]) => o !== "unconditional") && (
+              <fieldset key={a.id}>
+                <legend>Inspection outcome</legend>
+                <label>
+                  Observation evidence
+                  <input
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                  />
+                </label>
+                {a.commands.branches.map(([outcome]) => (
+                  <button
+                    disabled={busy || !reason.trim()}
+                    key={outcome}
+                    onClick={() =>
+                      void rpc("record_observation", {
+                        run: a.run_id,
+                        policy: a.policy_hash,
+                        outcome,
+                        note: reason,
+                      })
+                    }
+                  >
+                    Record {outcome}
+                  </button>
+                ))}
+              </fieldset>
+            ),
+        )}
+    </section>
+  );
+}
