@@ -1,6 +1,6 @@
 ---
 id: SETU-003
-status: ready
+status: in_progress
 priority: release
 owner: Sarseej
 reviewer: Raman
