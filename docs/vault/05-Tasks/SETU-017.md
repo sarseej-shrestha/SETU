@@ -1,6 +1,6 @@
 ---
 id: SETU-017
-status: ready
+status: blocked
 priority: release
 owner: Raman
 reviewer: Sarseej
