@@ -5,14 +5,16 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 from setu.contracts.water import WaterCase
-
 from water_reference import unmet_people_hours
 
 
 @pytest.fixture
 def case():
-    return json.loads((Path(__file__).resolve().parents[1] /
-                       "tests/fixtures/reference/water.json").read_text())
+    return json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "tests/fixtures/reference/water.json"
+        ).read_text()
+    )
 
 
 def loss(data):

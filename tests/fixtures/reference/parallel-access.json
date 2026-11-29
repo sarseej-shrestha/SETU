@@ -1,0 +1,178 @@
+{
+  "version": "water-plan.v1",
+  "district": "exercise-district",
+  "crews": [
+    {
+      "id": "a",
+      "node": "depot",
+      "mode": "van",
+      "capabilities": [
+        "deliver",
+        "observe"
+      ],
+      "available_s": 0,
+      "payload_ml": 100
+    },
+    {
+      "id": "b",
+      "node": "depot",
+      "mode": "van",
+      "capabilities": [
+        "deliver",
+        "observe"
+      ],
+      "available_s": 0,
+      "payload_ml": 100
+    }
+  ],
+  "actions": [
+    {
+      "id": "water",
+      "kind": "respond",
+      "target_node": "tank",
+      "target": "village",
+      "required": "deliver",
+      "duration_s": 5,
+      "load_ml": 60,
+      "cost": 3
+    },
+    {
+      "id": "inspect",
+      "kind": "inspect",
+      "target_node": "gauge",
+      "target": "bridge",
+      "required": "observe",
+      "duration_s": 6,
+      "load_ml": 0,
+      "cost": 1
+    },
+    {
+      "id": "water2",
+      "kind": "respond",
+      "target_node": "second",
+      "target": "village",
+      "required": "deliver",
+      "duration_s": 5,
+      "load_ml": 60,
+      "cost": 3
+    }
+  ],
+  "edges": [
+    {
+      "id": "tank",
+      "start": "depot",
+      "end": "tank",
+      "mode": "van",
+      "seconds": 4,
+      "closed": []
+    },
+    {
+      "id": "gauge",
+      "start": "depot",
+      "end": "gauge",
+      "mode": "van",
+      "seconds": 4,
+      "closed": []
+    },
+    {
+      "id": "alternate",
+      "start": "depot",
+      "end": "second",
+      "mode": "van",
+      "seconds": 4,
+      "closed": []
+    }
+  ],
+  "routes": [
+    {
+      "origin": "depot",
+      "destination": "tank",
+      "paths": [
+        [
+          "tank"
+        ]
+      ]
+    },
+    {
+      "origin": "depot",
+      "destination": "gauge",
+      "paths": [
+        [
+          "gauge"
+        ]
+      ]
+    },
+    {
+      "origin": "depot",
+      "destination": "second",
+      "paths": [
+        [
+          "alternate"
+        ]
+      ]
+    }
+  ],
+  "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+  ],
+  "depot": "depot",
+  "stock_ml": 100,
+  "horizon_s": 60,
+  "deadline_s": 40,
+  "coverage_basis_points": 10000,
+  "services": [
+    {
+      "origin": "village",
+      "people": 10,
+      "rate_ml_h": 360,
+      "throughput_ml_h": 3600,
+      "initial_ml": 0,
+      "reachable": [
+        [
+          0,
+          60
+        ]
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "id": "east",
+      "closures": [
+        [
+          "alternate",
+          0,
+          60
+        ]
+      ],
+      "outcomes": [
+        "east"
+      ]
+    },
+    {
+      "id": "west",
+      "closures": [
+        [
+          "tank",
+          0,
+          60
+        ]
+      ],
+      "outcomes": [
+        "west"
+      ]
+    }
+  ],
+  "access_groups": [
+    [
+      "alternate",
+      "tank"
+    ]
+  ],
+  "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+  ]
+}

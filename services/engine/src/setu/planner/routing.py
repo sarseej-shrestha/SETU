@@ -5,8 +5,9 @@ certified safe for the entire horizon. A no-stop segment is shifted as a unit
 until all its traversal intervals are clear. Earliest arrival dominates at the
 next safe node because any later departure there can be reproduced by waiting.
 """
+
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Mapping
 
 MAX_ROUTES = 8
 MAX_EDGES_PER_ROUTE = 64
@@ -25,7 +26,9 @@ class Edge:
     def __post_init__(self):
         if type(self.seconds) is not int or self.seconds <= 0:
             raise ValueError("travel duration must be positive integer seconds")
-        if any(type(a) is not int or type(b) is not int or b <= a for a,b in self.closed):
+        if any(
+            type(a) is not int or type(b) is not int or b <= a for a, b in self.closed
+        ):
             raise ValueError("invalid restriction interval")
 
 
@@ -59,11 +62,23 @@ def _segment(edges, start_s, horizon_s, may_wait):
     return None
 
 
-def earliest_route(graph: Mapping[str, Edge], routes, *, origin, entrance, mode, safe_wait, depart_s, horizon_s):
+def earliest_route(
+    graph: Mapping[str, Edge],
+    routes,
+    *,
+    origin,
+    entrance,
+    mode,
+    safe_wait,
+    depart_s,
+    horizon_s,
+):
     """Return the earliest feasible trace in the declared menu, or None."""
     if not 0 <= depart_s <= horizon_s <= MAX_HORIZON_S:
         raise ValueError("invalid planning horizon")
-    if len(routes) > MAX_ROUTES or any(len(path) > MAX_EDGES_PER_ROUTE for path in routes):
+    if len(routes) > MAX_ROUTES or any(
+        len(path) > MAX_EDGES_PER_ROUTE for path in routes
+    ):
         raise ValueError("unsupported_workload")
     best = None
     for path in routes:
@@ -84,8 +99,10 @@ def earliest_route(graph: Mapping[str, Edge], routes, *, origin, entrance, mode,
         trace = []
         for index, edge in enumerate(edges):
             segment.append(edge)
-            if edge.end in safe_wait or index == len(edges)-1:
-                legs = _segment(segment, cursor, horizon_s, segment[0].start in safe_wait)
+            if edge.end in safe_wait or index == len(edges) - 1:
+                legs = _segment(
+                    segment, cursor, horizon_s, segment[0].start in safe_wait
+                )
                 if legs is None:
                     break
                 trace.extend(legs)

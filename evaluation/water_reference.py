@@ -1,4 +1,5 @@
 """Exact capacity-supported service integral over supplied reachable intervals."""
+
 from fractions import Fraction
 
 from setu.contracts.water import WaterCase

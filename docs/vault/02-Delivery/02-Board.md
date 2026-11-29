@@ -7,7 +7,7 @@
 - done [[SETU-004]]
 - done [[SETU-005]]
 - done [[SETU-006]]
-- ready [[SETU-007]]
+- in_progress [[SETU-007]]
 - backlog [[SETU-008]]
 - backlog [[SETU-009]]
 - backlog [[SETU-010]]

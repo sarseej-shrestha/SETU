@@ -1,4 +1,5 @@
 """Evaluator owns future releases and never passes the trajectory to the decision function."""
+
 from setu.planner.observations import Observation
 
 

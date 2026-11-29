@@ -1,4 +1,5 @@
 """Independent checker for recorded activities. Intervals are half-open integer seconds."""
+
 from dataclasses import dataclass
 
 
@@ -19,15 +20,23 @@ def verify_trace(activities, *, horizon_s, crews, commitments, closures, stock_m
     for step in sorted(activities, key=lambda s: (s.start, s.end, s.crew)):
         if step.crew not in occupied or not 0 <= step.start < step.end <= horizon_s:
             raise ValueError("invalid activity")
-        if any(step.start < end and start < step.end for start, end in occupied[step.crew]):
+        if any(
+            step.start < end and start < step.end for start, end in occupied[step.crew]
+        ):
             raise ValueError("crew conflict")
         occupied[step.crew].append((step.start, step.end))
-        if step.edge is not None and any(step.start < end and start < step.end for start, end in closures.get(step.edge, ())):
+        if step.edge is not None and any(
+            step.start < end and start < step.end
+            for start, end in closures.get(step.edge, ())
+        ):
             raise ValueError("forbidden traversal")
         if step.draw_ml < 0 or (step.draw_lot is None and step.draw_ml):
             raise ValueError("invalid draw")
         if step.draw_lot is not None:
-            if step.draw_lot not in remaining or step.draw_ml > remaining[step.draw_lot]:
+            if (
+                step.draw_lot not in remaining
+                or step.draw_ml > remaining[step.draw_lot]
+            ):
                 raise ValueError("insufficient stock")
             remaining[step.draw_lot] -= step.draw_ml
     return remaining
