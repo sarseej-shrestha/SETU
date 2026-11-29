@@ -1,3 +1,4 @@
+import SourceWatch from "./SourceWatch";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   createClient,
@@ -200,6 +201,9 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
             ))}
           </select>
         </label>
+      )}
+      {selected && (
+        <SourceWatch key={"watch-" + selected} db={db} org={selected} />
       )}
       {selected && (
         <IncidentList

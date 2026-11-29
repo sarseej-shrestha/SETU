@@ -82,3 +82,12 @@ PYTHONPATH=services/engine/src uv run --project services/engine --frozen python 
 ```
 
 The response contains ranked common commands, observation-conditioned follow-ups, exact scenario scores, search status and the count of policies evaluated. The [planner specification](docs/vault/03-Architecture/03-Planner-Specification.md) records the supported menu and service assumptions.
+
+Collect GDACS and NWPS into PostgreSQL with a database login granted membership in `setu_ingestor` and an administrator-created `ingestion_scopes(principal, organization_id)` row. Supply its connection string as `SETU_INGEST_DSN` in the worker environment. Example invocations, with `PYTHONPATH=services/engine/src` exported:
+
+```sh
+uv run --project services/engine --frozen python -m setu.ingestion "$ORG_ID" gdacs 2023-10-10 2023-10-11 --mode historical
+uv run --project services/engine --frozen python -m setu.ingestion "$ORG_ID" nwps ROBL1
+```
+
+Each collection stores original bytes by hash and publishes revisions atomically. Source watch reads tenant-scoped state. The live opt-in test `uv run --project services/engine --frozen python supabase/tests/source_feeds.py` checks real pagination, repeat collection, station metadata, forecast issuance and rollback after collection failure.
