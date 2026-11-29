@@ -1,0 +1,178 @@
+{
+  "scope": "Local two-crew, two-scenario water exercise. Includes persistent-worker polling and authenticated result read. No operator think time. Distinct near-identical incidents.",
+  "machine": "arm64",
+  "python": "3.13.9",
+  "trials": 24,
+  "rows": [
+    {
+      "index": 0,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.07894099998520687,
+      "accepted_to_ranked_seconds": 0.0876794169889763
+    },
+    {
+      "index": 1,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9891505840350874,
+      "accepted_to_ranked_seconds": 0.9910965420422144
+    },
+    {
+      "index": 2,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9643850419670343,
+      "accepted_to_ranked_seconds": 0.9677956670057029
+    },
+    {
+      "index": 3,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9588425409747288,
+      "accepted_to_ranked_seconds": 0.962152749998495
+    },
+    {
+      "index": 4,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9518082500435412,
+      "accepted_to_ranked_seconds": 0.955128625035286
+    },
+    {
+      "index": 5,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9741965419962071,
+      "accepted_to_ranked_seconds": 0.9775117089739069
+    },
+    {
+      "index": 6,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9787220410071313,
+      "accepted_to_ranked_seconds": 0.9817485000239685
+    },
+    {
+      "index": 7,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9783879579626955,
+      "accepted_to_ranked_seconds": 0.9809381669620052
+    },
+    {
+      "index": 8,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9792004589689896,
+      "accepted_to_ranked_seconds": 0.982159208972007
+    },
+    {
+      "index": 9,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9732450000010431,
+      "accepted_to_ranked_seconds": 0.9762456670287065
+    },
+    {
+      "index": 10,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 1.005410917045083,
+      "accepted_to_ranked_seconds": 1.0086207920103334
+    },
+    {
+      "index": 11,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9599936250015162,
+      "accepted_to_ranked_seconds": 0.9629838750115596
+    },
+    {
+      "index": 12,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 1.0053055830067024,
+      "accepted_to_ranked_seconds": 1.007909165986348
+    },
+    {
+      "index": 13,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.961498583026696,
+      "accepted_to_ranked_seconds": 0.9658206659951247
+    },
+    {
+      "index": 14,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.963373375008814,
+      "accepted_to_ranked_seconds": 0.9660687080468051
+    },
+    {
+      "index": 15,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9510586670367047,
+      "accepted_to_ranked_seconds": 0.9560296670533717
+    },
+    {
+      "index": 16,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 1.025976000004448,
+      "accepted_to_ranked_seconds": 1.0288183339871466
+    },
+    {
+      "index": 17,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.96294650004711,
+      "accepted_to_ranked_seconds": 0.9653945000027306
+    },
+    {
+      "index": 18,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9739427089807577,
+      "accepted_to_ranked_seconds": 0.9767054169788025
+    },
+    {
+      "index": 19,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 1.002951208036393,
+      "accepted_to_ranked_seconds": 1.0059048750554211
+    },
+    {
+      "index": 20,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.977957334020175,
+      "accepted_to_ranked_seconds": 0.9811927499831654
+    },
+    {
+      "index": 21,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9857190840411931,
+      "accepted_to_ranked_seconds": 0.9888639170094393
+    },
+    {
+      "index": 22,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9691028329543769,
+      "accepted_to_ranked_seconds": 0.9723386249970645
+    },
+    {
+      "index": 23,
+      "status": "complete_within_declared_space",
+      "policies": 9,
+      "solve_seconds": 0.9859592089778744,
+      "accepted_to_ranked_seconds": 0.9883989170193672
+    }
+  ],
+  "p95_solve_seconds": 1.005410917045083,
+  "p95_accepted_to_ranked_seconds": 1.0086207920103334
+}

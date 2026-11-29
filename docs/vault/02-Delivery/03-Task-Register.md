@@ -20,7 +20,7 @@
 | [[SETU-015]] | done | Raman | 4 | feat/s15-handover |
 | [[SETU-016]] | done | Sarseej | 8 | test/s16-policy-benchmark |
 | [[SETU-017]] | blocked | Raman | 6 | docs/s17-operator-study |
-| [[SETU-018]] | ready | Sarseej | 4 | test/s18-performance-recovery |
+| [[SETU-018]] | in_progress | Sarseej | 4 | test/s18-performance-recovery |
 | [[SETU-019]] | backlog | Sarseej | 6 | release/s19-verified-candidate |
 | [[SETU-020]] | ready | Raman | 4 | test/s20-restore-drill |
 | [[SETU-021]] | backlog | Raman | 16 | chore/s21-operational-followup |

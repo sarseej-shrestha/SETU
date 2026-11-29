@@ -1,0 +1,36 @@
+{
+  "scope": "Synthetic maximum declared planner dimensions; five in-process calls. The four-second time budget permits feasible incomplete results.",
+  "samples": [
+    {
+      "trial": 0,
+      "seconds": 0.3723420840105973,
+      "evaluated": 4959,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "trial": 1,
+      "seconds": 0.3709849159931764,
+      "evaluated": 4959,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "trial": 2,
+      "seconds": 0.370768417022191,
+      "evaluated": 4959,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "trial": 3,
+      "seconds": 0.37046695896424353,
+      "evaluated": 4959,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "trial": 4,
+      "seconds": 0.37149225000757724,
+      "evaluated": 4959,
+      "status": "complete_within_declared_space"
+    }
+  ],
+  "p95_seconds": 0.3723420840105973
+}
