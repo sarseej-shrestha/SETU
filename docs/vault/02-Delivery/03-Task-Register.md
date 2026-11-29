@@ -13,7 +13,7 @@
 | [[SETU-008]] | backlog | Raman | 4 | feat/s08-source-adapters |
 | [[SETU-009]] | backlog | Raman | 6 | feat/s09-flood-evidence |
 | [[SETU-010]] | backlog | Raman | 8 | feat/s10-region-packs |
-| [[SETU-011]] | ready | Raman | 6 | feat/s11-tenant-data |
+| [[SETU-011]] | in_progress | Raman | 6 | feat/s11-tenant-data |
 | [[SETU-012]] | backlog | Raman | 6 | feat/s12-approval-jobs |
 | [[SETU-013]] | backlog | Raman | 8 | feat/s13-offline-field |
 | [[SETU-014]] | backlog | Sarseej | 6 | feat/s14-command-workspace |

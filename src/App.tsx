@@ -242,7 +242,7 @@ export default function App() {
             University
           </div>
           <div className="prototype">
-            <span className="live-dot" /> LOCAL PROTOTYPE
+            <a href="/operations">Incident workspace</a> · EXERCISE
           </div>
         </div>
       </aside>

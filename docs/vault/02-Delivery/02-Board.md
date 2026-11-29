@@ -11,7 +11,7 @@
 - backlog [[SETU-008]]
 - backlog [[SETU-009]]
 - backlog [[SETU-010]]
-- ready [[SETU-011]]
+- in_progress [[SETU-011]]
 - backlog [[SETU-012]]
 - backlog [[SETU-013]]
 - backlog [[SETU-014]]

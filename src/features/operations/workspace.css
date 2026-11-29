@@ -1,0 +1,25 @@
+.operations-workspace {
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+.operations-workspace a {
+  color: #a5e9d8;
+}
+.operations-workspace label {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.operations-workspace input,
+.operations-workspace select,
+.operations-workspace button {
+  color: #eefaf5;
+  background: #183931;
+  padding: 0.6rem;
+  border: 1px solid #73948b;
+  border-radius: 0.3rem;
+}
+.operations-workspace fieldset {
+  padding: 1rem;
+}

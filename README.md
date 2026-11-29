@@ -68,3 +68,9 @@ uv run --project services/engine --frozen python services/engine/export_schema.p
 ```
 
 The fixture supplies reachable service intervals and an exercise consumption rate. Its result measures modeled unmet people-hours. It does not authorize movement or record actual deliveries.
+
+## Incident workspace
+
+Open `/operations` for authenticated incident reads and creation. The existing exercise dashboard runs at `/`. Configure the two public browser variables listed in [.env.example](.env.example) before starting Vite. Provision organization membership through a trusted database administrator.
+
+For isolated local development, start Docker and run `supabase start` from this repository (verified CLI 3.4.0), then `supabase migration up --local`. Use the local API URL and publishable key. Keep admin credentials outside Vite. With Playwright Chromium installed, run `node supabase/tests/tenant-workflow.mjs` to exercise two actual Auth accounts, RLS, concurrent requests, tenant constraints, browser creation and reload. The check creates fresh local test accounts and organizations. Set `CHROMIUM_PATH` when using an existing Chromium executable. Run `npm run contracts:check` with uv on PATH to verify operational schema and declaration drift.

@@ -1,0 +1,282 @@
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  createClient,
+  type Session,
+  type SupabaseClient,
+} from "@supabase/supabase-js";
+import type { Incident } from "../../../contracts/generated/operations.v1";
+import { readOperationalRecord } from "../../lib/contracts/operational";
+import "./workspace.css";
+
+const url = import.meta.env.VITE_SUPABASE_URL;
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const client = url && key ? createClient(url, key) : null;
+
+function IncidentList({
+  db,
+  org,
+  role,
+}: {
+  db: SupabaseClient;
+  org: string;
+  role: string;
+}) {
+  const [rows, setRows] = useState<Incident[]>([]);
+  const [message, setMessage] = useState("Loading incidents…");
+  const [refresh, setRefresh] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [draft, setDraft] = useState({
+    title: "",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    mode: "live",
+    request: crypto.randomUUID(),
+  });
+  useEffect(() => {
+    let current = true;
+    async function load() {
+      const { data, error } = await db
+        .from("incidents")
+        .select("id,organization_id,title,timezone,revision,mode")
+        .eq("organization_id", org)
+        .order("created_at", { ascending: false });
+      if (!current) return;
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+      try {
+        const items = (data ?? []).map((row) => {
+          const record = readOperationalRecord({
+            record: {
+              ...row,
+              incident_id: row.id,
+              version: "setu.v1",
+              kind: "incident",
+            },
+          });
+          if (!("kind" in record) || record.kind !== "incident")
+            throw new Error("Unexpected incident response");
+          return record;
+        });
+        setRows(items);
+        setMessage(items.length ? "" : "No incidents in this organization.");
+      } catch {
+        setMessage("The server returned an invalid incident record.");
+      }
+    }
+    void load();
+    return () => {
+      current = false;
+    };
+  }, [db, org, refresh]);
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    setSaving(true);
+    try {
+      const { error } = await db.rpc("create_incident", { org, ...draft });
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+      setDraft({ ...draft, title: "", request: crypto.randomUUID() });
+      setRefresh((n) => n + 1);
+    } finally {
+      setSaving(false);
+    }
+  }
+  return (
+    <>
+      <h2>Incidents</h2>
+      <p role="status">{message}</p>
+      <ul>
+        {rows.map((r) => (
+          <li key={r.id}>
+            <strong>{r.title}</strong> · {r.mode} · {r.timezone} · revision{" "}
+            {r.revision}
+          </li>
+        ))}
+      </ul>
+      {role === "coordinator" && (
+        <form onSubmit={save}>
+          <fieldset disabled={saving}>
+            <legend>Create incident</legend>
+            <label>
+              Title
+              <input
+                required
+                maxLength={200}
+                value={draft.title}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    title: e.target.value,
+                    request: crypto.randomUUID(),
+                  })
+                }
+              />
+            </label>
+            <label>
+              Incident timezone
+              <input
+                required
+                value={draft.timezone}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    timezone: e.target.value,
+                    request: crypto.randomUUID(),
+                  })
+                }
+              />
+            </label>
+            <label>
+              Data mode
+              <select
+                value={draft.mode}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    mode: e.target.value,
+                    request: crypto.randomUUID(),
+                  })
+                }
+              >
+                {["live", "historical", "exercise"].map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+            <button>Create incident</button>
+          </fieldset>
+        </form>
+      )}
+    </>
+  );
+}
+
+function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
+  const [memberships, setMemberships] = useState<
+    { organization_id: string; role: string; organizations: { name: string } }[]
+  >([]);
+  const [selected, setSelected] = useState("");
+  const [message, setMessage] = useState("Loading memberships…");
+  useEffect(() => {
+    let active = true;
+    void db
+      .from("memberships")
+      .select("organization_id,role,organizations(name)")
+      .eq("user_id", user)
+      .order("organization_id")
+      .overrideTypes<typeof memberships, { merge: false }>()
+      .then(({ data, error }) => {
+        if (!active) return;
+        setMemberships(data ?? []);
+        setSelected(data?.[0]?.organization_id ?? "");
+        setMessage(
+          error?.message ??
+            (data?.length
+              ? ""
+              : "Your account has no organization membership."),
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, [user, db]);
+  return (
+    <>
+      {message && <p role="status">{message}</p>}
+      {memberships.length > 0 && (
+        <label>
+          Organization
+          <select
+            value={selected}
+            onChange={(e) => setSelected(e.target.value)}
+          >
+            {memberships.map((m) => (
+              <option key={m.organization_id} value={m.organization_id}>
+                {m.organizations.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {selected && (
+        <IncidentList
+          key={selected}
+          db={db}
+          org={selected}
+          role={memberships.find((m) => m.organization_id === selected)!.role}
+        />
+      )}
+    </>
+  );
+}
+
+export default function Workspace() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!client) return;
+    const { data } = client.auth.onAuthStateChange((_event, next) => {
+      setSession(next);
+      setMessage("");
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  async function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const f = new FormData(event.currentTarget);
+    const result = await client!.auth.signInWithPassword({
+      email: String(f.get("email")),
+      password: String(f.get("password")),
+    });
+    if (result.error) setMessage(result.error.message);
+  }
+  return (
+    <main className="operations-workspace">
+      <a href="/">Exercise dashboard</a>
+      <h1>Incident workspace</h1>
+      {!client ? (
+        <p role="status">
+          Incident storage is unavailable. Configure the Supabase URL and public
+          key for this deployment.
+        </p>
+      ) : session ? (
+        <>
+          <button
+            onClick={async () => {
+              const { error } = await client.auth.signOut();
+              if (error) setMessage(error.message);
+            }}
+          >
+            Sign out
+          </button>
+          <Organizations
+            key={session.user.id}
+            db={client}
+            user={session.user.id}
+          />
+        </>
+      ) : (
+        <form onSubmit={login}>
+          <label>
+            Email
+            <input autoComplete="username" type="email" name="email" required />
+          </label>
+          <label>
+            Password
+            <input
+              autoComplete="current-password"
+              type="password"
+              name="password"
+              required
+            />
+          </label>
+          <button>Sign in</button>
+        </form>
+      )}
+      {message && <p role="alert">{message}</p>}
+    </main>
+  );
+}
