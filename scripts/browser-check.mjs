@@ -85,11 +85,12 @@ try {
     .getByRole("button", { name: "Reset scenario", exact: true })
     .click();
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.equal(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-    true,
+  // Responsive charts resize through ResizeObserver after the viewport changes.
+  await page.waitForFunction(
+    () =>
+      innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth,
+    undefined,
+    { timeout: 2000 },
   );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await context.setOffline(true); // All code/data is already loaded; run complete lifecycle offline.

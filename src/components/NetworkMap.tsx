@@ -195,7 +195,7 @@ export default function NetworkMap({
                     fill="#182825"
                     stroke={color}
                   />
-                  <text textAnchor="middle" y="4" fill={color} fontSize="13">
+                  <text textAnchor="middle" y="4" fill="#e3efed" fontSize="13">
                     ≋
                   </text>
                 </g>
