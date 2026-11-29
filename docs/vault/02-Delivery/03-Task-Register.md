@@ -2,8 +2,8 @@
 
 | Task | Status | Owner | Hours | Branch |
 |---|---|---|---:|---|
-| [[SETU-000]] | blocked | Sarseej | 6 | chore/s00-repository-audit |
-| [[SETU-001]] | backlog | Sarseej | 4 | feat/s01-domain-contracts |
+| [[SETU-000]] | done | Sarseej | 6 | chore/s00-repository-audit |
+| [[SETU-001]] | in_progress | Sarseej | 4 | feat/s01-domain-contracts |
 | [[SETU-002]] | backlog | Sarseej | 6 | test/s02-accounting-reference |
 | [[SETU-003]] | backlog | Sarseej | 6 | feat/s03-observation-replay |
 | [[SETU-004]] | backlog | Sarseej | 6 | feat/s04-timed-graph |

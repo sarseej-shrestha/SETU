@@ -1,6 +1,6 @@
 ---
 id: SETU-000
-status: blocked
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -21,9 +21,9 @@ Reproduce the frozen demo, document architecture and reconcile available hours.
 ## Implementation checklist
 
 - [x] Verify dependency evidence and inspect the affected repository audit and baseline modules.
-- [ ] Reproduce the frozen demo, document architecture and reconcile available hours.
+- [x] Reproduce the frozen demo, document architecture and reconcile available hours.
 - [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
-Capacity confirmation pending. See [[05-Repository-Audit]]. Track changes in [[03-Task-Register]].
+Audit accepted by project direction. Remaining founder capacity is an unresolved scheduling assumption. See [[05-Repository-Audit]]. Track changes in [[03-Task-Register]].

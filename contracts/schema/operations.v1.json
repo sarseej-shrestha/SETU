@@ -1,0 +1,1495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "assignment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "policy_id": {
+          "format": "uuid",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "resource_id": {
+          "format": "uuid",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "reservation": {
+          "$ref": "#/$defs/Window"
+        },
+        "history": {
+          "items": {
+            "$ref": "#/$defs/Transition"
+          },
+          "minItems": 1,
+          "title": "History",
+          "type": "array"
+        },
+        "outcome_evidence": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Outcome Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "policy_id",
+        "run_id",
+        "resource_id",
+        "reservation",
+        "history",
+        "outcome_evidence"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Branch": {
+      "additionalProperties": false,
+      "properties": {
+        "inspection_id": {
+          "format": "uuid",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "observed_outcome": {
+          "minLength": 1,
+          "title": "Observed Outcome",
+          "type": "string"
+        },
+        "commands": {
+          "items": {
+            "$ref": "#/$defs/Command"
+          },
+          "title": "Commands",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inspection_id",
+        "observed_outcome",
+        "commands"
+      ],
+      "title": "Branch",
+      "type": "object"
+    },
+    "Command": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "format": "uuid",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "wait",
+            "continue",
+            "inspect",
+            "respond",
+            "review"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "target_id": {
+          "format": "uuid",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "interval": {
+          "$ref": "#/$defs/Window"
+        }
+      },
+      "required": [
+        "resource_id",
+        "action",
+        "target_id",
+        "interval"
+      ],
+      "title": "Command",
+      "type": "object"
+    },
+    "Commitment": {
+      "additionalProperties": false,
+      "properties": {
+        "interval": {
+          "$ref": "#/$defs/Window"
+        },
+        "destination": {
+          "format": "uuid",
+          "title": "Destination",
+          "type": "string"
+        },
+        "interruptible": {
+          "title": "Interruptible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "interval",
+        "destination",
+        "interruptible"
+      ],
+      "title": "Commitment",
+      "type": "object"
+    },
+    "Demand": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "demand",
+          "title": "Kind",
+          "type": "string"
+        },
+        "origin_node": {
+          "format": "uuid",
+          "title": "Origin Node",
+          "type": "string"
+        },
+        "people": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "People"
+        },
+        "water_ml_per_person_hour": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Water Ml Per Person Hour"
+        },
+        "mobility_mode": {
+          "minLength": 1,
+          "title": "Mobility Mode",
+          "type": "string"
+        },
+        "provenance": {
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        },
+        "missing_flags": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "origin_node",
+        "people",
+        "water_ml_per_person_hour",
+        "mobility_mode",
+        "provenance",
+        "missing_flags"
+      ],
+      "title": "Demand",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "evidence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_revision": {
+          "minLength": 1,
+          "title": "Source Revision",
+          "type": "string"
+        },
+        "payload_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Payload Sha256",
+          "type": "string"
+        },
+        "observed": {
+          "$ref": "#/$defs/SourceTime"
+        },
+        "issued": {
+          "$ref": "#/$defs/SourceTime"
+        },
+        "received": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+          "title": "Received",
+          "type": "string"
+        },
+        "validity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Footprint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "units": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Units"
+        },
+        "datum": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Datum"
+        },
+        "flags": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "provenance": {
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        },
+        "review": {
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Review",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "source",
+        "source_revision",
+        "payload_sha256",
+        "observed",
+        "issued",
+        "received",
+        "validity",
+        "footprint",
+        "units",
+        "datum",
+        "flags",
+        "provenance",
+        "review"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Footprint": {
+      "additionalProperties": false,
+      "properties": {
+        "crs": {
+          "const": "OGC:CRS84",
+          "title": "Crs",
+          "type": "string"
+        },
+        "ring": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 4,
+          "title": "Ring",
+          "type": "array"
+        }
+      },
+      "required": [
+        "crs",
+        "ring"
+      ],
+      "title": "Footprint",
+      "type": "object"
+    },
+    "Incident": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "incident",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "timezone": {
+          "minLength": 1,
+          "title": "Timezone",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "historical",
+            "exercise"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "title",
+        "timezone",
+        "mode"
+      ],
+      "title": "Incident",
+      "type": "object"
+    },
+    "Inspection": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "inspection",
+          "title": "Kind",
+          "type": "string"
+        },
+        "node": {
+          "format": "uuid",
+          "title": "Node",
+          "type": "string"
+        },
+        "permitted_resources": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Permitted Resources",
+          "type": "array"
+        },
+        "travel_s": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Travel S",
+          "type": "integer"
+        },
+        "observation_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Observation S",
+          "type": "integer"
+        },
+        "result_delay_s": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Result Delay S",
+          "type": "integer"
+        },
+        "possible_outcomes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Possible Outcomes",
+          "type": "array"
+        },
+        "reliability_assumption": {
+          "minLength": 1,
+          "title": "Reliability Assumption",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "node",
+        "permitted_resources",
+        "travel_s",
+        "observation_s",
+        "result_delay_s",
+        "possible_outcomes",
+        "reliability_assumption"
+      ],
+      "title": "Inspection",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "format": "uuid",
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "unmet_person_seconds": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Unmet Person Seconds",
+          "type": "integer"
+        },
+        "deadline_people_served": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Deadline People Served",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "unmet_person_seconds",
+        "deadline_people_served"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "policy",
+          "title": "Kind",
+          "type": "string"
+        },
+        "input_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "initial": {
+          "items": {
+            "$ref": "#/$defs/Command"
+          },
+          "title": "Initial",
+          "type": "array"
+        },
+        "branches": {
+          "items": {
+            "$ref": "#/$defs/Branch"
+          },
+          "title": "Branches",
+          "type": "array"
+        },
+        "on_unknown": {
+          "enum": [
+            "stop",
+            "review"
+          ],
+          "title": "On Unknown",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/Metric"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "search_scope": {
+          "minLength": 1,
+          "title": "Search Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete_within_declared_space",
+            "feasible_incomplete"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "input_hash",
+        "initial",
+        "branches",
+        "on_unknown",
+        "assumptions",
+        "metrics",
+        "search_scope",
+        "status"
+      ],
+      "title": "Policy",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "resource",
+          "title": "Kind",
+          "type": "string"
+        },
+        "location_node": {
+          "format": "uuid",
+          "title": "Location Node",
+          "type": "string"
+        },
+        "available": {
+          "$ref": "#/$defs/Window"
+        },
+        "capabilities": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "equipment": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Equipment",
+          "type": "array"
+        },
+        "stock_ml": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Stock Ml",
+          "type": "integer"
+        },
+        "commitments": {
+          "items": {
+            "$ref": "#/$defs/Commitment"
+          },
+          "title": "Commitments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "location_node",
+        "available",
+        "capabilities",
+        "equipment",
+        "stock_ml",
+        "commitments"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Restriction": {
+      "additionalProperties": false,
+      "properties": {
+        "effective": {
+          "$ref": "#/$defs/Window"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Modes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "effective",
+        "reason",
+        "modes"
+      ],
+      "title": "Restriction",
+      "type": "object"
+    },
+    "Road": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "road",
+          "title": "Kind",
+          "type": "string"
+        },
+        "from_node": {
+          "format": "uuid",
+          "title": "From Node",
+          "type": "string"
+        },
+        "to_node": {
+          "format": "uuid",
+          "title": "To Node",
+          "type": "string"
+        },
+        "line_crs84": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Line Crs84",
+          "type": "array"
+        },
+        "modes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Modes",
+          "type": "array"
+        },
+        "traversal_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Traversal S",
+          "type": "integer"
+        },
+        "bridge": {
+          "title": "Bridge",
+          "type": "boolean"
+        },
+        "tunnel": {
+          "title": "Tunnel",
+          "type": "boolean"
+        },
+        "layer": {
+          "title": "Layer",
+          "type": "integer"
+        },
+        "restrictions": {
+          "items": {
+            "$ref": "#/$defs/Restriction"
+          },
+          "title": "Restrictions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "from_node",
+        "to_node",
+        "line_crs84",
+        "modes",
+        "traversal_s",
+        "bridge",
+        "tunnel",
+        "layer",
+        "restrictions"
+      ],
+      "title": "Road",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "scenario",
+          "title": "Kind",
+          "type": "string"
+        },
+        "restrictions": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/Restriction"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Restrictions",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "provenance": {
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "restrictions",
+        "assumptions",
+        "provenance"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "setu.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "organization_id": {
+          "format": "uuid",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "format": "uuid",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "service",
+          "title": "Kind",
+          "type": "string"
+        },
+        "entrance": {
+          "format": "uuid",
+          "title": "Entrance",
+          "type": "string"
+        },
+        "service": {
+          "enum": [
+            "water",
+            "clinic",
+            "shelter"
+          ],
+          "title": "Service",
+          "type": "string"
+        },
+        "open_intervals": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "title": "Open Intervals",
+          "type": "array"
+        },
+        "setup_s": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Setup S",
+          "type": "integer"
+        },
+        "water_stock_ml": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Water Stock Ml"
+        },
+        "water_throughput_ml_h": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Water Throughput Ml H"
+        },
+        "staff": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Staff"
+        },
+        "access_modes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Access Modes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "organization_id",
+        "incident_id",
+        "id",
+        "revision",
+        "kind",
+        "entrance",
+        "service",
+        "open_intervals",
+        "setup_s",
+        "water_stock_ml",
+        "water_throughput_ml_h",
+        "staff",
+        "access_modes"
+      ],
+      "title": "Site",
+      "type": "object"
+    },
+    "SolveSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "snapshot.v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "incident": {
+          "$ref": "#/$defs/Incident"
+        },
+        "region_version": {
+          "format": "uuid",
+          "title": "Region Version",
+          "type": "string"
+        },
+        "engine_revision": {
+          "minLength": 1,
+          "title": "Engine Revision",
+          "type": "string"
+        },
+        "objective_version": {
+          "const": "water.v1",
+          "title": "Objective Version",
+          "type": "string"
+        },
+        "planning_clock": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+          "title": "Planning Clock",
+          "type": "string"
+        },
+        "horizon_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 43200,
+          "title": "Horizon S",
+          "type": "integer"
+        },
+        "inputs": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "demand": "#/$defs/Demand",
+                "evidence": "#/$defs/Evidence",
+                "inspection": "#/$defs/Inspection",
+                "resource": "#/$defs/Resource",
+                "road": "#/$defs/Road",
+                "scenario": "#/$defs/Scenario",
+                "service": "#/$defs/Site"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Evidence"
+              },
+              {
+                "$ref": "#/$defs/Road"
+              },
+              {
+                "$ref": "#/$defs/Site"
+              },
+              {
+                "$ref": "#/$defs/Demand"
+              },
+              {
+                "$ref": "#/$defs/Resource"
+              },
+              {
+                "$ref": "#/$defs/Scenario"
+              },
+              {
+                "$ref": "#/$defs/Inspection"
+              }
+            ]
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "candidate_routes": {
+          "items": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Candidate Routes",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "incident",
+        "region_version",
+        "engine_revision",
+        "objective_version",
+        "planning_clock",
+        "horizon_s",
+        "inputs",
+        "candidate_routes",
+        "assumptions"
+      ],
+      "title": "SolveSnapshot",
+      "type": "object"
+    },
+    "SourceTime": {
+      "additionalProperties": false,
+      "properties": {
+        "time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time"
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "minute",
+            "second",
+            "fractional",
+            "unknown"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "precision"
+      ],
+      "title": "SourceTime",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "format": "uuid",
+          "title": "Actor",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+          "title": "At",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "acknowledged",
+            "underway",
+            "completed",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "at",
+        "state"
+      ],
+      "title": "Transition",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "record": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "assignment": "#/$defs/Assignment",
+              "demand": "#/$defs/Demand",
+              "evidence": "#/$defs/Evidence",
+              "incident": "#/$defs/Incident",
+              "inspection": "#/$defs/Inspection",
+              "policy": "#/$defs/Policy",
+              "resource": "#/$defs/Resource",
+              "road": "#/$defs/Road",
+              "scenario": "#/$defs/Scenario",
+              "service": "#/$defs/Site"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Incident"
+            },
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "$ref": "#/$defs/Road"
+            },
+            {
+              "$ref": "#/$defs/Site"
+            },
+            {
+              "$ref": "#/$defs/Demand"
+            },
+            {
+              "$ref": "#/$defs/Resource"
+            },
+            {
+              "$ref": "#/$defs/Scenario"
+            },
+            {
+              "$ref": "#/$defs/Inspection"
+            },
+            {
+              "$ref": "#/$defs/Policy"
+            },
+            {
+              "$ref": "#/$defs/Assignment"
+            }
+          ]
+        },
+        {
+          "$ref": "#/$defs/SolveSnapshot"
+        }
+      ],
+      "title": "Record"
+    }
+  },
+  "required": [
+    "record"
+  ],
+  "title": "OperationalPayload",
+  "type": "object"
+}

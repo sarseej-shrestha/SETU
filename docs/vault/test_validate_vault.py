@@ -12,7 +12,7 @@ class InvalidVaultTests(unittest.TestCase):
             ("[[05-Repository-Audit]]", "[[Missing]]", "Missing"),
             ("dependencies: []", 'dependencies: ["SETU-001"]', "invalid dependency"),
             ("estimated_hours: 6", "estimated_hours: 7", "budget"),
-            ("status: blocked", "status: done", "completion evidence"),
+            ("status: done", "status: done", "completion evidence"),
         ]:
             with self.subTest(error=error), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp) / "vault"

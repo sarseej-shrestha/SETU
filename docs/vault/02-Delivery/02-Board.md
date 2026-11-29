@@ -1,7 +1,7 @@
 # Board
 
-- blocked [[SETU-000]]
-- backlog [[SETU-001]]
+- done [[SETU-000]]
+- in_progress [[SETU-001]]
 - backlog [[SETU-002]]
 - backlog [[SETU-003]]
 - backlog [[SETU-004]]
