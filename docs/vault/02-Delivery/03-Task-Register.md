@@ -7,8 +7,8 @@
 | [[SETU-002]] | done | Sarseej | 6 | test/s02-accounting-reference |
 | [[SETU-003]] | done | Sarseej | 6 | feat/s03-observation-replay |
 | [[SETU-004]] | done | Sarseej | 6 | feat/s04-timed-graph |
-| [[SETU-005]] | in_progress | Sarseej | 8 | feat/s05-action-search |
-| [[SETU-006]] | backlog | Sarseej | 8 | feat/s06-conditional-policy |
+| [[SETU-005]] | done | Sarseej | 8 | feat/s05-action-search |
+| [[SETU-006]] | ready | Sarseej | 8 | feat/s06-conditional-policy |
 | [[SETU-007]] | backlog | Sarseej | 4 | test/s07-planner-validity |
 | [[SETU-008]] | backlog | Raman | 4 | feat/s08-source-adapters |
 | [[SETU-009]] | backlog | Raman | 6 | feat/s09-flood-evidence |

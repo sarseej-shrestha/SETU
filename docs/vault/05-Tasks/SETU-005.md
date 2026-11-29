@@ -1,6 +1,6 @@
 ---
 id: SETU-005
-status: in_progress
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-003", "SETU-004"]
 branch: feat/s05-action-search
 target: 2026-12-05
-commits: []
-evidence: []
+commits: ["cc07cb1"]
+evidence: ["27 tests passed, including concurrent inspection, delivery, stock and robust route exclusion."]
 ---
 # SETU-005 · Immediate and concurrent action search
 
@@ -20,9 +20,9 @@ Enumerate compatible crew actions and charge travel, inspection and existing com
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected immediate and concurrent action search modules.
-- [ ] Enumerate compatible crew actions and charge travel, inspection and existing commitments.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected immediate and concurrent action search modules.
+- [x] Enumerate compatible crew actions and charge travel, inspection and existing commitments.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
