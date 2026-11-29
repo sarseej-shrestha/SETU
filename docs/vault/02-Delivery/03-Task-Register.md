@@ -9,8 +9,8 @@
 | [[SETU-004]] | done | Sarseej | 6 | feat/s04-timed-graph |
 | [[SETU-005]] | done | Sarseej | 8 | feat/s05-action-search |
 | [[SETU-006]] | done | Sarseej | 8 | feat/s06-conditional-policy |
-| [[SETU-007]] | in_progress | Sarseej | 4 | test/s07-planner-validity |
-| [[SETU-008]] | backlog | Raman | 4 | feat/s08-source-adapters |
+| [[SETU-007]] | done | Sarseej | 4 | test/s07-planner-validity |
+| [[SETU-008]] | ready | Raman | 4 | feat/s08-source-adapters |
 | [[SETU-009]] | backlog | Raman | 6 | feat/s09-flood-evidence |
 | [[SETU-010]] | backlog | Raman | 8 | feat/s10-region-packs |
 | [[SETU-011]] | done | Raman | 6 | feat/s11-tenant-data |

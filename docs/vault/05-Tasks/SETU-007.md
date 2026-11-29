@@ -1,6 +1,6 @@
 ---
 id: SETU-007
-status: in_progress
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-006", "SETU-002"]
 branch: test/s07-planner-validity
 target: 2026-12-05
-commits: []
-evidence: []
+commits: ["10cccc1"]
+evidence: ["33 tests passed including independent timed-route property checks, saved request replay and mutated infeasible commands."]
 ---
 # SETU-007 · Planner validation and bounded execution
 
@@ -20,9 +20,9 @@ Reject double booking, stock reuse and invalid routes. Exercise cancellation wit
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected planner validation and bounded execution modules.
-- [ ] Reject double booking, stock reuse and invalid routes. Exercise cancellation with and without a feasible incumbent.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected planner validation and bounded execution modules.
+- [x] Reject double booking, stock reuse and invalid routes. Exercise cancellation with and without a feasible incumbent.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
