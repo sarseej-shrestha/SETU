@@ -1,6 +1,6 @@
 ---
 id: SETU-003
-status: in_progress
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-001", "SETU-002"]
 branch: feat/s03-observation-replay
 target: 2026-12-01
-commits: []
-evidence: []
+commits: ["990f096"]
+evidence: ["22 tests passed after integration, including identical decisions before delayed release."]
 ---
 # SETU-003 · Visible observation replay boundary
 
@@ -20,9 +20,9 @@ Replay identical released histories and reject decisions depending on future rep
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected visible observation replay boundary modules.
-- [ ] Replay identical released histories and reject decisions depending on future reports.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected visible observation replay boundary modules.
+- [x] Replay identical released histories and reject decisions depending on future reports.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
