@@ -1,0 +1,2110 @@
+{
+  "summary": {
+    "comparator": "broad_inspection",
+    "totals": {
+      "immediate_robust": 11.139999999999999,
+      "time_aware_greedy": 9.955555555555556,
+      "broad_inspection": 9.955555555555556,
+      "targeted_inspection": 9.955555555555556,
+      "joint": 10.281666666666666,
+      "oracle": 5.338333333333333
+    },
+    "improvement_pct": -3.2756696428571375,
+    "paired_median_people_hours": 0.0,
+    "wins": 18,
+    "ties": 66,
+    "losses": 6,
+    "valid_trajectories": 90,
+    "invalid_requests": 3,
+    "checked_trace_violations": 0
+  },
+  "rows": [
+    {
+      "family": "no_inspection_needed",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0010346669587306678,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "no_inspection_needed",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0010346669587306678,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "no_inspection_needed",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009358339593745768,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "no_inspection_needed",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009358339593745768,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "no_inspection_needed",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009350419859401882,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "no_inspection_needed",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009350419859401882,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009519169689156115,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009519169689156115,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009270830196328461,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009270830196328461,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009552920237183571,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "irrelevant_inspection",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009552920237183571,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15555555555555556,
+        "time_aware_greedy": 0.15555555555555556,
+        "broad_inspection": 0.15555555555555556,
+        "targeted_inspection": 0.15555555555555556,
+        "joint": 0.13583333333333333,
+        "oracle": 0.029444444444444443
+      },
+      "coverage": {
+        "immediate_robust": 0.35714285714285715,
+        "time_aware_greedy": 0.35714285714285715,
+        "broad_inspection": 0.35714285714285715,
+        "targeted_inspection": 0.35714285714285715,
+        "joint": 0.6428571428571429,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0010498749907128513,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15555555555555556,
+        "time_aware_greedy": 0.15555555555555556,
+        "broad_inspection": 0.15555555555555556,
+        "targeted_inspection": 0.15555555555555556,
+        "joint": 0.13583333333333333,
+        "oracle": 0.029444444444444443
+      },
+      "coverage": {
+        "immediate_robust": 0.35714285714285715,
+        "time_aware_greedy": 0.35714285714285715,
+        "broad_inspection": 0.35714285714285715,
+        "targeted_inspection": 0.35714285714285715,
+        "joint": 0.6428571428571429,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0010498749907128513,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.17222222222222222,
+        "time_aware_greedy": 0.17222222222222222,
+        "broad_inspection": 0.17222222222222222,
+        "targeted_inspection": 0.17222222222222222,
+        "joint": 0.1361111111111111,
+        "oracle": 0.03194444444444444
+      },
+      "coverage": {
+        "immediate_robust": 0.3333333333333333,
+        "time_aware_greedy": 0.3333333333333333,
+        "broad_inspection": 0.3333333333333333,
+        "targeted_inspection": 0.3333333333333333,
+        "joint": 0.6666666666666666,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0011718329624272883,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.17222222222222222,
+        "time_aware_greedy": 0.17222222222222222,
+        "broad_inspection": 0.17222222222222222,
+        "targeted_inspection": 0.17222222222222222,
+        "joint": 0.1361111111111111,
+        "oracle": 0.03194444444444444
+      },
+      "coverage": {
+        "immediate_robust": 0.3333333333333333,
+        "time_aware_greedy": 0.3333333333333333,
+        "broad_inspection": 0.3333333333333333,
+        "targeted_inspection": 0.3333333333333333,
+        "joint": 0.6666666666666666,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0011718329624272883,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15555555555555556,
+        "time_aware_greedy": 0.15555555555555556,
+        "broad_inspection": 0.15555555555555556,
+        "targeted_inspection": 0.15555555555555556,
+        "joint": 0.13833333333333334,
+        "oracle": 0.030833333333333334
+      },
+      "coverage": {
+        "immediate_robust": 0.35714285714285715,
+        "time_aware_greedy": 0.35714285714285715,
+        "broad_inspection": 0.35714285714285715,
+        "targeted_inspection": 0.35714285714285715,
+        "joint": 0.6428571428571429,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.001065207994543016,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "parallel_inspection",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15555555555555556,
+        "time_aware_greedy": 0.15555555555555556,
+        "broad_inspection": 0.15555555555555556,
+        "targeted_inspection": 0.15555555555555556,
+        "joint": 0.13833333333333334,
+        "oracle": 0.030833333333333334
+      },
+      "coverage": {
+        "immediate_robust": 0.35714285714285715,
+        "time_aware_greedy": 0.35714285714285715,
+        "broad_inspection": 0.35714285714285715,
+        "targeted_inspection": 0.35714285714285715,
+        "joint": 0.6428571428571429,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.001065207994543016,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.6250002924352884e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.6250002924352884e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.5707973185926676e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.5707973185926676e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.39169816672802e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inspection_too_slow",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 4.39169816672802e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00041075004264712334,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00041075004264712334,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0004047910333611071,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0004047910333611071,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0004295000107958913,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inconclusive",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0004295000107958913,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.055,
+        "broad_inspection": 0.055,
+        "targeted_inspection": 0.055,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00018741696840152144,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00018741696840152144,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.05555555555555555,
+        "broad_inspection": 0.05555555555555555,
+        "targeted_inspection": 0.05555555555555555,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00019158399663865566,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00019158399663865566,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.06,
+        "broad_inspection": 0.06,
+        "targeted_inspection": 0.06,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00018445798195898533,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "correlated_failures",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00018445798195898533,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0675,
+        "time_aware_greedy": 0.0675,
+        "broad_inspection": 0.0675,
+        "targeted_inspection": 0.0675,
+        "joint": 0.0525,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0006492499960586429,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0675,
+        "time_aware_greedy": 0.0675,
+        "broad_inspection": 0.0675,
+        "targeted_inspection": 0.0675,
+        "joint": 0.0525,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0006492499960586429,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.075,
+        "time_aware_greedy": 0.075,
+        "broad_inspection": 0.075,
+        "targeted_inspection": 0.075,
+        "joint": 0.05277777777777778,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0006717920186929405,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.075,
+        "time_aware_greedy": 0.075,
+        "broad_inspection": 0.075,
+        "targeted_inspection": 0.075,
+        "joint": 0.05277777777777778,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0006717920186929405,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0675,
+        "time_aware_greedy": 0.0675,
+        "broad_inspection": 0.0675,
+        "targeted_inspection": 0.0675,
+        "joint": 0.055,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.000625500048045069,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "mid_traversal_closure",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0675,
+        "time_aware_greedy": 0.0675,
+        "broad_inspection": 0.0675,
+        "targeted_inspection": 0.0675,
+        "joint": 0.055,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.000625500048045069,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00018783297855407,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.055,
+        "broad_inspection": 0.055,
+        "targeted_inspection": 0.055,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00018783297855407,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00018166698282584548,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.05555555555555555,
+        "broad_inspection": 0.05555555555555555,
+        "targeted_inspection": 0.05555555555555555,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00018166698282584548,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00017850002041086555,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "unsafe_recovery",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.06,
+        "broad_inspection": 0.06,
+        "targeted_inspection": 0.06,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00017850002041086555,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010508403647691011,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010508403647691011,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010320899309590459,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010320899309590459,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010333297541365027,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "inaccessible_depot",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00010333297541365027,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.000134333036839962,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.000134333036839962,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00014212500536814332,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.00014212500536814332,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.0001307909842580557,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "exhausted_stock",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 0.0001307909842580557,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 7.624999852851033e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 7.624999852851033e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.027777777777777776
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 8.462497498840094e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.027777777777777776
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 8.462497498840094e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0275
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 7.583299884572625e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "committed_crew",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0275
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 7.583299884572625e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.56250005401671e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.56250005401671e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.637500625103712e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.637500625103712e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.541702456772327e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "delayed_forecast",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 9.541702456772327e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.7999998312443495e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.7999998312443495e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.5750039387494326e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.16666666666666666,
+        "broad_inspection": 0.16666666666666666,
+        "targeted_inspection": 0.16666666666666666,
+        "joint": 0.16666666666666666,
+        "oracle": 0.16666666666666666
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.5750039387494326e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.474997356534004e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "disconnected",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.15,
+        "broad_inspection": 0.15,
+        "targeted_inspection": 0.15,
+        "joint": 0.15,
+        "oracle": 0.15
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 0.0,
+        "broad_inspection": 0.0,
+        "targeted_inspection": 0.0,
+        "joint": 0.0,
+        "oracle": 0.0
+      },
+      "joint_seconds": 3.474997356534004e-05,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.055,
+        "broad_inspection": 0.055,
+        "targeted_inspection": 0.055,
+        "joint": 0.0525,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00030462502036243677,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.055,
+        "broad_inspection": 0.055,
+        "targeted_inspection": 0.055,
+        "joint": 0.0525,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00030462502036243677,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.05555555555555555,
+        "broad_inspection": 0.05555555555555555,
+        "targeted_inspection": 0.05555555555555555,
+        "joint": 0.05277777777777778,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00030616699950769544,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.16666666666666666,
+        "time_aware_greedy": 0.05555555555555555,
+        "broad_inspection": 0.05555555555555555,
+        "targeted_inspection": 0.05555555555555555,
+        "joint": 0.05277777777777778,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.00030616699950769544,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.06,
+        "broad_inspection": 0.06,
+        "targeted_inspection": 0.06,
+        "joint": 0.055,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0003142920322716236,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "duplicate_out_of_order",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.15,
+        "time_aware_greedy": 0.06,
+        "broad_inspection": 0.06,
+        "targeted_inspection": 0.06,
+        "joint": 0.055,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 0.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0003142920322716236,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 271,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009362080018036067,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 271,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009362080018036067,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 541,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009160420158877969,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 541,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.025,
+        "time_aware_greedy": 0.025,
+        "broad_inspection": 0.025,
+        "targeted_inspection": 0.025,
+        "joint": 0.025,
+        "oracle": 0.025
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009160420158877969,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 821,
+      "world": "east",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009340409887954593,
+      "status": "complete_within_declared_space"
+    },
+    {
+      "family": "simple_dispatch_wins",
+      "seed": 821,
+      "world": "west",
+      "loss_people_hours": {
+        "immediate_robust": 0.0225,
+        "time_aware_greedy": 0.0225,
+        "broad_inspection": 0.0225,
+        "targeted_inspection": 0.0225,
+        "joint": 0.0225,
+        "oracle": 0.0225
+      },
+      "coverage": {
+        "immediate_robust": 1.0,
+        "time_aware_greedy": 1.0,
+        "broad_inspection": 1.0,
+        "targeted_inspection": 1.0,
+        "joint": 1.0,
+        "oracle": 1.0
+      },
+      "joint_seconds": 0.0009340409887954593,
+      "status": "complete_within_declared_space"
+    }
+  ],
+  "rejected": [
+    {
+      "family": "missing_demand",
+      "seed": 271,
+      "error": "2 validation errors for PlannerInput\nservices.0.people\n  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_type\nservices\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=[{'origin': 'village', 'p...'reachable': [[0, 60]]}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+    },
+    {
+      "family": "missing_demand",
+      "seed": 541,
+      "error": "2 validation errors for PlannerInput\nservices.0.people\n  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_type\nservices\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=[{'origin': 'village', 'p...'reachable': [[0, 60]]}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+    },
+    {
+      "family": "missing_demand",
+      "seed": 821,
+      "error": "2 validation errors for PlannerInput\nservices.0.people\n  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_type\nservices\n  Tuple should have at least 1 item after validation, not 0 [type=too_short, input_value=[{'origin': 'village', 'p...'reachable': [[0, 60]]}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+    }
+  ]
+}
