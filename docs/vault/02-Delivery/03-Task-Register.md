@@ -11,8 +11,8 @@
 | [[SETU-006]] | done | Sarseej | 8 | feat/s06-conditional-policy |
 | [[SETU-007]] | done | Sarseej | 4 | test/s07-planner-validity |
 | [[SETU-008]] | done | Raman | 4 | feat/s08-source-adapters |
-| [[SETU-009]] | in_progress | Raman | 6 | feat/s09-flood-evidence |
-| [[SETU-010]] | backlog | Raman | 8 | feat/s10-region-packs |
+| [[SETU-009]] | done | Raman | 6 | feat/s09-flood-evidence |
+| [[SETU-010]] | ready | Raman | 8 | feat/s10-region-packs |
 | [[SETU-011]] | done | Raman | 6 | feat/s11-tenant-data |
 | [[SETU-012]] | backlog | Raman | 6 | feat/s12-approval-jobs |
 | [[SETU-013]] | backlog | Raman | 8 | feat/s13-offline-field |
