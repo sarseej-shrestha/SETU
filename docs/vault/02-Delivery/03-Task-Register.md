@@ -18,7 +18,7 @@
 | [[SETU-013]] | done | Raman | 8 | feat/s13-offline-field |
 | [[SETU-014]] | done | Sarseej | 6 | feat/s14-command-workspace |
 | [[SETU-015]] | done | Raman | 4 | feat/s15-handover |
-| [[SETU-016]] | ready | Sarseej | 8 | test/s16-policy-benchmark |
+| [[SETU-016]] | in_progress | Sarseej | 8 | test/s16-policy-benchmark |
 | [[SETU-017]] | backlog | Raman | 6 | docs/s17-operator-study |
 | [[SETU-018]] | backlog | Sarseej | 4 | test/s18-performance-recovery |
 | [[SETU-019]] | backlog | Sarseej | 6 | release/s19-verified-candidate |

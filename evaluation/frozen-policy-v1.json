@@ -1,0 +1,31 @@
+{
+  "version": "synthetic-comparison.v1",
+  "objective": "water.v1",
+  "schema": "water-plan.v1",
+  "seeds": [
+    271,
+    541,
+    821
+  ],
+  "data": "Synthetic sector. No geographic confirmation set.",
+  "development": "Hand-calculated unit cases; confirmation uses deterministic variations of the same topology. This measures exercise performance only.",
+  "search": "10000 policies, 4 seconds, same two crews and bounded routes for competitive policies",
+  "observations": "Only after inspection, compatible trajectory outcomes; seed rotates inconclusive releases uniformly as a deterministic exercise assignment.",
+  "allocation": "One staffed site per disjoint origin, rate supplied by fixture.",
+  "selection": "Lowest aggregate realized unmet people-hours across eligible adaptive baselines, stable name tie-break. Oracle diagnostic only.",
+  "hashes": {
+    "evaluation/benchmark.py": "b636090f570acf6e789b65d712ece0543db455afc7c4f0b596e22f7238722546",
+    "evaluation/feasibility_reference.py": "08d987307e87f4150c76bf89de6f269e510fbba93f16590e1a00a44343378075",
+    "services/engine/src/setu/contracts/operations.py": "7df84b8447cff97205b53f566d156ab1ef65f1d67eb0d5ce2c1ecc7d4eed5ee1",
+    "services/engine/src/setu/contracts/water.py": "80c89b5338ff0e4b127851fc53f72b21666d554b59ba81d8e22e0ede1c7a1664",
+    "services/engine/src/setu/planner/__main__.py": "d28fa5699b5ed4576b44e9fecd7fe4f45019c431ad2fd32c25d4120edc5aaad2",
+    "services/engine/src/setu/planner/actions.py": "2649caddfae3881a3e986aee40787a420ed843d22995c4c360e9017df6c3354f",
+    "services/engine/src/setu/planner/observations.py": "5ac09d931e092c2da7363565b5293ffd01f67ec96f6f64ed95fbb84cb225af0d",
+    "services/engine/src/setu/planner/policies.py": "a4ea3bc8697cf85a60983a2ec54166b41ade8f7d6c881c3beaf953b1fee14f27",
+    "services/engine/src/setu/planner/routing.py": "ccd223f27390154f3630c0099d81b5e56b8f4c2663bb236ded7a85579dd0da00",
+    "services/engine/src/setu/planner/verify.py": "c3302accce705a232e3524477070752ab56ea4bcff720e84f36e4fd6eef5d3fc",
+    "services/engine/src/setu/planner/wire.py": "cb471f8ef2cf7378a1143dfb42c813ce996f97bfff406aea843491b36f3b0a38",
+    "services/engine/uv.lock": "2c9e93505fbeeb8f751d4e5c41eeaaf95e51606163b58b49d1c60efc7af52d44",
+    "tests/fixtures/reference/parallel-access.json": "73fce9afcb107c9016daeed6a2c67d7721f5fad9bb4bde1dd790b1dbbdd96818"
+  }
+}
