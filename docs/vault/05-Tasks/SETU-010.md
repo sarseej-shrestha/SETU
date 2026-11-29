@@ -1,6 +1,6 @@
 ---
 id: SETU-010
-status: in_progress
+status: done
 priority: release
 owner: Raman
 reviewer: Sarseej
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-001", "SETU-004"]
 branch: feat/s10-region-packs
 target: 2026-12-05
-commits: []
-evidence: []
+commits: ["2523202"]
+evidence: ["Same importer verified both real OSM sector packs. 39 tests passed. Missing service capacities and times are exposed by flags."]
 ---
 # SETU-010 · Portable region packs
 
@@ -20,9 +20,9 @@ Import US and non-US districts using one importer and validate entrances, topolo
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected portable region packs modules.
-- [ ] Import US and non-US districts using one importer and validate entrances, topology and provenance.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected portable region packs modules.
+- [x] Import US and non-US districts using one importer and validate entrances, topology and provenance.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
