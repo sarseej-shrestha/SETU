@@ -1,6 +1,6 @@
 ---
 id: SETU-020
-status: in_progress
+status: done
 priority: release
 owner: Raman
 reviewer: Sarseej
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-012", "SETU-013"]
 branch: test/s20-restore-drill
 target: 2026-12-15
-commits: []
-evidence: []
+commits: ["600a893"]
+evidence: ["Isolated restore, hash checks and deterministic replay passed. Production browser confirmed queued work survived shell upgrade."]
 ---
 # SETU-020 · Backup restore and upgrade drill
 
@@ -20,9 +20,9 @@ Restore database and referenced artifacts in isolation and measure recovery time
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected backup restore and upgrade drill modules.
-- [ ] Restore database and referenced artifacts in isolation and measure recovery time and loss window.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected backup restore and upgrade drill modules.
+- [x] Restore database and referenced artifacts in isolation and measure recovery time and loss window.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 

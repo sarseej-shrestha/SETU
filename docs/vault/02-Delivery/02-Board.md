@@ -19,6 +19,6 @@
 - done [[SETU-016]]
 - blocked [[SETU-017]]
 - done [[SETU-018]]
-- backlog [[SETU-019]]
-- in_progress [[SETU-020]]
+- ready [[SETU-019]]
+- done [[SETU-020]]
 - backlog [[SETU-021]]
