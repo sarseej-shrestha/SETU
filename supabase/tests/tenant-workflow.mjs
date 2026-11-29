@@ -124,8 +124,15 @@ try {
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(10000);
-    page.on("pageerror",err=>console.error("Browser error",err.message));
-    page.on("response",async r=>{if(r.url().includes("/rpc/")&&r.status()>=400)console.error("Command failed",r.url().split("/").pop(),(await r.json()).message)});
+    page.on("pageerror", (err) => console.error("Browser error", err.message));
+    page.on("response", async (r) => {
+      if (r.url().includes("/rpc/") && r.status() >= 400)
+        console.error(
+          "Command failed",
+          r.url().split("/").pop(),
+          (await r.json()).message,
+        );
+    });
     await page.goto(server.resolvedUrls.local[0] + "operations");
     async function login(user) {
       await page.getByLabel("Email", { exact: true }).fill(user.email);
@@ -175,7 +182,10 @@ try {
       .getByLabel("Review rationale")
       .fill("Confirmed by exercise observer");
     await page.getByRole("button", { name: "Accept evidence" }).click();
-    await page.locator('li[id^="evidence-"]').filter({hasText:"Observer at crossing · accepted"}).waitFor();
+    await page
+      .locator('li[id^="evidence-"]')
+      .filter({ hasText: "Observer at crossing · accepted" })
+      .waitFor();
     await page
       .getByRole("button", { name: "Load bounded water exercise" })
       .click();
@@ -250,6 +260,27 @@ try {
       .getByText(/· completed/)
       .first()
       .waitFor();
+    await page
+      .getByRole("button", { name: "Refresh operational state" })
+      .click();
+    await page
+      .getByRole("button", { name: /Capture handover revision/ })
+      .click();
+    const report = page.locator(".print-handover");
+    await report
+      .getByText("Crew confirmed work complete", { exact: false })
+      .waitFor();
+    const captured = await report.innerText();
+    assert.match(captured, /Residual water demand/);
+    assert.match(captured, /SHA-256/);
+    await page
+      .getByRole("button", { name: /Capture handover revision/ })
+      .click();
+    assert.equal(await report.innerText(), captured);
+    await page.emulateMedia({ media: "print" });
+    const pdf = await page.pdf();
+    assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
+    await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Sign out" }).click();
     ok(
       await admin
@@ -302,7 +333,11 @@ try {
               .objectStore("outbox")
               .getAll();
             rows.onsuccess = () => {
-              resolve(rows.result.find(r=>r.payload.description==="Offline bridge inspection"));
+              resolve(
+                rows.result.find(
+                  (r) => r.payload.description === "Offline bridge inspection",
+                ),
+              );
               r.result.close();
             };
             rows.onerror = () => reject(rows.error);
@@ -339,7 +374,8 @@ try {
         await admin
           .from("field_reports")
           .select("id")
-          .eq("organization_id", a.org).eq("description","Offline bridge inspection"),
+          .eq("organization_id", a.org)
+          .eq("description", "Offline bridge inspection"),
       ).length,
       1,
     );

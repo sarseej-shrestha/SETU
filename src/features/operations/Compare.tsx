@@ -1,3 +1,4 @@
+import Handover from "./Handover";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -422,6 +423,12 @@ export default function Compare({
               </fieldset>
             ),
         )}
+      <Handover
+        key={scope.incident}
+        db={db}
+        scope={scope}
+        revision={d.revision}
+      />
     </section>
   );
 }

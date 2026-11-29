@@ -23,3 +23,27 @@
 .operations-workspace fieldset {
   padding: 1rem;
 }
+
+.print-handover {
+  overflow-wrap: anywhere;
+}
+@media print {
+  body:has(.print-handover) {
+    background: white;
+    color: black;
+  }
+  body:has(.print-handover) * {
+    visibility: hidden;
+  }
+  body .print-handover,
+  body .print-handover * {
+    visibility: visible;
+    color: black;
+  }
+  body .print-handover {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    background: white;
+  }
+}

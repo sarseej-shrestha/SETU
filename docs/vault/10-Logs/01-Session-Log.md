@@ -15,3 +15,5 @@ Three provider GET requests succeeded. See [[01-Source-Register]] for response i
 November 29. SETU-001 integrated at 64a890c. npm run contracts:check, npm run typecheck, npm test (50), npm run build, Python evaluation (14) and vault checks exited 0. The application still needs durable incident state.
 
 November 29 implementation. SETU-002 through 012 implementation SHAs are recorded on their task cards. The Python evaluation suite reached 39 passing checks. Real historical source data and exercise planning outputs remain distinct. The CLI permits frozen replay. Local Supabase integration exercised two accounts, RLS, racing approvals, stale lease owners and stock consumption. Production Chromium now runs the offline lifecycle via supabase/tests/tenant-workflow.mjs. No founder time was charged or estimated as actual. No hosted services changed.
+
+SETU-014 integrated 618e0f1. Production Chromium exercised review acceptance, a real worker claim and solve, an atomic approval, recorded inspection outcome, explicit delegation to the second account and field completion. The underlying RPC checks remain independently runnable. Target dates remain provisional.

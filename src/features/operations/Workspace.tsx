@@ -32,7 +32,9 @@ function IncidentList({
   const [rows, setRows] = useState<Incident[]>([]);
   const [message, setMessage] = useState("Loading incidents…");
   const [refresh, setRefresh] = useState(0);
-  const [selected, setSelected] = useState("");
+  const [selected, setSelected] = useState(
+    new URLSearchParams(location.search).get("incident") ?? "",
+  );
   const chosen = rows.find((r) => r.id === selected) ?? rows[0];
   const scope = useMemo(
     () => (chosen ? { user, org, incident: chosen.id } : null),
