@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Allocation": {
+      "additionalProperties": false,
+      "description": "Exclusive reachable origin and dedicated site during a half-open interval.",
+      "properties": {
+        "origin": {
+          "minLength": 1,
+          "title": "Origin",
+          "type": "string"
+        },
+        "site": {
+          "minLength": 1,
+          "title": "Site",
+          "type": "string"
+        },
+        "start_s": {
+          "minimum": 0,
+          "title": "Start S",
+          "type": "integer"
+        },
+        "end_s": {
+          "exclusiveMinimum": 0,
+          "title": "End S",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "origin",
+        "site",
+        "start_s",
+        "end_s"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Origin": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "people": {
+          "exclusiveMinimum": 0,
+          "title": "People",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "people"
+      ],
+      "title": "Origin",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "stock_ml": {
+          "minimum": 0,
+          "title": "Stock Ml",
+          "type": "integer"
+        },
+        "throughput_ml_per_hour": {
+          "minimum": 0,
+          "title": "Throughput Ml Per Hour",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "stock_ml",
+        "throughput_ml_per_hour"
+      ],
+      "title": "Site",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "water-reference.v1",
+      "title": "Version",
+      "type": "string"
+    },
+    "horizon_s": {
+      "exclusiveMinimum": 0,
+      "maximum": 43200,
+      "title": "Horizon S",
+      "type": "integer"
+    },
+    "exercise_ml_per_person_hour": {
+      "exclusiveMinimum": 0,
+      "title": "Exercise Ml Per Person Hour",
+      "type": "integer"
+    },
+    "origins": {
+      "items": {
+        "$ref": "#/$defs/Origin"
+      },
+      "minItems": 1,
+      "title": "Origins",
+      "type": "array"
+    },
+    "sites": {
+      "items": {
+        "$ref": "#/$defs/Site"
+      },
+      "title": "Sites",
+      "type": "array"
+    },
+    "allocations": {
+      "items": {
+        "$ref": "#/$defs/Allocation"
+      },
+      "title": "Allocations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "horizon_s",
+    "exercise_ml_per_person_hour",
+    "origins",
+    "sites",
+    "allocations"
+  ],
+  "title": "WaterCase",
+  "type": "object"
+}

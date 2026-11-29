@@ -58,3 +58,13 @@ The restricted environment denied TCP listening (`EPERM`) and headless Chromium 
 ## December engineering work
 
 Open [the project vault](docs/vault/00-Home.md) for task dependencies and acceptance evidence. Run `python3 docs/vault/validate_vault.py` to check its integrity. See [CONTRIBUTING.md](CONTRIBUTING.md) for local verification.
+
+The water-accounting reference uses Python 3.13 or 3.14 and uv (verified with 0.13.10). From the repository root:
+
+```sh
+export PYTHONPATH=services/engine/src
+uv run --project services/engine --frozen pytest -q evaluation
+uv run --project services/engine --frozen python services/engine/export_schema.py | diff - contracts/schema/water-reference.v1.json
+```
+
+The fixture supplies reachable service intervals and an exercise consumption rate. Its result measures modeled unmet people-hours. It does not authorize movement or record actual deliveries.

@@ -1,0 +1,8 @@
+{
+  "version": "water-reference.v1",
+  "horizon_s": 7200,
+  "exercise_ml_per_person_hour": 1000,
+  "origins": [{"id":"village", "people":10}],
+  "sites": [{"id":"tank", "stock_ml":7500, "throughput_ml_per_hour":5000}],
+  "allocations": [{"origin":"village","site":"tank","start_s":0,"end_s":7200}]
+}
