@@ -1,6 +1,6 @@
 ---
 id: SETU-012
-status: in_progress
+status: done
 priority: release
 owner: Raman
 reviewer: Sarseej
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-011", "SETU-007"]
 branch: feat/s12-approval-jobs
 target: 2026-12-09
-commits: []
-evidence: []
+commits: ["d79100d"]
+evidence: ["Real local database tests passed before and after integration. Includes observed branch guard, stale lease, stock rollback and approval race."]
 ---
 # SETU-012 · Atomic approval and durable jobs
 
@@ -20,9 +20,9 @@ Race approvals and expired leases. Verify rollback, idempotency, stock and fence
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected atomic approval and durable jobs modules.
-- [ ] Race approvals and expired leases. Verify rollback, idempotency, stock and fenced publication.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected atomic approval and durable jobs modules.
+- [x] Race approvals and expired leases. Verify rollback, idempotency, stock and fenced publication.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
