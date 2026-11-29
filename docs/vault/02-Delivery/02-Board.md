@@ -2,9 +2,9 @@
 
 - done [[SETU-000]]
 - done [[SETU-001]]
-- in_progress [[SETU-002]]
-- backlog [[SETU-003]]
-- backlog [[SETU-004]]
+- done [[SETU-002]]
+- ready [[SETU-003]]
+- ready [[SETU-004]]
 - backlog [[SETU-005]]
 - backlog [[SETU-006]]
 - backlog [[SETU-007]]

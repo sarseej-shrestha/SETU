@@ -4,9 +4,9 @@
 |---|---|---|---:|---|
 | [[SETU-000]] | done | Sarseej | 6 | chore/s00-repository-audit |
 | [[SETU-001]] | done | Sarseej | 4 | feat/s01-domain-contracts |
-| [[SETU-002]] | in_progress | Sarseej | 6 | test/s02-accounting-reference |
-| [[SETU-003]] | backlog | Sarseej | 6 | feat/s03-observation-replay |
-| [[SETU-004]] | backlog | Sarseej | 6 | feat/s04-timed-graph |
+| [[SETU-002]] | done | Sarseej | 6 | test/s02-accounting-reference |
+| [[SETU-003]] | ready | Sarseej | 6 | feat/s03-observation-replay |
+| [[SETU-004]] | ready | Sarseej | 6 | feat/s04-timed-graph |
 | [[SETU-005]] | backlog | Sarseej | 8 | feat/s05-action-search |
 | [[SETU-006]] | backlog | Sarseej | 8 | feat/s06-conditional-policy |
 | [[SETU-007]] | backlog | Sarseej | 4 | test/s07-planner-validity |

@@ -1,6 +1,6 @@
 ---
 id: SETU-002
-status: in_progress
+status: done
 priority: release
 owner: Sarseej
 reviewer: Raman
@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: ["SETU-001"]
 branch: test/s02-accounting-reference
 target: 2026-12-01
-commits: []
-evidence: []
+commits: ["bf75d3c"]
+evidence: ["20 independent reference and contract tests passed after integration."]
 ---
 # SETU-002 · Independent accounting reference
 
@@ -20,9 +20,9 @@ Hand-check depletion and throughput using a separate people-hour integral.
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected independent accounting reference modules.
-- [ ] Hand-check depletion and throughput using a separate people-hour integral.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Verify dependency evidence and inspect the affected independent accounting reference modules.
+- [x] Hand-check depletion and throughput using a separate people-hour integral.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 
