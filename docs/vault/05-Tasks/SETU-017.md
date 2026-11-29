@@ -1,6 +1,6 @@
 ---
 id: SETU-017
-status: backlog
+status: ready
 priority: release
 owner: Raman
 reviewer: Sarseej
