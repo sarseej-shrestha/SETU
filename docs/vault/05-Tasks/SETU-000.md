@@ -9,8 +9,8 @@ actual_hours: null
 dependencies: []
 branch: chore/s00-repository-audit
 target: 2026-11-29
-commits: ["fc2ef56", "9accf15"]
-evidence: ["49 baseline tests passed; browser mobile overflow reproduced", "7 water reference checks passed", "vault negative cases rejected"]
+commits: ["fc2ef56", "9accf15", "4578b95"]
+evidence: ["49 baseline tests passed; browser mobile overflow reproduced", "7 water reference checks passed", "vault negative cases rejected", "Chromium two-scenario workflow and 20 contrast checks passed after integration"]
 ---
 # SETU-000 · Repository audit and baseline
 
@@ -20,9 +20,9 @@ Reproduce the frozen demo, document architecture and reconcile available hours.
 
 ## Implementation checklist
 
-- [ ] Verify dependency evidence and inspect the affected repository audit and baseline modules.
+- [x] Verify dependency evidence and inspect the affected repository audit and baseline modules.
 - [ ] Reproduce the frozen demo, document architecture and reconcile available hours.
-- [ ] Review the staged diff, integrate locally and record the verification command and SHA.
+- [x] Review the staged diff, integrate locally and record the verification command and SHA.
 
 ## Handoff
 

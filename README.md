@@ -53,7 +53,7 @@ The recording workflow uses headless Chromium, a recording-only pointer overlay,
 
 Unit/DOM tests cover analytical results, the guided lifecycle, manual closure/route consequences, budget comparisons, cursor events, missing-control failures and WCAG palette calculations. The TypeScript/production build is also checked. Browser QA adds rendered contrast and screenshots at 1920×1080 and 1440×900 for every module and both regional scenarios.
 
-The restricted environment denied TCP listening (`EPERM`) and headless Chromium launch (`SIGABRT` / process permission errors) in this change session. New browser screenshots, rendered contrast checks, recording rehearsal and MP4 verification remain pending a permitted Terminal run. Existing untracked media predates the changes and was preserved; its presence does not validate this revision.
+Local Chromium passed both regional exercises, the 390 px layout check, 20 contrast audits and the recording rehearsal on November 29. Screenshots and the contrast report are written under `demo-assets/.qa/`. MP4 export and production service-worker reload have separate verification requirements.
 
 ## December engineering work
 

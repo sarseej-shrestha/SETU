@@ -5,3 +5,9 @@
 [[00-Home]]
 
 Vault commit fc2ef56. Validator and four invalid-copy cases passed before integration. Reference commit 9accf15. From repository root with PYTHONPATH=services/engine/src, uv run --project services/engine --frozen pytest -q evaluation exited 0 (7 tests), and export_schema.py output matched the committed JSON. With 20 demanded people-hours and 7.5 supported by finite stock, the reference obtained 12.5 unmet. Actual founder labor remains unknown.
+
+## November 29 baseline verification
+
+At 78da8da, a layout probe found the document settled at 390 px, and Chromium reported bridge glyph contrast of 4.46 against a required 4.5. Commit 4578b95 gives the glyph a light fill while preserving its status-colored outline and checks the settled responsive layout within two seconds. SETU_URL=http://127.0.0.1:5191 npm run test:e2e exited 0 before and after fast-forward integration. Both exercises, all eight steps, 20 contrast audits and the recording rehearsal ran. npm test (49), npm run typecheck, npm run build and npm run format:check exited 0. The already-loaded exercise also ran with network access disabled. Production service-worker reload remains a separate release gate.
+
+Three provider GET requests succeeded. See [[01-Source-Register]] for response identities. No founder hours were reported. Next action for calendar reconciliation is to record each founder's available hours for the two release windows.
