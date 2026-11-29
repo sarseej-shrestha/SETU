@@ -1,8 +1,8 @@
 # Board
 
 - done [[SETU-000]]
-- in_progress [[SETU-001]]
-- backlog [[SETU-002]]
+- done [[SETU-001]]
+- ready [[SETU-002]]
 - backlog [[SETU-003]]
 - backlog [[SETU-004]]
 - backlog [[SETU-005]]
@@ -11,7 +11,7 @@
 - backlog [[SETU-008]]
 - backlog [[SETU-009]]
 - backlog [[SETU-010]]
-- backlog [[SETU-011]]
+- ready [[SETU-011]]
 - backlog [[SETU-012]]
 - backlog [[SETU-013]]
 - backlog [[SETU-014]]
