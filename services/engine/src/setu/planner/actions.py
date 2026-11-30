@@ -123,7 +123,9 @@ def command_sets(
         prior = next((c for c in reversed(previous) if c.crew == crew.id), None)
         node = prior.target_node if prior else crew.node
         available = prior.finish_s if prior else crew.available_s
-        choices = [None] if node in menu.safe_wait else []
+        choices = (
+            [None] if available >= menu.horizon_s or node in menu.safe_wait else []
+        )
         for action in sorted(menu.actions, key=lambda a: a.id):
             if (
                 action.id in previous_actions

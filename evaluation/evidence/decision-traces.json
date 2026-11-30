@@ -1,0 +1,11718 @@
+[
+ {
+  "family": "correlated_failures",
+  "seed": 271,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ],
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 13,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      22
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "11/200"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      22,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "11/200",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "correlated_failures",
+  "seed": 541,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 6,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 10,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ],
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/6"
+    }
+   ],
+   "realized_loss": "1/6",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 11,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      20
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/18"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      20,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "1/18",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 11,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       11,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 11,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 11,
+       "finish_s": 20,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 11,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/18",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/18"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       11,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         11,
+         20,
+         [
+          [
+           "tank",
+           11
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 10,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       10,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 10,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 10,
+       "finish_s": 19,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 10,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "19/360",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "19/360"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       10,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         10,
+         19,
+         [
+          [
+           "tank",
+           10
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "correlated_failures",
+  "seed": 821,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 2,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 9,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ],
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 15,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      24
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/50"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      24,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "3/50",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 2,
+      "finish_s": 15,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 2,
+        "arrive_s": 6
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       2,
+       15,
+       [
+        [
+         "gauge",
+         2
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 2,
+      "finish_s": 15,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 2,
+        "arrive_s": 6
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 15,
+       "finish_s": 24,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 15,
+         "arrive_s": 19
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/50",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/50"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       2,
+       15,
+       [
+        [
+         "gauge",
+         2
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         15,
+         24,
+         [
+          [
+           "tank",
+           15
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       13,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       13,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "unsafe_recovery",
+  "seed": 271,
+  "realized_world": "west",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 13,
+   "observed": "west",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      22
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "11/200"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      22,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "11/200",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "unsafe_recovery",
+  "seed": 541,
+  "realized_world": "west",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 6,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 10,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/6"
+    }
+   ],
+   "realized_loss": "1/6",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 11,
+   "observed": "west",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      20
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/18"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      20,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "1/18",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 11,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       11,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 11,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 11,
+       "finish_s": 20,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 11,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/18",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/18"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       11,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         11,
+         20,
+         [
+          [
+           "alternate",
+           11
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 10,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       10,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 10,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 10,
+       "finish_s": 19,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 10,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "1/6",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "1/6"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "19/360",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "19/360"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "1/6",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       10,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         10,
+         19,
+         [
+          [
+           "alternate",
+           10
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "unsafe_recovery",
+  "seed": 821,
+  "realized_world": "west",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 2,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 9,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 2,
+   "observation_at_s": 15,
+   "observed": "west",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      24
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/50"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      24,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "3/50",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 2,
+      "finish_s": 15,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 2,
+        "arrive_s": 6
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       2,
+       15,
+       [
+        [
+         "gauge",
+         2
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 2,
+      "finish_s": 15,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 2,
+        "arrive_s": 6
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 15,
+       "finish_s": 24,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 15,
+         "arrive_s": 19
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/50",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/50"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       2,
+       15,
+       [
+        [
+         "gauge",
+         2
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         15,
+         24,
+         [
+          [
+           "alternate",
+           15
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       13,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       13,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "parallel_inspection",
+  "seed": 271,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "south",
+     "kind": "respond",
+     "target_node": "south",
+     "target": "south",
+     "required": "deliver",
+     "duration_s": 2,
+     "load_ml": 30,
+     "cost": 1
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "always",
+     "start": "depot",
+     "end": "south",
+     "mode": "van",
+     "seconds": 2,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "south",
+     "paths": [
+      [
+       "always"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank",
+    "south"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    },
+    {
+     "origin": "south",
+     "people": 5,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 1800,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 21,
+   "observation_at_s": 12,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      21
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "21/400"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      21,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    },
+    {
+     "origin": "south",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/12"
+    }
+   ],
+   "realized_loss": "163/1200",
+   "realized_coverage": "9/14"
+  },
+  "baseline": {
+   "candidate": 24,
+   "observation_at_s": 13,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    },
+    {
+     "origin": "south",
+     "interval": [
+      0,
+      4
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "1/180"
+    },
+    {
+     "origin": "south",
+     "interval": [
+      4,
+      60
+     ],
+     "stock_ml": "30",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "7/45",
+   "realized_coverage": "5/14"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 1,
+       "finish_s": 5,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 1,
+         "arrive_s": 3
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "113/720",
+     1,
+     [],
+     [
+      [
+       "unconditional",
+       [
+        [
+         "b",
+         "south",
+         1,
+         5,
+         [
+          [
+           "always",
+           1
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 0,
+       "finish_s": 4,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 0,
+         "arrive_s": 2
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "7/45",
+     1,
+     [],
+     [
+      [
+       "unconditional",
+       [
+        [
+         "a",
+         "south",
+         0,
+         4,
+         [
+          [
+           "always",
+           0
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     2,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     2,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "25/144",
+     2,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "25/144",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "south",
+       "start_s": 13,
+       "finish_s": 17,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 13,
+         "arrive_s": 15
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "25/144",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "17/720"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "25/144",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "south",
+         13,
+         17,
+         [
+          [
+           "always",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "83/600",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-9/14",
+     "83/600",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "south",
+      "start_s": 1,
+      "finish_s": 5,
+      "target_node": "south",
+      "route": [
+       {
+        "edge": "always",
+        "depart_s": 1,
+        "arrive_s": 3
+       }
+      ],
+      "load_ml": 30
+     }
+    ],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "113/720",
+     1,
+     [
+      [
+       "b",
+       "south",
+       1,
+       5,
+       [
+        [
+         "always",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     2,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     2,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "31/180",
+     2,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "31/180",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/30",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "7/30",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "south",
+       "start_s": 12,
+       "finish_s": 16,
+       "target_node": "south",
+       "route": [
+        {
+         "edge": "always",
+         "depart_s": 12,
+         "arrive_s": 14
+        }
+       ],
+       "load_ml": 30
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "31/180",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/45"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "31/180",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "south",
+         12,
+         16,
+         [
+          [
+           "always",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "163/1200",
+       "coverage": "9/14",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ],
+        [
+         "south",
+         "1/12"
+        ]
+       ],
+       "coverage_shortfall": "5/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-9/14",
+     "163/1200",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     },
+     {
+      "crew": "b",
+      "action": "south",
+      "start_s": 1,
+      "finish_s": 5,
+      "target_node": "south",
+      "route": [
+       {
+        "edge": "always",
+        "depart_s": 1,
+        "arrive_s": 3
+       }
+      ],
+      "load_ml": 30
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "113/720",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/144"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "113/720",
+     2,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ],
+      [
+       "b",
+       "south",
+       1,
+       5,
+       [
+        [
+         "always",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "south",
+      "start_s": 0,
+      "finish_s": 4,
+      "target_node": "south",
+      "route": [
+       {
+        "edge": "always",
+        "depart_s": 0,
+        "arrive_s": 2
+       }
+      ],
+      "load_ml": 30
+     }
+    ],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "7/45",
+     1,
+     [
+      [
+       "a",
+       "south",
+       0,
+       4,
+       [
+        [
+         "always",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "south",
+      "start_s": 0,
+      "finish_s": 4,
+      "target_node": "south",
+      "route": [
+       {
+        "edge": "always",
+        "depart_s": 0,
+        "arrive_s": 2
+       }
+      ],
+      "load_ml": 30
+     },
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "7/45",
+       "coverage": "5/14",
+       "cost": 2,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ],
+        [
+         "south",
+         "1/180"
+        ]
+       ],
+       "coverage_shortfall": "9/14"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "-5/14",
+     "7/45",
+     2,
+     [
+      [
+       "a",
+       "south",
+       0,
+       4,
+       [
+        [
+         "always",
+         0
+        ]
+       ]
+      ],
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "mid_traversal_closure",
+  "seed": 271,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       2,
+       18
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 15,
+   "observation_at_s": 12,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      21
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "21/400"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      21,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "21/400",
+   "realized_coverage": "1"
+  },
+  "baseline": {
+   "candidate": 16,
+   "observation_at_s": 12,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      27
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "27/400"
+    },
+    {
+     "origin": "village",
+     "interval": [
+      27,
+      60
+     ],
+     "stock_ml": "60",
+     "depletion_s": null,
+     "unmet_people_hours": "0"
+    }
+   ],
+   "realized_loss": "27/400",
+   "realized_coverage": "1"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 1,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     3,
+     [],
+     [
+      [
+       "unconditional",
+       [
+        [
+         "b",
+         "water",
+         1,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 0,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     3,
+     [],
+     [
+      [
+       "unconditional",
+       [
+        [
+         "a",
+         "water",
+         0,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water",
+         13,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water",
+         13,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "11/200",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "water",
+      "start_s": 1,
+      "finish_s": 27,
+      "target_node": "tank",
+      "route": [
+       {
+        "edge": "tank",
+        "depart_s": 18,
+        "arrive_s": 22
+       }
+      ],
+      "load_ml": 60
+     }
+    ],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     3,
+     [
+      [
+       "b",
+       "water",
+       1,
+       27,
+       [
+        [
+         "tank",
+         18
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water",
+         12,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 27,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 18,
+         "arrive_s": 22
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water",
+         12,
+         27,
+         [
+          [
+           "tank",
+           18
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "21/400",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     },
+     {
+      "crew": "b",
+      "action": "water",
+      "start_s": 1,
+      "finish_s": 27,
+      "target_node": "tank",
+      "route": [
+       {
+        "edge": "tank",
+        "depart_s": 18,
+        "arrive_s": 22
+       }
+      ],
+      "load_ml": 60
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ],
+      [
+       "b",
+       "water",
+       1,
+       27,
+       [
+        [
+         "tank",
+         18
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "water",
+      "start_s": 0,
+      "finish_s": 27,
+      "target_node": "tank",
+      "route": [
+       {
+        "edge": "tank",
+        "depart_s": 18,
+        "arrive_s": 22
+       }
+      ],
+      "load_ml": 60
+     }
+    ],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 3,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     3,
+     [
+      [
+       "a",
+       "water",
+       0,
+       27,
+       [
+        [
+         "tank",
+         18
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "water",
+      "start_s": 0,
+      "finish_s": 27,
+      "target_node": "tank",
+      "route": [
+       {
+        "edge": "tank",
+        "depart_s": 18,
+        "arrive_s": 22
+       }
+      ],
+      "load_ml": 60
+     },
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "27/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "27/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     false,
+     0,
+     "27/400",
+     4,
+     [
+      [
+       "a",
+       "water",
+       0,
+       27,
+       [
+        [
+         "tank",
+         18
+        ]
+       ]
+      ],
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "committed_crew",
+  "seed": 271,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 61,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 1,
+   "observation_at_s": 13,
+   "observed": "east",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "family": "inconclusive",
+  "seed": 271,
+  "realized_world": "east",
+  "visible_input": {
+   "version": "water-plan.v1",
+   "district": "exercise-district",
+   "crews": [
+    {
+     "id": "a",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 0,
+     "payload_ml": 100
+    },
+    {
+     "id": "b",
+     "node": "depot",
+     "mode": "van",
+     "capabilities": [
+      "deliver",
+      "observe"
+     ],
+     "available_s": 1,
+     "payload_ml": 100
+    }
+   ],
+   "actions": [
+    {
+     "id": "water",
+     "kind": "respond",
+     "target_node": "tank",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    },
+    {
+     "id": "inspect",
+     "kind": "inspect",
+     "target_node": "gauge",
+     "target": "bridge",
+     "required": "observe",
+     "duration_s": 8,
+     "load_ml": 0,
+     "cost": 1
+    },
+    {
+     "id": "water2",
+     "kind": "respond",
+     "target_node": "second",
+     "target": "village",
+     "required": "deliver",
+     "duration_s": 5,
+     "load_ml": 60,
+     "cost": 3
+    }
+   ],
+   "edges": [
+    {
+     "id": "tank",
+     "start": "depot",
+     "end": "tank",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "gauge",
+     "start": "depot",
+     "end": "gauge",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    },
+    {
+     "id": "alternate",
+     "start": "depot",
+     "end": "second",
+     "mode": "van",
+     "seconds": 4,
+     "closed": []
+    }
+   ],
+   "routes": [
+    {
+     "origin": "depot",
+     "destination": "tank",
+     "paths": [
+      [
+       "tank"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "gauge",
+     "paths": [
+      [
+       "gauge"
+      ]
+     ]
+    },
+    {
+     "origin": "depot",
+     "destination": "second",
+     "paths": [
+      [
+       "alternate"
+      ]
+     ]
+    }
+   ],
+   "safe_wait": [
+    "depot",
+    "gauge",
+    "second",
+    "tank"
+   ],
+   "depot": "depot",
+   "stock_ml": 100,
+   "horizon_s": 60,
+   "deadline_s": 40,
+   "coverage_basis_points": 10000,
+   "services": [
+    {
+     "origin": "village",
+     "people": 9,
+     "rate_ml_h": 360,
+     "throughput_ml_h": 3600,
+     "initial_ml": 0,
+     "reachable": [
+      [
+       0,
+       60
+      ]
+     ]
+    }
+   ],
+   "worlds": [
+    {
+     "id": "east",
+     "closures": [
+      [
+       "alternate",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "east",
+      "inconclusive"
+     ]
+    },
+    {
+     "id": "west",
+     "closures": [
+      [
+       "tank",
+       0,
+       60
+      ]
+     ],
+     "outcomes": [
+      "west",
+      "inconclusive"
+     ]
+    }
+   ],
+   "access_groups": [
+    [
+     "alternate",
+     "tank"
+    ]
+   ],
+   "assumptions": [
+    "Exercise only. Equipped crews load at depot. Each staffed entrance serves the same disjoint village; access windows supplied. Waiting locations confirmed safe throughout horizon."
+   ]
+  },
+  "selected": {
+   "candidate": 0,
+   "observation_at_s": null,
+   "observed": "unconditional",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "baseline": {
+   "candidate": 4,
+   "observation_at_s": 13,
+   "observed": "inconclusive",
+   "service": [
+    {
+     "origin": "village",
+     "interval": [
+      0,
+      60
+     ],
+     "stock_ml": "0",
+     "depletion_s": null,
+     "unmet_people_hours": "3/20"
+    }
+   ],
+   "realized_loss": "3/20",
+   "realized_coverage": "0"
+  },
+  "search": "complete_within_declared_space",
+  "candidates": [
+   {
+    "initial": [],
+    "branches": {
+     "unconditional": []
+    },
+    "metrics": [
+     [
+      "east",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "unconditional",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 0,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     0,
+     [],
+     [
+      [
+       "unconditional",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "inconclusive": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "inconclusive": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "inconclusive": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "b",
+      "action": "inspect",
+      "start_s": 1,
+      "finish_s": 13,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 1,
+        "arrive_s": 5
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "a",
+       "action": "water",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "inconclusive": [],
+     "west": [
+      {
+       "crew": "a",
+       "action": "water2",
+       "start_s": 13,
+       "finish_s": 22,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 13,
+         "arrive_s": 17
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "11/200",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "11/200"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "b",
+       "inspect",
+       1,
+       13,
+       [
+        [
+         "gauge",
+         1
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "a",
+         "water",
+         13,
+         22,
+         [
+          [
+           "tank",
+           13
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "a",
+         "water2",
+         13,
+         22,
+         [
+          [
+           "alternate",
+           13
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "inconclusive": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     1,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [],
+     "inconclusive": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       []
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "inconclusive": [],
+     "west": []
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       []
+      ]
+     ]
+    ]
+   },
+   {
+    "initial": [
+     {
+      "crew": "a",
+      "action": "inspect",
+      "start_s": 0,
+      "finish_s": 12,
+      "target_node": "gauge",
+      "route": [
+       {
+        "edge": "gauge",
+        "depart_s": 0,
+        "arrive_s": 4
+       }
+      ],
+      "load_ml": 0
+     }
+    ],
+    "branches": {
+     "east": [
+      {
+       "crew": "b",
+       "action": "water",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "tank",
+       "route": [
+        {
+         "edge": "tank",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ],
+     "inconclusive": [],
+     "west": [
+      {
+       "crew": "b",
+       "action": "water2",
+       "start_s": 12,
+       "finish_s": 21,
+       "target_node": "second",
+       "route": [
+        {
+         "edge": "alternate",
+         "depart_s": 12,
+         "arrive_s": 16
+        }
+       ],
+       "load_ml": 60
+      }
+     ]
+    },
+    "metrics": [
+     [
+      "east",
+      "east",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ],
+     [
+      "east",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "inconclusive",
+      {
+       "loss_people_hours": "3/20",
+       "coverage": "0",
+       "cost": 1,
+       "residual_by_origin": [
+        [
+         "village",
+         "3/20"
+        ]
+       ],
+       "coverage_shortfall": "1"
+      }
+     ],
+     [
+      "west",
+      "west",
+      {
+       "loss_people_hours": "21/400",
+       "coverage": "1",
+       "cost": 4,
+       "residual_by_origin": [
+        [
+         "village",
+         "21/400"
+        ]
+       ],
+       "coverage_shortfall": "0"
+      }
+     ]
+    ],
+    "rank": [
+     true,
+     "0",
+     "3/20",
+     4,
+     [
+      [
+       "a",
+       "inspect",
+       0,
+       12,
+       [
+        [
+         "gauge",
+         0
+        ]
+       ]
+      ]
+     ],
+     [
+      [
+       "east",
+       [
+        [
+         "b",
+         "water",
+         12,
+         21,
+         [
+          [
+           "tank",
+           12
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "inconclusive",
+       []
+      ],
+      [
+       "west",
+       [
+        [
+         "b",
+         "water2",
+         12,
+         21,
+         [
+          [
+           "alternate",
+           12
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+]

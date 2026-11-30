@@ -159,7 +159,12 @@ def validate(case):
 
 
 def solve(
-    case: Case, *, max_policies=10000, timeout_s=4.0, cancelled=lambda: False
+    case: Case,
+    *,
+    objective="water.v1",
+    max_policies=10000,
+    timeout_s=4.0,
+    cancelled=lambda: False,
 ) -> Result:
     end = monotonic() + timeout_s
     best: list[Candidate] = []
@@ -178,6 +183,8 @@ def solve(
 
     count = 0
     try:
+        if objective not in ("water.v1", "water.leximax.v2"):
+            raise ValueError("unknown objective")
         validate(case)
         if not 1 <= max_policies <= 10000:
             raise ValueError("unsupported_workload")
@@ -237,10 +244,22 @@ def solve(
                 coverage = min(s.coverage for _, _, s in metrics)
                 loss = max(s.loss_people_hours for _, _, s in metrics)
                 cost = max(s.cost for _, _, s in metrics)
+                # Compare the remaining scenario losses before cost only in the
+                # opt-in objective. Ambiguous observations use their worst result.
+                tail = ()
+                if objective == "water.leximax.v2":
+                    worst_by_world = {}
+                    for world_id, _, score in metrics:
+                        worst_by_world[world_id] = max(
+                            worst_by_world.get(world_id, score.loss_people_hours),
+                            score.loss_people_hours,
+                        )
+                    tail = tuple(sorted(worst_by_world.values(), reverse=True)[1:])
                 rank = (
                     coverage < case.floor,
                     -coverage if coverage < case.floor else 0,
                     loss,
+                    *tail,
                     cost,
                     _key(initial),
                     tuple((o, _key(cs)) for o, cs in branches),
