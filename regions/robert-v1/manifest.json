@@ -1,0 +1,50 @@
+{
+  "version": "robert.exercise.v1",
+  "scripts": [
+    "sustained",
+    "temporary",
+    "clear"
+  ],
+  "objectives": [
+    "water.v1",
+    "water.leximax.v2"
+  ],
+  "operational_default": "water.v1",
+  "comparator_selection": "Lowest sum of independently evaluated unmet people-hours across all 54 script/variation/world rows, stable baseline name tie break. All four frozen adaptive baselines eligible.",
+  "assumptions": "Equal enumeration of three scripts, each nominal plus four one-input perturbations at 75% and 125%, both observable worlds. Scenario stress totals, no calibrated probabilities. Two motor crews share the same lot and action/route menus in all policies. All controls get the same inspection release after travel plus duration.",
+  "metrics": [
+    "unmet people-hours",
+    "deadline coverage",
+    "inspection crew seconds",
+    "operating cost units",
+    "stock drawn mL",
+    "resource and stock feasibility",
+    "initial and conditional actions",
+    "search completion"
+  ],
+  "sources": {
+    "OSM": "ODbL 1.0, \u00a9 OpenStreetMap contributors. Source revision, original hash and acquisition date in regions/us-sector.json. Derived geometry also ODbL.",
+    "GFM": "Copernicus Emergency Management Service, historical 2024-02-27 scene. Collection STAC license: other, provider terms https://global-flood.emergency.copernicus.eu/terms-of-service/. Package contains a derived window summary and asset hashes.",
+    "NWPS": "NOAA NWS ROBL1, stage at gauge, datum mapping to roads unknown. https://api.water.noaa.gov/nwps/v1/gauges/robl1/stageflow \u00b7 https://www.weather.gov/disclaimer . Source time, station revision and payload hash in gauge.json."
+  },
+  "sha256": {
+    "evaluation/benchmark.py": "b636090f570acf6e789b65d712ece0543db455afc7c4f0b596e22f7238722546",
+    "evaluation/evidence/tangipahoa-gfm-20240227.json": "1a4547cbaa0501fdf2cd7c2346d217e0b493047d6c81f07636bd452fe28e79e4",
+    "evaluation/feasibility_reference.py": "08d987307e87f4150c76bf89de6f269e510fbba93f16590e1a00a44343378075",
+    "evaluation/robert_comparison.py": "eecd54139381851162df453567c61127fe7914280335da463dfc8f1778e3a62d",
+    "regions/robert-v1/gauge.json": "0deadb8c58e8da781d04f4d59dd76a236c867d42fda5d3dcf1c9cf7a71950bf1",
+    "regions/robert-v1/locations.geojson": "68df0d0fb75784c185f545975dcc5ef947312a0be2764c389644088de726d7cc",
+    "regions/robert-v1/package.py": "5abb4d0f311cdc0d667cb49e8832e84e4582ee73398ae7014b90943060ca910f",
+    "regions/robert-v1/setup.csv": "5d5005ce40bfc49a9ba83e084d03293229dbdee0ca23635cde296fdbde3dd11f",
+    "regions/us-sector.json": "bab9fa563ee97ee979b9e925f76debe4e449c826e4eb8ec07c1d61a148aae313",
+    "services/engine/src/setu/planner/__main__.py": "d28fa5699b5ed4576b44e9fecd7fe4f45019c431ad2fd32c25d4120edc5aaad2",
+    "services/engine/src/setu/planner/actions.py": "7662f87924e9cfd29faccd77c2dfdccddcc6a5ecd684bb4e7186b38d8ed7e209",
+    "services/engine/src/setu/planner/observations.py": "5ac09d931e092c2da7363565b5293ffd01f67ec96f6f64ed95fbb84cb225af0d",
+    "services/engine/src/setu/planner/policies.py": "9de0964a42137d7da58085f5dbe8cd8e3161bcce0b9ef1b531b03e6a61b1f004",
+    "services/engine/src/setu/planner/routing.py": "8c903289900d0b01d5883a760c94556db9dbd864311ff2d77d8de6cc7b24ac8f",
+    "services/engine/src/setu/planner/sensitivity.py": "5965399553c1450cd3f27eddf56112eb09fc5f70102a3e003d54b7ac56f1de05",
+    "services/engine/src/setu/planner/verify.py": "c3302accce705a232e3524477070752ab56ea4bcff720e84f36e4fd6eef5d3fc",
+    "services/engine/src/setu/planner/wire.py": "85b368dfb3cf09ff27f585c63d0a4963f829096eb9bb343072fbf9037bb2619e",
+    "services/engine/uv.lock": "ae5dcd22f1248dd2a95c6102b7539ed67f33697876b911db9efd0726c5a4a8df"
+  }
+}

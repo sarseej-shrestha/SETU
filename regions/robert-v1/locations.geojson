@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "depot",
+        "node": "123997806",
+        "provenance": "exercise assumption",
+        "source": "Mobile staging assignment at mapped OSM road node",
+        "date": "2026-11-30",
+        "input": {
+          "key": "stock_ml",
+          "value": 10000,
+          "unit": "mL",
+          "date": "2026-11-30",
+          "source": "Robert exercise specification",
+          "provenance": "exercise assumption"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.358741,
+          30.506587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "inspection",
+        "node": "123997809",
+        "provenance": "exercise assumption",
+        "source": "Mobile staging assignment at mapped OSM road node",
+        "date": "2026-11-30",
+        "input": {
+          "key": "inspection_s",
+          "value": 60,
+          "unit": "s",
+          "date": "2026-11-30",
+          "source": "Robert exercise specification",
+          "provenance": "exercise assumption"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.3606944,
+          30.5067414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "water entrance",
+        "node": "123997815",
+        "provenance": "exercise assumption",
+        "source": "Mobile staging assignment at mapped OSM road node",
+        "date": "2026-11-30",
+        "input": {
+          "key": "throughput_ml_h",
+          "value": 40000,
+          "unit": "mL/h",
+          "date": "2026-11-30",
+          "source": "Robert exercise specification",
+          "provenance": "exercise assumption"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.3636419,
+          30.5069675
+        ]
+      }
+    }
+  ]
+}

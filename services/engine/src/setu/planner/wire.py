@@ -82,7 +82,12 @@ class PlannerInput(Contract):
 def run(payload: str, **limits):
     try:
         spec = PlannerInput.model_validate_json(payload)
-        result = solve(spec.case(), **limits)
+        case = spec.case()
+        result = solve(case, **limits)
+        if spec.district == "robert-exercise.v1" and result.alternatives and not limits:
+            from .sensitivity import compare
+
+            return {**asdict(result), "exercise_comparison": compare(case, result)}
     except ValueError as exc:
         result = Result("invalid_input", (), 0, str(exc))
     return asdict(result)

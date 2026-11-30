@@ -1,3 +1,8 @@
+import StudyTask from "./StudyTask";
+import RegionalSetup, {
+  RegionalComparison,
+  type Analysis,
+} from "./RegionalSetup";
 import EvidencePanel from "./EvidencePanel";
 import Handover from "./Handover";
 import { useEffect, useState } from "react";
@@ -41,6 +46,7 @@ export type State = {
   }[];
   restrictions: { edge_id: string; reason: string }[];
   input: null | {
+    district: string;
     horizon_s: number;
     deadline_s: number;
     coverage_basis_points: number;
@@ -65,6 +71,7 @@ export type State = {
     assumptions: string[];
     result: {
       status: string;
+      exercise_comparison?: Analysis;
       reason: string;
       evaluated: number;
       alternatives: Policy[];
@@ -178,6 +185,7 @@ export default function Compare({
   return (
     <section>
       <h2>Incident operations</h2>
+      {d.mode === "exercise" && coordinator && <StudyTask />}
       <p>
         Revision {d.revision} · {d.timezone} · {d.mode}
       </p>
@@ -242,6 +250,18 @@ export default function Compare({
       ) : (
         <p>No confirmed restrictions recorded.</p>
       )}
+      <RegionalSetup
+        state={d}
+        coordinator={coordinator}
+        busy={busy}
+        apply={(settings, trajectory) =>
+          void rpc("prepare_robert_exercise", {
+            settings,
+            trajectory,
+            expected: d.revision,
+          })
+        }
+      />
       <h3>Compare policies</h3>
       <p>
         Limits per district: 2 crews, 6 response actions, 3 uncertain groups, 1
@@ -351,6 +371,9 @@ export default function Compare({
               : ""}
           </p>
           <p>{run.result.reason}</p>
+          {run.result.exercise_comparison && (
+            <RegionalComparison result={run.result.exercise_comparison} />
+          )}
           {run.result.alternatives.map((p, i) => (
             <article key={p.policy_hash}>
               <h4>Policy {i + 1}</h4>

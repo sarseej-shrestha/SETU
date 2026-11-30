@@ -1,3 +1,4 @@
+import { csv, readCsv } from "./regionalInputs";
 import Compare from "./Compare";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Field from "./Field";
@@ -105,6 +106,28 @@ function IncidentList({
       current = false;
     };
   }, [db, org, refresh, user]);
+  const [variant, setVariant] = useState("A");
+  const [resetId, setResetId] = useState(() => crypto.randomUUID());
+  async function resetRegional() {
+    setSaving(true);
+    try {
+      const { data, error } = await db.rpc("reset_robert_exercise", {
+        org,
+        request: resetId,
+        variant,
+        settings: readCsv(csv),
+      });
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+      setResetId(crypto.randomUUID());
+      setSelected(data.id);
+      setRefresh((n) => n + 1);
+    } finally {
+      setSaving(false);
+    }
+  }
   async function save(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
@@ -123,6 +146,34 @@ function IncidentList({
   return (
     <>
       <h2>Incidents</h2>
+      {role === "coordinator" && (
+        <details>
+          <summary>Start a fresh regional exercise</summary>
+          <p>
+            Create a new Robert exercise incident with the frozen setup.
+            Previous assignments and study records remain available.
+          </p>
+          <label>
+            Matched exercise variant
+            <select
+              value={variant}
+              onChange={(e) => {
+                setVariant(e.target.value);
+                setResetId(crypto.randomUUID());
+              }}
+            >
+              <option>A</option>
+              <option>B</option>
+            </select>
+          </label>
+          <button
+            disabled={saving || !navigator.onLine}
+            onClick={() => void resetRegional()}
+          >
+            Create fresh Robert exercise
+          </button>
+        </details>
+      )}
       <p role="status">{message}</p>
       <ul>
         {rows.map((r) => (
@@ -148,7 +199,12 @@ function IncidentList({
               ))}
             </select>
           </label>
-          <Compare db={db} scope={scope} coordinator={role === "coordinator"} />
+          <Compare
+            key={"compare-" + chosen.id}
+            db={db}
+            scope={scope}
+            coordinator={role === "coordinator"}
+          />
           {role !== "viewer" && (
             <Field
               coordinator={role === "coordinator"}

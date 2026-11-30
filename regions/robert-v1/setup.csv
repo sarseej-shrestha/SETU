@@ -1,0 +1,6 @@
+input,value,unit,provenance,source,date
+travel_percent,100,percent,exercise assumption,OSM endpoint distance at 5 m/s times scenario factor,2026-11-30
+inspection_s,60,s,exercise assumption,Scripted observation after arrival,2026-11-30
+people,80,people,exercise assumption,One disjoint reception group,2026-11-30
+throughput_ml_h,40000,mL/h,exercise assumption,One staffed mobile water point,2026-11-30
+stock_ml,10000,mL,exercise assumption,Dispatch lot and maximum single load,2026-11-30

@@ -178,6 +178,10 @@ try {
       ],
       { env: engineEnv },
     );
+    if (process.argv.includes("--regional")) {
+      const { checkRegional } = await import("./robert-browser.mjs");
+      await checkRegional(page, a, b, engineEnv, enginePython);
+    }
     await page.getByLabel("Active incident").selectOption(first.data.id);
     await page.getByLabel("Field observation").fill("Observer at crossing");
     await page.getByRole("button", { name: "Queue report" }).click();

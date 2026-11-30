@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+export async function checkRegional(page, coordinator, field, env, python) {
+  execFileSync(python, ["regions/robert-v1/package.py", "--install"], { env });
+  const settings = Object.fromEntries(
+    readFileSync("regions/robert-v1/setup.csv", "utf8")
+      .trim()
+      .split("\n")
+      .slice(1)
+      .map((line) => {
+        const [key, value, unit, provenance, source, date] = line.split(",");
+        return [key, { value, unit, provenance, source, date }];
+      }),
+  );
+  const body = {
+    org: coordinator.org,
+    request: randomUUID(),
+    settings,
+    variant: "A",
+  };
+  const fresh = await coordinator.client.rpc("reset_robert_exercise", body);
+  assert.ifError(fresh.error);
+  assert.deepEqual(
+    (await coordinator.client.rpc("reset_robert_exercise", body)).data,
+    fresh.data,
+  );
+  assert.match(
+    (await field.client.rpc("reset_robert_exercise", body)).error.message,
+    /authorization_failure/,
+  );
+  const bad = await coordinator.client.rpc("reset_robert_exercise", {
+    ...body,
+    request: randomUUID(),
+    settings: {
+      ...settings,
+      people: { ...settings.people, provenance: "unknown" },
+    },
+  });
+  assert.match(bad.error.message, /missing_inputs/);
+  await page
+    .getByText("Start a fresh regional exercise", { exact: true })
+    .click();
+  await page.getByLabel("Matched exercise variant").selectOption("B");
+  await page
+    .getByRole("button", { name: "Create fresh Robert exercise" })
+    .click();
+  await page.getByText(/reception · 80 people/).waitFor();
+  await page.getByRole("button", { name: "Request ranked policies" }).click();
+  await page.getByText(/Job queued/).waitFor();
+  execFileSync(python, ["supabase/tests/process_one.py", coordinator.org], {
+    env,
+  });
+  await page.getByText("Objectives on this solve snapshot").waitFor();
+  await page.getByText("water.leximax.v2", { exact: true }).waitFor();
+  assert.equal(
+    await page
+      .locator("li")
+      .filter({ hasText: /^(travel|inspection|demand|capacity) (75|125)%/ })
+      .count(),
+    8,
+  );
+  await page
+    .getByRole("button", { name: "Approve policy 1", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Capture handover revision 3", exact: true })
+    .click();
+  await page.locator(".print-handover").getByText(/ODbL/).waitFor();
+  await page.getByText("Timed handover exercise", { exact: true }).click();
+  await page.getByRole("button", { name: "Reveal timed task" }).click();
+  await page.getByRole("button", { name: "Record answer submitted" }).click();
+  assert.match(
+    decodeURIComponent(
+      await page.getByText("Download coded trial").getAttribute("href"),
+    ),
+    /P1,rehearsal,B|P1,rehearsal,A/,
+  );
+  const another = await coordinator.client.rpc("create_incident", {
+    org: coordinator.org,
+    request: randomUUID(),
+    title: "Input setup check",
+    timezone: "America/Chicago",
+    mode: "exercise",
+  });
+  assert.ifError(another.error);
+  await page.reload();
+  await page.getByLabel("Active incident").selectOption(another.data.id);
+  await page
+    .getByText("Robert sector · regional setup and readiness", { exact: true })
+    .click();
+  await page
+    .getByLabel("Import CSV")
+    .setInputFiles("regions/robert-v1/setup.csv");
+  await page.getByText(/CSV loaded/).waitFor();
+  await page
+    .getByLabel("Import GeoJSON")
+    .setInputFiles("regions/robert-v1/locations.geojson");
+  await page.getByText(/GeoJSON loaded/).waitFor();
+  await page.getByLabel("Value for people").fill("91");
+  await page.getByRole("button", { name: "Prepare Robert exercise" }).click();
+  await page.getByText(/reception · 91 people/).waitFor();
+  console.log(
+    "Regional setup, provenance imports, matched reset, scoped RPC, worker objectives, eight sensitivity trials, approval, handover and coded timer verified.",
+  );
+}
