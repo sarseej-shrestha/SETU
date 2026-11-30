@@ -24,3 +24,7 @@ SETU-014 integrated 618e0f1. Production Chromium exercised review acceptance, a 
 SETU-019 integrated db58b5c and recovery artifact a284f02. In a clean detached checkout, scripts/verify-release.sh --local-stack exited 0. The final worker image ran against real PostgreSQL. A separate fresh Supabase stack applied all 15 migrations. evaluation/reproduce_frozen.sh reproduced all non-timing fields. restore_drill.py and both restored_browser.py runs (two-account workflow and expired session) exited 0. Snapshot age at validation was 1.124 s and restore validation took 0.788 s. The release branch passed 39 evaluation tests after integration.
 
 External next action is to secure practitioner access for [[SETU-017]] and an authorized destination for hosted verification. The 16 planned follow-up hours in [[SETU-021]] await real operations. Human time remains unreported.
+
+## Planner diagnosis and independent qualification
+
+Verified the clean ba8fedf baseline and created fix/planner-decision-quality. Replayed all original outcomes, traced six losses and froze the opt-in comparison at 4c355fe. The independent evaluator checked 240 fresh trajectories; eight missing-input requests were rejected. All 43 Python checks passed. Real GDACS, NWPS and GFM reads and both regional imports were repeated. Independent-stack restore and two browser workflows exited zero. See [[06-Implementation-Status]] for the report. Human hours remain unknown. Hosted and surveyed-district verification await the dependencies recorded in [[04-Risks-and-Blockers]].
