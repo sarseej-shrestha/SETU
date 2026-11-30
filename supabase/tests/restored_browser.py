@@ -22,23 +22,38 @@ parser.add_argument(
     "--report", type=Path, default=root / "evaluation/evidence/local-restore.json"
 )
 parser.add_argument("--expired-session", action="store_true")
+parser.add_argument(
+    "--stack", type=Path, help="Isolated Supabase CLI project directory"
+)
 args = parser.parse_args()
-name = json.loads(args.report.read_text())["isolated_database"]
+report = json.loads(args.report.read_text())
+name = report["isolated_database"]
+project = report["project"] if args.stack else "setu-december"
+if args.stack and not re.fullmatch(r"setu-quality-[a-z0-9]+", project):
+    raise ValueError("expected dedicated recovery project")
 if not re.fullmatch(r"setu_restore_[a-f0-9]{32}", name):
     raise ValueError("expected a drill database")
 config = json.loads(
     subprocess.check_output(
-        [os.environ.get("SUPABASE_CLI", "supabase"), "status", "-o", "json"],
+        [
+            os.environ.get("SUPABASE_CLI", "supabase"),
+            "status",
+            *(["--workdir", str(args.stack)] if args.stack else []),
+            "-o",
+            "json",
+        ],
         stderr=subprocess.DEVNULL,
     )
 )
-if config["API_URL"] != "http://127.0.0.1:54321":
+if config["API_URL"] != (
+    "http://127.0.0.1:56321" if args.stack else "http://127.0.0.1:54321"
+):
     raise ValueError("local Supabase required")
 names = {
     kind: "setu_test_" + kind + "_" + uuid4().hex for kind in ("auth", "rest", "kong")
 }
 created = []
-network = "supabase_network_setu-december"
+network = "supabase_network_" + project
 
 
 def docker(*args, **kwargs):
@@ -48,7 +63,7 @@ def docker(*args, **kwargs):
 with tempfile.TemporaryDirectory() as tmp:
     try:
         for kind in ("auth", "rest", "kong"):
-            src = "supabase_" + kind + "_setu-december"
+            src = "supabase_" + kind + "_" + project
             meta = json.loads(docker("inspect", src))[0]
             env = dict(p.split("=", 1) for p in meta["Config"]["Env"])
             if kind in ("auth", "rest"):
@@ -65,13 +80,15 @@ with tempfile.TemporaryDirectory() as tmp:
                     gateway = re.sub(
                         r"(?<=://)(?:supabase_"
                         + alias
-                        + r"_setu-december|"
+                        + "_"
+                        + re.escape(project)
+                        + "|"
                         + alias
                         + r")(?=:)",
                         names[alias],
                         gateway,
                     )
-                if "supabase_db_setu-december" in gateway:
+                if "supabase_db_" + project in gateway:
                     raise ValueError("unexpected database upstream")
                 gateway = re.sub(
                     r"(?<=://)(?:supabase_(?!test_)[\w-]+|edge-runtime|logflare|pg-meta|realtime-dev|realtime|storage-api|studio)(?=:)",

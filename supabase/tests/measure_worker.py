@@ -19,14 +19,26 @@ from psycopg.conninfo import make_conninfo
 p = argparse.ArgumentParser()
 p.add_argument("--output", type=Path, required=True)
 p.add_argument("--trials", type=int, default=24)
+p.add_argument(
+    "--envelope",
+    action="store_true",
+    help="Use the isolated qualification stack at port 56321",
+)
+p.add_argument("--stack-config", type=Path)
 args = p.parse_args()
-cfg = json.loads(
-    subprocess.check_output(
-        [os.environ.get("SUPABASE_CLI", "supabase"), "status", "-o", "json"],
-        stderr=subprocess.DEVNULL,
+cfg = (
+    json.loads(args.stack_config.read_text())
+    if args.stack_config
+    else json.loads(
+        subprocess.check_output(
+            [os.environ.get("SUPABASE_CLI", "supabase"), "status", "-o", "json"],
+            stderr=subprocess.DEVNULL,
+        )
     )
 )
-assert cfg["API_URL"] == "http://127.0.0.1:54321"
+assert cfg["API_URL"] == (
+    "http://127.0.0.1:56321" if args.envelope else "http://127.0.0.1:54321"
+)
 org = uuid4()
 role = "perf_" + org.hex
 password = uuid4().hex
@@ -80,6 +92,15 @@ with (
         env=os.environ | {"SETU_ADMIN_DSN": cfg["DB_URL"]},
         check=True,
     )
+    if args.envelope:
+        from psycopg.types.json import Jsonb
+        from workload_probe import workload
+
+        payload = workload()
+        db.execute(
+            "update setu_private.exercise_templates set planner=%s where name='parallel-access'",
+            (Jsonb(payload),),
+        )
     proc = subprocess.Popen(
         [sys.executable, "-m", "setu.worker"],
         env=os.environ
@@ -135,7 +156,7 @@ with (
                     "incident": incident,
                     "expected": prepared["revision"],
                     "coverage_bp": 9000 + i % 1000,
-                    "deadline": 40,
+                    "deadline": 21600 if args.envelope else 40,
                     "crew_ids": ["a", "b"],
                 },
             )["job_id"]
@@ -153,9 +174,15 @@ with (
             ranked = time.perf_counter()
             result = r.json()[0]["result"]
             assert result["alternatives"]
+            queued = db.execute(
+                "select extract(epoch from (lease_expires - interval '30 seconds' - due_at)), attempts from public.solve_jobs where id=%s",
+                (job,),
+            ).fetchone()
+            assert queued and queued[1] == 1
             rows.append(
                 {
                     "index": i,
+                    "queue_seconds": float(queued[0]),
                     "status": result["status"],
                     "policies": result["evaluated"],
                     "solve_seconds": ranked - requested,
@@ -167,13 +194,22 @@ with (
         proc.wait(timeout=10)
         db.execute(sql.SQL("drop role {}").format(sql.Identifier(role)))
 meta = {
-    "scope": "Local two-crew, two-scenario water exercise. Includes persistent-worker polling and authenticated result read. No operator think time. Distinct near-identical incidents.",
+    "percentile": "nearest rank, ceil(0.95*n), one sequential request at a time",
+    "conditions": "Fresh worker process started before first incident, subsequent requests warm. Database and OS caches warm. No concurrent load.",
+    "hardware": subprocess.check_output(
+        ["sysctl", "-n", "machdep.cpu.brand_string"], text=True
+    ).strip()
+    if platform.system() == "Darwin"
+    else platform.processor(),
+    "scope": "12 hours, six responses, one inspection, two crews, three access groups, eight worlds, eight candidate routes on the first OD, four observation labels"
+    if args.envelope
+    else "Local two-crew, two-scenario water exercise. Includes persistent-worker polling and authenticated result read. No operator think time. Distinct near-identical incidents.",
     "machine": platform.machine(),
     "python": platform.python_version(),
     "trials": len(rows),
     "rows": rows,
 }
-for field in ("solve_seconds", "accepted_to_ranked_seconds"):
+for field in ("solve_seconds", "accepted_to_ranked_seconds", "queue_seconds"):
     meta["p95_" + field] = sorted(r[field] for r in rows)[
         math.ceil(0.95 * len(rows)) - 1
     ]

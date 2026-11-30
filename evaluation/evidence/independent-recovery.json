@@ -1,0 +1,43 @@
+{
+  "project": "setu-quality-nui9zi",
+  "isolated_database": "setu_restore_383e0449024b458690a21cfb9a78ffae",
+  "archive_sha256": "890a540d697af21c6ed4aa9adb9a83ac633e7c613a03bde6c61f2570f626cff9",
+  "source_cutoff": "2026-11-30T02:28:40.301020+00:00",
+  "engine_digest": "218af52cb6161046a7e8a8a2803c51809ac471ab90aa77de8af3f1821d3c43fa",
+  "migrations": [
+    "202611290001",
+    "202611290002",
+    "202611290003",
+    "202611290004",
+    "202611290005",
+    "202611290006",
+    "202611290007",
+    "202611290008",
+    "202611290009",
+    "202611290010",
+    "202611290011",
+    "202611290012",
+    "202611290013",
+    "202611290014",
+    "202611290015"
+  ],
+  "verified_rows": {
+    "organizations": 54,
+    "memberships": 36,
+    "incidents": 66,
+    "field_reports": 46,
+    "incident_revisions": 291,
+    "evidence": 49,
+    "source_items": 45,
+    "source_payloads": 20,
+    "solve_runs": 41,
+    "assignments": 34,
+    "stock_lots": 44,
+    "handovers": 4,
+    "audit_events": 280,
+    "idempotency_requests": 323
+  },
+  "replayed": 1,
+  "restore_validation_seconds": 0.7049210830009542,
+  "separate_database_volumes": true
+}
