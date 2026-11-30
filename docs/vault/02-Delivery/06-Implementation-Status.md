@@ -1,7 +1,9 @@
 # Implementation status
 
-December work runs locally on Supabase Auth, PostgREST and PostGIS. The operational incident list and tenant isolation passed in 8f2ed89. The bounded policy engine passed replay and feasibility checks in 10cccc1. GDACS and NWPS revisions persist with source health in 6274f24. Real GFM windows and two district road packs are recorded in 4bd2b1d and 2523202. Both regional packs lack surveyed water capacities and travel times.
+Candidate db58b5c is integrated locally on release/december-2026. The production build at /operations connects Watch, Incident, Compare, Field and Handover to Supabase and the persistent worker. Two authenticated accounts completed evidence review, solving, approval, crew and stock reservation, field acknowledgment, outcomes and printable handover on a labeled exercise. The worker image completed a leased solve.
 
-Worker lease takeover, checked approval, condition-gated assignment transitions and stock accounting passed local integration in d79100d. Production Chromium verified a cached shell, recovery of a field draft through offline reload, a queued report across a second reload, one server receipt, rejection of a changed duplicate and withheld synchronization after membership revocation.
+Real GDACS and NWPS revisions persist with source health. Historical GFM exposure and road graphs for Robert and Melamchi are available. Live district dispatch requires locally verified travel times, demand and staffed water capacities. Gauge forecasts remain separate pending a sourced impact mapping.
 
-Next connect evidence review, comparison and versioned handover in the web workspace. Founder availability, hosted deployment, practitioner study and competitive measurements remain open. See [[03-Task-Register]] and [[01-Session-Log]].
+The clean checkout and restored database checks passed. The frozen synthetic benchmark missed the modeled service improvement target. See [[01-Acceptance-Matrix]] and [[01-Release-Runbook]] for the measurements and reproduction commands.
+
+[[SETU-017]] awaits authorized practitioner participation. [[SETU-021]] awaits actual operating work. Hosted promotion requires an identified destination, credentials and authorization. Founder availability and measured human hours remain unknown. [[03-Task-Register]] · [[01-Session-Log]]

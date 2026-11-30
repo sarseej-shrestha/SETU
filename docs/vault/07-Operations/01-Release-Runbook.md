@@ -2,6 +2,8 @@
 
 The verified target is the isolated local Supabase stack plus the Vite production build and Python worker. The repository has no configured deployment remote or identified production host. Sarseej owns planner/release engineering and Raman owns data and operations under the task register. On-call availability is unconfirmed.
 
+Candidate code db58b5c used local worker image ID sha256:7fc86f37e4ef11f6bfd2b5a179ee3e9e4a66e68107b040b2f146b13b2024da01. Recovery evidence a284f02 records the engine and archive hashes. See [[01-Acceptance-Matrix]].
+
 ## Install and verify
 
 1. Use the Node version in .node-version, Python 3.13.9 and uv 0.13.10. Run `scripts/verify-release.sh` from a clean checkout. It performs frozen installs, generation drift checks, tests, types, lint, production build and vault checks.

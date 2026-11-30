@@ -17,3 +17,10 @@ November 29. SETU-001 integrated at 64a890c. npm run contracts:check, npm run ty
 November 29 implementation. SETU-002 through 012 implementation SHAs are recorded on their task cards. The Python evaluation suite reached 39 passing checks. Real historical source data and exercise planning outputs remain distinct. The CLI permits frozen replay. Local Supabase integration exercised two accounts, RLS, racing approvals, stale lease owners and stock consumption. Production Chromium now runs the offline lifecycle via supabase/tests/tenant-workflow.mjs. No founder time was charged or estimated as actual. No hosted services changed.
 
 SETU-014 integrated 618e0f1. Production Chromium exercised review acceptance, a real worker claim and solve, an atomic approval, recorded inspection outcome, explicit delegation to the second account and field completion. The underlying RPC checks remain independently runnable. Target dates remain provisional.
+
+
+## November 29 local release qualification
+
+SETU-019 integrated db58b5c and recovery artifact a284f02. In a clean detached checkout, scripts/verify-release.sh --local-stack exited 0. The final worker image ran against real PostgreSQL. A separate fresh Supabase stack applied all 15 migrations. evaluation/reproduce_frozen.sh reproduced all non-timing fields. restore_drill.py and both restored_browser.py runs (two-account workflow and expired session) exited 0. Snapshot age at validation was 1.124 s and restore validation took 0.788 s. The release branch passed 39 evaluation tests after integration.
+
+External next action is to secure practitioner access for [[SETU-017]] and an authorized destination for hosted verification. The 16 planned follow-up hours in [[SETU-021]] await real operations. Human time remains unreported.

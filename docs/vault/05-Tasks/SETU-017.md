@@ -9,7 +9,7 @@ actual_hours: null
 dependencies: ["SETU-015"]
 branch: docs/s17-operator-study
 target: 2026-12-11
-commits: []
+commits: ["58f5ae0"]
 evidence: []
 ---
 # SETU-017 · Practitioner comparison sessions
@@ -26,4 +26,4 @@ Counterbalance four paired tasks across two practitioners and record errors and 
 
 ## Handoff
 
-Begin after [[SETU-015]]. Track changes in [[03-Task-Register]].
+The study protocol and counterbalanced tasks are prepared. Recruitment and sessions await authorized access to two practitioners. Track changes in [[03-Task-Register]].
