@@ -1,8 +1,10 @@
 """Trace frozen exercise decisions using the archived evaluator and planner."""
 
+import itertools
 import json
 from dataclasses import asdict
 from fractions import Fraction
+from pathlib import Path
 from unittest.mock import patch
 
 import benchmark as b
@@ -26,7 +28,7 @@ def inventory(case, seq):
                 deliveries[c.finish_s] = deliveries.get(c.finish_s, 0) + c.load_ml
         times = sorted(points | deliveries.keys())
         stock = Fraction(s.initial_ml)
-        for lo, hi in zip(times, times[1:]):
+        for lo, hi in itertools.pairwise(times):
             stock += deliveries.get(lo, 0)
             rate = (
                 min(s.people * s.rate_ml_h, s.throughput_ml_h)
@@ -35,16 +37,16 @@ def inventory(case, seq):
             )
             draw = min(stock, Fraction(rate * (hi - lo), 3600))
             trace.append(
-                dict(
-                    origin=s.origin,
-                    interval=[lo, hi],
-                    stock_ml=stock,
-                    depletion_s=lo + stock * 3600 / rate
+                {
+                    "origin": s.origin,
+                    "interval": [lo, hi],
+                    "stock_ml": stock,
+                    "depletion_s": lo + stock * 3600 / rate
                     if rate and stock and draw == stock
                     else None,
-                    unmet_people_hours=Fraction(s.people * (hi - lo), 3600)
+                    "unmet_people_hours": Fraction(s.people * (hi - lo), 3600)
                     - draw / s.rate_ml_h,
-                )
+                }
             )
             stock -= draw
     return trace
@@ -84,39 +86,39 @@ def trace(row):
             for w, o, s in c.metrics
             if w == world.id and o == label
         )
-        return dict(
-            candidate=candidates.index(c),
-            observation_at_s=inspect.finish_s if inspect else None,
-            observed=label,
-            service=inventory(case, seq),
-            realized_loss=realized[0],
-            realized_coverage=realized[1],
-        )
+        return {
+            "candidate": candidates.index(c),
+            "observation_at_s": inspect.finish_s if inspect else None,
+            "observed": label,
+            "service": inventory(case, seq),
+            "realized_loss": realized[0],
+            "realized_coverage": realized[1],
+        }
 
-    return dict(
-        family=row["family"],
-        seed=row["seed"],
-        realized_world=world.id,
-        visible_input=p,
-        selected=detail(best),
-        baseline=detail(baseline),
-        search=result.status,
-        candidates=[
-            dict(
-                initial=commands(c.initial),
-                branches={o: commands(cs) for o, cs in c.branches},
-                metrics=[(w, o, asdict(s)) for w, o, s in c.metrics],
-                rank=c.rank,
-            )
+    return {
+        "family": row["family"],
+        "seed": row["seed"],
+        "realized_world": world.id,
+        "visible_input": p,
+        "selected": detail(best),
+        "baseline": detail(baseline),
+        "search": result.status,
+        "candidates": [
+            {
+                "initial": commands(c.initial),
+                "branches": {o: commands(cs) for o, cs in c.branches},
+                "metrics": [(w, o, asdict(s)) for w, o, s in c.metrics],
+                "rank": c.rank,
+            }
             for c in candidates
         ],
-    )
+    }
 
 
 if __name__ == "__main__":
     import sys
 
-    rows = json.load(open(sys.argv[1]))["rows"]
+    rows = json.loads(Path(sys.argv[1]).read_text())["rows"]
     delta = lambda r: (
         r["loss_people_hours"]["joint"] - r["loss_people_hours"]["broad_inspection"]
     )

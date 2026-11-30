@@ -2,7 +2,6 @@ import json
 from dataclasses import replace
 
 import pytest
-
 from benchmark import account, baseline, generate
 from setu.planner.actions import command_sets
 from setu.planner.policies import solve

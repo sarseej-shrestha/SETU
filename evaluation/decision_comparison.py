@@ -26,14 +26,14 @@ def payload(family, seed, confirmation):
             end = edge["end"]
             edge["end"] = edge["id"] + "-junction"
             edge["seconds"] = rng.randint(1, 8)
-            tail = dict(
-                id=edge["id"] + "-exit",
-                start=edge["end"],
-                end=end,
-                seconds=rng.randint(1, 6),
-                mode=edge["mode"],
-                closed=[],
-            )
+            tail = {
+                "id": edge["id"] + "-exit",
+                "start": edge["end"],
+                "end": end,
+                "seconds": rng.randint(1, 6),
+                "mode": edge["mode"],
+                "closed": [],
+            }
             p["edges"].append(tail)
             for menu in p["routes"]:
                 for path in menu["paths"]:
@@ -62,14 +62,14 @@ def measure(family, seed, confirm):
         r = b.solve(case, objective=objective)
         elapsed = time.perf_counter() - t
         searches.append(
-            dict(
-                family=family,
-                seed=seed,
-                objective=objective,
-                status=r.status,
-                seconds=elapsed,
-                evaluated=r.evaluated,
-            )
+            {
+                "family": family,
+                "seed": seed,
+                "objective": objective,
+                "status": r.status,
+                "seconds": elapsed,
+                "evaluated": r.evaluated,
+            }
         )
         c = r.alternatives[0]
         choices[objective] = (c.initial, dict(c.branches))
@@ -88,7 +88,13 @@ def measure(family, seed, confirm):
             losses[key] = float(loss)
             cover[key] = float(coverage)
         rows.append(
-            dict(family=family, seed=seed, world=w.id, loss=losses, coverage=cover)
+            {
+                "family": family,
+                "seed": seed,
+                "world": w.id,
+                "loss": losses,
+                "coverage": cover,
+            }
         )
     return rows, searches
 
@@ -117,40 +123,40 @@ def main():
 
     def summarize(group, objective):
         ds = [r["loss"][base] - r["loss"][objective] for r in group]
-        return dict(
-            delta_people_hours=sum(ds),
-            median=statistics.median(ds),
-            wins=sum(d > 0 for d in ds),
-            ties=ds.count(0),
-            losses=sum(d < 0 for d in ds),
-            worst_delta=min(ds),
-            mean_coverage=statistics.mean(r["coverage"][objective] for r in group),
-        )
+        return {
+            "delta_people_hours": sum(ds),
+            "median": statistics.median(ds),
+            "wins": sum(d > 0 for d in ds),
+            "ties": ds.count(0),
+            "losses": sum(d < 0 for d in ds),
+            "worst_delta": min(ds),
+            "mean_coverage": statistics.mean(r["coverage"][objective] for r in group),
+        }
 
     summary = {}
     for obj in OBJECTIVES:
         times = sorted(r["seconds"] for r in runs if r["objective"] == obj)
-        summary[obj] = dict(
-            overall=summarize(rows, obj),
-            by_family={
+        summary[obj] = {
+            "overall": summarize(rows, obj),
+            "by_family": {
                 f: summarize([r for r in rows if r["family"] == f], obj)
                 for f in b.FAMILIES
                 if f != "missing_demand"
             },
-            p95_seconds=times[math.ceil(0.95 * len(times)) - 1],
-        )
+            "p95_seconds": times[math.ceil(0.95 * len(times)) - 1],
+        }
     args.output.write_text(
         json.dumps(
-            dict(
-                split=args.split,
-                baseline=base,
-                totals=totals,
-                summary=summary,
-                independently_checked_trajectory_violations=0,
-                rows=rows,
-                searches=runs,
-                rejected=invalid,
-            ),
+            {
+                "split": args.split,
+                "baseline": base,
+                "totals": totals,
+                "summary": summary,
+                "independently_checked_trajectory_violations": 0,
+                "rows": rows,
+                "searches": runs,
+                "rejected": invalid,
+            },
             indent=1,
         )
         + "\n"

@@ -246,9 +246,9 @@ def solve(
                 cost = max(s.cost for _, _, s in metrics)
                 # Compare the remaining scenario losses before cost only in the
                 # opt-in objective. Ambiguous observations use their worst result.
-                tail = ()
+                tail: tuple[Fraction, ...] = ()
                 if objective == "water.leximax.v2":
-                    worst_by_world = {}
+                    worst_by_world: dict[str, Fraction] = {}
                     for world_id, _, score in metrics:
                         worst_by_world[world_id] = max(
                             worst_by_world.get(world_id, score.loss_people_hours),
