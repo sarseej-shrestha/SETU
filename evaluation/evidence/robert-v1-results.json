@@ -1,0 +1,7894 @@
+{
+ "baseline": "broad_inspection",
+ "summary": {
+  "immediate_robust": {
+   "unmet_people_hours": 430.0,
+   "mean_deadline_coverage": 0.3166666666666667,
+   "inspection_crew_s": 0,
+   "operating_cost": 108
+  },
+  "time_aware_greedy": {
+   "unmet_people_hours": 356.9666666666667,
+   "mean_deadline_coverage": 0.475,
+   "inspection_crew_s": 1766,
+   "operating_cost": 153
+  },
+  "broad_inspection": {
+   "unmet_people_hours": 356.9666666666667,
+   "mean_deadline_coverage": 0.475,
+   "inspection_crew_s": 5298,
+   "operating_cost": 189
+  },
+  "targeted_inspection": {
+   "unmet_people_hours": 356.9666666666667,
+   "mean_deadline_coverage": 0.475,
+   "inspection_crew_s": 3532,
+   "operating_cost": 171
+  },
+  "water.v1": {
+   "unmet_people_hours": 430.0,
+   "mean_deadline_coverage": 0.3166666666666667,
+   "inspection_crew_s": 0,
+   "operating_cost": 108
+  },
+  "water.leximax.v2": {
+   "unmet_people_hours": 337.3666666666667,
+   "mean_deadline_coverage": 0.6333333333333334,
+   "inspection_crew_s": 3532,
+   "operating_cost": 171
+  }
+ },
+ "checked_feasibility_violations": 0,
+ "searches": [
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 5
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "water.v1": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   },
+   "water.leximax.v2": {
+    "status": "complete_within_declared_space",
+    "count": 15
+   }
+  }
+ ],
+ "rows": [
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.022222222222222
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.022222222222222
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.022222222222222
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.022222222222222
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.511111111111111
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.511111111111111
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.511111111111111
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.511111111111111
+  },
+  {
+   "script": "sustained",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.4
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.4
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.4
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.4
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.55
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.55
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.55
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.55
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.0
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 8.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 8.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 8.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 8.066666666666666
+  },
+  {
+   "script": "sustained",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 16.666666666666668
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 6.883333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 6.883333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 6.883333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 6.883333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "a",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 0,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "sustained",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 1,
+   "draw_ml": 0,
+   "coverage": 0.0,
+   "unmet_people_hours": 13.333333333333334
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.022222222222222
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 6.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.511111111111111
+  },
+  {
+   "script": "temporary",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.4
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 5.066666666666666
+  },
+  {
+   "script": "temporary",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.55
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 5.283333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 8.066666666666666
+  },
+  {
+   "script": "temporary",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 10.377777777777778
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 6.883333333333334
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 8.616666666666667
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 4.733333333333333
+  },
+  {
+   "script": "temporary",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ]
+   ],
+   "branches": {
+    "clear": [
+     [
+      "b",
+      "water"
+     ]
+    ],
+    "restricted": [
+     [
+      "b",
+      "water"
+     ]
+    ]
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.0,
+   "unmet_people_hours": 7.044444444444444
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "nominal",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 89,
+   "inspection_crew_s": 89,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.0444444444444443
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 108,
+   "inspection_crew_s": 108,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "travel-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 3.111111111111111
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 83,
+   "inspection_crew_s": 83,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 113,
+   "inspection_crew_s": 113,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "inspection-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 1.9166666666666667
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "demand-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.8,
+   "unmet_people_hours": 5.888888888888889
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-75",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 0.75,
+   "unmet_people_hours": 5.25
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "immediate_robust",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "time_aware_greedy",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "broad_inspection",
+   "initial": [
+    [
+     "a",
+     "inspect"
+    ],
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "clear": [],
+    "restricted": []
+   },
+   "released_s": 98,
+   "inspection_crew_s": 98,
+   "operating_cost": 4,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "targeted_inspection",
+   "initial": [
+    [
+     "b",
+     "water"
+    ]
+   ],
+   "branches": {
+    "unconditional": []
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.v1",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "clear",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  },
+  {
+   "script": "clear",
+   "variation": "capacity-125",
+   "world": "restricted",
+   "policy": "water.leximax.v2",
+   "initial": [],
+   "branches": {
+    "unconditional": [
+     [
+      "a",
+      "water"
+     ]
+    ]
+   },
+   "released_s": null,
+   "inspection_crew_s": 0,
+   "operating_cost": 3,
+   "draw_ml": 10000,
+   "coverage": 1.0,
+   "unmet_people_hours": 2.5555555555555554
+  }
+ ]
+}
