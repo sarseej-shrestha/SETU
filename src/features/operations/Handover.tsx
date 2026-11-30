@@ -1,3 +1,4 @@
+import { downloadStudyPacket } from "./studyPacket";
 import { useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Scope } from "./offline";
@@ -69,6 +70,18 @@ export default function Handover({
           <button onClick={() => window.print()}>
             Print captured handover
           </button>
+          {doc.mode === "exercise" &&
+            /^Robert handover [AB]$/.test(doc.title) && (
+              <button
+                onClick={() =>
+                  void downloadStudyPacket(doc).catch((e) =>
+                    setError(String(e)),
+                  )
+                }
+              >
+                Download matched exercise packet
+              </button>
+            )}
           <article className="print-handover">
             <h1>
               {doc.title} · handover revision {doc.revision}

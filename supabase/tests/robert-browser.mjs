@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export async function checkRegional(page, coordinator, field, env, python) {
@@ -69,6 +69,18 @@ export async function checkRegional(page, coordinator, field, env, python) {
     .getByRole("button", { name: "Capture handover revision 3", exact: true })
     .click();
   await page.locator(".print-handover").getByText(/ODbL/).waitFor();
+  const download = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download matched exercise packet" })
+    .click();
+  const file = await download;
+  const bytes = readFileSync(await file.path());
+  assert.equal(
+    file.suggestedFilename(),
+    "robert-B-r3-" + createHash("sha256").update(bytes).digest("hex") + ".json",
+  );
+  assert.equal(JSON.parse(bytes).variant, "B");
+  assert.ok(!bytes.includes(coordinator.id));
   await page.getByText("Timed handover exercise", { exact: true }).click();
   await page.getByRole("button", { name: "Reveal timed task" }).click();
   await page.getByRole("button", { name: "Record answer submitted" }).click();
@@ -76,7 +88,7 @@ export async function checkRegional(page, coordinator, field, env, python) {
     decodeURIComponent(
       await page.getByText("Download coded trial").getAttribute("href"),
     ),
-    /P1,rehearsal,B|P1,rehearsal,A/,
+    /P1,rehearsal,B/,
   );
   const another = await coordinator.client.rpc("create_incident", {
     org: coordinator.org,

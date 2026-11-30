@@ -50,6 +50,8 @@ def main():
         from setu.ingestion.scheduled import start_configured_feeds
 
         start_configured_feeds()
+    from .health import HEARTBEAT
+
     revision = engine_revision()
     while True:
         try:
@@ -63,6 +65,7 @@ def main():
                         worked = True
                     if args.once:
                         return
+                    HEARTBEAT.touch()
                     if not worked:
                         time.sleep(1)
         except psycopg.OperationalError:

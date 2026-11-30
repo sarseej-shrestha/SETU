@@ -12,10 +12,14 @@ const checks = [
   "Incorrect stock or units",
   "Missed residual demand or assumption",
 ];
-export default function StudyTask() {
+export default function StudyTask({
+  initialVariant,
+}: {
+  initialVariant: string;
+}) {
   const [task, setTask] = useState(0),
     [mode, setMode] = useState("SETU"),
-    [variant, setVariant] = useState("A"),
+    [variant, setVariant] = useState(initialVariant),
     [kind, setKind] = useState("rehearsal"),
     [code, setCode] = useState("P1");
   const [start, setStart] = useState<number | null>(null),

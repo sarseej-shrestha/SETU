@@ -55,15 +55,17 @@ export function readCsv(text: string): Settings {
     throw Error("Use the supplied six-column CSV header.");
   const result: Partial<Settings> = {};
   for (const row of rows) {
-    const cells = row
+    const tokens = row
       .match(/("(?:[^"]|"")*"|[^",]*)(?:,|$)/g)
-      ?.filter(Boolean)
-      .map((c) =>
-        c
-          .replace(/,$/, "")
-          .replace(/^"(.*)"$/, "$1")
-          .replaceAll('""', '"'),
-      );
+      ?.filter(Boolean);
+    if (!tokens || tokens.join("") !== row)
+      throw Error("Malformed CSV quoting");
+    const cells = tokens.map((c) =>
+      c
+        .replace(/,$/, "")
+        .replace(/^"(.*)"$/, "$1")
+        .replaceAll('""', '"'),
+    );
     if (!cells || cells.length !== 6) throw Error("Invalid CSV row");
     const [name, value, unit, provenance, source, date] = cells;
     if (!keys.includes(name as Key) || Object.hasOwn(result, name))

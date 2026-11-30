@@ -185,7 +185,11 @@ export default function Compare({
   return (
     <section>
       <h2>Incident operations</h2>
-      {d.mode === "exercise" && coordinator && <StudyTask />}
+      {d.mode === "exercise" && coordinator && (
+        <StudyTask
+          initialVariant={d.title === "Robert handover B" ? "B" : "A"}
+        />
+      )}
       <p>
         Revision {d.revision} · {d.timezone} · {d.mode}
       </p>

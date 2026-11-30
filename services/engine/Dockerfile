@@ -6,4 +6,5 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY src ./src
 USER 65532:65532
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s CMD ["/srv/setu/.venv/bin/python","-m","setu.worker.health"]
 ENTRYPOINT ["/srv/setu/.venv/bin/python","-m","setu.worker"]

@@ -26,3 +26,5 @@ Candidate code db58b5c used local worker image ID sha256:7fc86f37e4ef11f6bfd2b5a
 Record the authorized host, migration version, tested commit, worker image digest, backup reference, support owner and limitations before promotion. Run the two-account smoke workflow on a designated exercise tenant. Verify the persistent worker, field offline reload and printable handover at the hosted origin. Roll the frontend and worker back together to the last verified compatible versions. Retain the original database and unsent reports. Use an isolated restore and exact snapshot replay before considering a data rollback.
 
 [[06-Implementation-Status]] · [[01-Session-Log]]
+
+For the Robert package and current migration head, use [[03-Regional-Deployment]].
