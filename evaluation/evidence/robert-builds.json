@@ -1,0 +1,16 @@
+{
+  "candidate": "3ad8413",
+  "web_files_sha256": {
+    "assets/Workspace-5DShBSvl.js": "be2e7c1e1f76af0c1a1fc530a186c60fefb724f6505617efb0e65848cbb49d2a",
+    "assets/Workspace-BY8fT0Ba.css": "3d77e693a22b64596cf94fdc2afead8554eb82f013fcaf09d176722a46890a7b",
+    "assets/index-Bi5fYdhw.css": "93bd25a592962baaecdcc22ccb7da4197c76f12239db91df797a76581c813237",
+    "assets/index-DrmzlCQ2.js": "01ca83eef716d86267451bd00a57bab0c86c1227b9b64c001a55f88576aaae5f",
+    "index.html": "4cdaff573a88b8b19f05a844f5f4493e60bbac303824840fe70293d87b49cdf1",
+    "registerSW.js": "9742073ef7fc795e7673d98f272992843298426a0ffd8cb3507784df5143608b",
+    "sw.js": "2ae361130e1abdcd96d46aff6f6238e5b2b5f8b17e8d1e8d1094eeb617919579"
+  },
+  "worker_platform": "linux/arm64",
+  "platform_image_digest": "sha256:5118a27a6bf6d4c590f2ace8d74bd0f45b2aa94a421eb6be283a6fcca002b0c0",
+  "conditions": "Two builds on the same Docker Desktop BuildKit builder with cached layers, from separate checkouts. Per-build provenance is retained. Two web builds from the detached clean checkout used the same build-time environment. Hosted builds unverified.",
+  "local_hardware": "Apple M4 Max"
+}

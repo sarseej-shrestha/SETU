@@ -28,3 +28,7 @@ External next action is to secure practitioner access for [[SETU-017]] and an au
 ## Planner diagnosis and independent qualification
 
 Verified the clean ba8fedf baseline and created fix/planner-decision-quality. Replayed all original outcomes, traced six losses and froze the opt-in comparison at 4c355fe. The independent evaluator checked 240 fresh trajectories; eight missing-input requests were rejected. All 43 Python checks passed. Real GDACS, NWPS and GFM reads and both regional imports were repeated. Independent-stack restore and two browser workflows exited zero. See [[06-Implementation-Status]] for the report. Human hours remain unknown. Hosted and surveyed-district verification await the dependencies recorded in [[04-Risks-and-Blockers]].
+
+## November 30 regional exercise and deployment qualification
+
+Started with clean b5fba07. Robert was selected for overlap with the historical flood scene and NWPS station. Integrated d580a5f (freeze) and efd270c (first regional results). The frozen comparison rerun matched every output byte. Candidate 3ad8413 passed scripts/verify-release.sh --local-stack from a detached clean checkout. The worker container handled actual jobs, and export verification matched the study packet filename to its SHA-256. Repeated production web builds matched all seven file hashes. The independent stack restored the candidate archive and passed both the operational browser and expired-session drills. Local human effort remains unreported. Practitioner access and hosted credentials are pending.

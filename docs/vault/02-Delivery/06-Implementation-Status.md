@@ -11,3 +11,9 @@ The clean checkout and restored database checks passed. The frozen synthetic ben
 ## Decision-quality qualification
 
 The original release evidence remains at ba8fedf. Diagnosis and confirmation freeze 4c355fe retain water.v1 for operational use and add an opt-in leximax objective for evaluation. On 240 fresh synthetic trajectories v1 produced 3.14% higher unmet service and leximax 1.45% lower unmet service than the strongest baseline. Both missed the competitive gate. The independent stack replayed the prior candidate archive and passed the production browser workflow. A 52-request local worker sample measured 1.430 s p95 for ranked plans. The [decision-quality report](../../../evaluation/evidence/decision-quality.md) contains every losing trace, family results, scopes and reproduction commands.
+
+## Robert regional milestone
+
+The local exercise is usable from Incident operations. Freeze d580a5f and results efd270c cover 54 trajectories grounded in mapped road topology. Demand, staffing, travel conditions and crossing trajectories remain exercise inputs. V1 had 20.46% more unmet people-hours than the strongest adaptive baseline; the optional objective had 5.49% fewer. V1 remains the approval default. The original synthetic confirmation and benchmarks are unchanged.
+
+Candidate 3ad8413 passed 53 web tests, 44 Python tests, the production two-account browser flow and report recovery through shell upgrade. Fifty local requests with two concurrent callers on the 13-node, 20-edge district gave 1.074 s p95 from request to ranked result. An independent stack restored all 18 migrations and replayed 52 compatible saved results. No hosted deployment, practitioner timing or founder timing was observed. Next external dependency is an authorized staging project and runtime with a dedicated exercise tenant. See [[03-Regional-Deployment]] and the [regional results](../../../regions/robert-v1/README.md).

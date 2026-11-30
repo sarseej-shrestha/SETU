@@ -27,3 +27,5 @@ Counterbalance four paired tasks across two practitioners and record errors and 
 ## Handoff
 
 The study protocol and counterbalanced tasks are prepared. Recruitment and sessions await authorized access to two practitioners. Track changes in [[03-Task-Register]].
+
+The Robert incident reset, timed prompt, assignment-error checklist and downloadable coded trial are available. [Facilitator briefing and paired procedure](../../../evaluation/study/robert-briefing.md). No participants or founder rehearsals have been timed.
