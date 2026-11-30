@@ -58,7 +58,7 @@ class Result:
     reason: str = ""
 
 
-def evaluate(case, commands):
+def evaluate(case, commands, checkpoint=lambda: None):
     actions = {a.id: a for a in case.menu.actions}
     horizon = case.menu.horizon_s
     served_hours = Fraction()
@@ -66,6 +66,7 @@ def evaluate(case, commands):
     population = sum(s.people for s in case.services)
     residual = []
     for site in case.services:
+        checkpoint()
         prior = served_hours
         deliveries = {}
         for c in commands:
@@ -161,8 +162,8 @@ def solve(
     case: Case, *, max_policies=10000, timeout_s=4.0, cancelled=lambda: False
 ) -> Result:
     end = monotonic() + timeout_s
-    best = []
-    category_best = {}
+    best: list[Candidate] = []
+    category_best: dict[str, Candidate] = {}
 
     def alternatives():
         representatives = list(best)
@@ -171,20 +172,25 @@ def solve(
                 representatives.append(policy)
         return tuple(sorted(representatives, key=lambda c: c.rank))
 
+    def checkpoint():
+        if cancelled() or monotonic() >= end:
+            raise TimeoutError("cancelled or time budget exhausted")
+
     count = 0
     try:
         validate(case)
         if not 1 <= max_policies <= 10000:
             raise ValueError("unsupported_workload")
         inspections = {a.id for a in case.menu.actions if a.kind == "inspect"}
-        for initial in command_sets(case.menu, case.worlds):
+        checkpoint()
+        for initial in command_sets(case.menu, case.worlds, checkpoint=checkpoint):
             inspect = next((c for c in initial if c.action in inspections), None)
             epoch = (
                 inspect.finish_s
                 if inspect
                 else max((c.finish_s for c in initial), default=0)
             )
-            groups = {}
+            groups: dict[str, list[World]] = {}
             for world in case.worlds:
                 for outcome in (
                     sorted(set(world.outcomes)) if inspect else ["unconditional"]
@@ -199,12 +205,14 @@ def solve(
                         clock_s=epoch,
                         previous=initial,
                         allow_inspection=False,
+                        checkpoint=checkpoint,
                     )
                 )
                 for o in outcomes
             ]
             for followups in product(*menus):
-                if cancelled() or monotonic() >= end or count >= max_policies:
+                checkpoint()
+                if count >= max_policies:
                     return Result(
                         "feasible_incomplete"
                         if best
@@ -213,9 +221,8 @@ def solve(
                         count,
                         "search interrupted or bounded",
                     )
-                count += 1
                 branches = tuple(zip(outcomes, followups))
-                metrics = []
+                metrics: list[tuple[str, str, Score]] = []
                 for outcome, commands in branches:
                     for world in groups[outcome]:
                         verify_commands(
@@ -225,7 +232,7 @@ def solve(
                             epoch_s=epoch,
                             initial_count=len(initial),
                         )
-                    score = evaluate(case, initial + commands)
+                    score = evaluate(case, initial + commands, checkpoint)
                     metrics.extend((w.id, outcome, score) for w in groups[outcome])
                 coverage = min(s.coverage for _, _, s in metrics)
                 loss = max(s.loss_people_hours for _, _, s in metrics)
@@ -238,6 +245,7 @@ def solve(
                     _key(initial),
                     tuple((o, _key(cs)) for o, cs in branches),
                 )
+                count += 1
                 candidate = Candidate(initial, branches, tuple(metrics), rank)
                 category = "inspection" if inspect else "unconditional"
                 if category not in category_best or rank < category_best[category].rank:
@@ -245,6 +253,13 @@ def solve(
                 best.append(candidate)
                 best.sort(key=lambda c: c.rank)
                 del best[3:]
+    except TimeoutError as exc:
+        return Result(
+            "feasible_incomplete" if best else "timeout_without_feasible_policy",
+            alternatives(),
+            count,
+            str(exc),
+        )
     except ValueError as exc:
         return Result("invalid_input", (), 0, str(exc))
     return Result(

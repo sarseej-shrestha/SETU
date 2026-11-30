@@ -6,8 +6,8 @@ from uuid import UUID
 
 import httpx
 import psycopg
-
 from setu.ingestion.feeds import Collector, fingerprint
+
 from .flood import bounded_asset, summarize
 
 parser = argparse.ArgumentParser()

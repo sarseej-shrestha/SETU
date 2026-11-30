@@ -8,8 +8,8 @@ from urllib.parse import urlparse
 import numpy as np
 from rasterio.features import geometry_mask
 from rasterio.io import MemoryFile
-from rasterio.windows import Window, from_bounds
 from rasterio.warp import transform_geom
+from rasterio.windows import Window, from_bounds
 from shapely.geometry import box, mapping, shape
 
 LAYERS = ("ensemble_flood_extent", "reference_water_mask", "exclusion_mask")
@@ -68,24 +68,24 @@ def summarize(item, aoi, load):
             valid &= ~np.ma.getmaskarray(band)
         eligible = valid & (water.data == 0) & (exclusion.data == 0)
         detected = eligible & (flood.data == 1)
-        return dict(
-            scene=item["id"],
-            source="Copernicus Emergency Management Service Global Flood Monitoring (GFM), EODC",
-            acquired=item["properties"]["datetime"],
-            processed=item["properties"]["processing:datetime"],
-            footprint=item["geometry"],
-            aoi_crs84=aoi,
-            crs=grid[0].to_wkt(),
-            resolution=list(ds.res),
-            window=[left, top, right - left, bottom - top],
-            asset_hashes=hashes,
-            inside_pixels=int(inside.sum()),
-            valid_pixels=int(valid.sum()),
-            eligible_pixels=int(eligible.sum()),
-            flood_pixels=int(detected.sum()) if eligible.any() else None,
-            review="pending",
-            road_status="unassessed",
-        )
+        return {
+            "scene": item["id"],
+            "source": "Copernicus Emergency Management Service Global Flood Monitoring (GFM), EODC",
+            "acquired": item["properties"]["datetime"],
+            "processed": item["properties"]["processing:datetime"],
+            "footprint": item["geometry"],
+            "aoi_crs84": aoi,
+            "crs": grid[0].to_wkt(),
+            "resolution": list(ds.res),
+            "window": [left, top, right - left, bottom - top],
+            "asset_hashes": hashes,
+            "inside_pixels": int(inside.sum()),
+            "valid_pixels": int(valid.sum()),
+            "eligible_pixels": int(eligible.sum()),
+            "flood_pixels": int(detected.sum()) if eligible.any() else None,
+            "review": "pending",
+            "road_status": "unassessed",
+        }
 
 
 def bounded_asset(client, url):

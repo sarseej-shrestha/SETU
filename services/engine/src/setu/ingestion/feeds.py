@@ -7,6 +7,7 @@ from datetime import date
 from urllib.parse import urlencode
 
 import httpx
+import psycopg
 from psycopg.types.json import Jsonb
 
 
@@ -179,22 +180,25 @@ class Collector:
             )
 
     def collect(self, feed, operation):
-        # One collector per feed; transaction rollback preserves last valid content.
-        try:
-            with self.db.transaction():
-                self.db.execute(
-                    "select pg_advisory_xact_lock(hashtextextended(%s,0))",
-                    (str(self.org) + feed,),
-                )
-                operation()
-                self.db.execute(
-                    "insert into public.source_health values(%s,%s,clock_timestamp(),clock_timestamp(),null) on conflict(organization_id,feed) do update set last_attempt=excluded.last_attempt,last_success=excluded.last_success,failure=null",
-                    (self.org, feed),
-                )
-        except Exception as exc:
-            with self.db.transaction():
+        failure = None
+        with self.db.transaction():
+            self.db.execute(
+                "select pg_advisory_xact_lock(hashtextextended(%s,0))",
+                (str(self.org) + feed,),
+            )
+            try:
+                with self.db.transaction():
+                    operation()
+            except (ValueError, KeyError, TypeError, httpx.HTTPError, psycopg.Error, OSError) as exc:
+                failure = exc
                 self.db.execute(
                     "insert into public.source_health values(%s,%s,clock_timestamp(),null,%s) on conflict(organization_id,feed) do update set last_attempt=excluded.last_attempt,failure=excluded.failure",
                     (self.org, feed, type(exc).__name__),
                 )
-            raise
+            else:
+                self.db.execute(
+                    "insert into public.source_health values(%s,%s,clock_timestamp(),clock_timestamp(),null) on conflict(organization_id,feed) do update set last_attempt=excluded.last_attempt,last_success=excluded.last_success,failure=null",
+                    (self.org, feed),
+                )
+        if failure is not None:
+            raise failure

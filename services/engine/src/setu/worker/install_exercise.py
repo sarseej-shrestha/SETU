@@ -7,7 +7,6 @@ from pathlib import Path
 
 import psycopg
 from psycopg.types.json import Jsonb
-
 from setu.planner.wire import PlannerInput
 from setu.worker.revision import engine_revision
 

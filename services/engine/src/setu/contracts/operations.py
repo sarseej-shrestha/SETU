@@ -1,7 +1,8 @@
 """Wire contracts for version 1 operational records and immutable solve inputs."""
+
+import json
 from datetime import datetime
 from hashlib import sha256
-import json
 from typing import Annotated, Literal, Self
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -10,17 +11,27 @@ from pydantic import AfterValidator, Field, model_validator
 
 from .water import Contract, Identifier
 
+
 # Preserve precision in the wire string. Canonical UTC avoids local clock ambiguity.
 def valid_time(value: str) -> str:
     datetime.fromisoformat(value)
     return value
 
 
-UTC = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$", json_schema_extra={"format": "date-time"}), AfterValidator(valid_time)]
+UTC = Annotated[
+    str,
+    Field(
+        pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$",
+        json_schema_extra={"format": "date-time"},
+    ),
+    AfterValidator(valid_time),
+]
 Count = Annotated[int, Field(ge=0, le=9007199254740991)]
 Positive = Annotated[int, Field(gt=0, le=9007199254740991)]
 Digest = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
-Position = tuple[Annotated[float, Field(ge=-180, le=180)], Annotated[float, Field(ge=-90, le=90)]]
+Position = tuple[
+    Annotated[float, Field(ge=-180, le=180)], Annotated[float, Field(ge=-90, le=90)]
+]
 
 
 class Window(Contract):
@@ -130,7 +141,9 @@ class Site(Record):
 
     @model_validator(mode="after")
     def separate_units(self) -> Self:
-        if self.service != "water" and (self.water_stock_ml is not None or self.water_throughput_ml_h is not None):
+        if self.service != "water" and (
+            self.water_stock_ml is not None or self.water_throughput_ml_h is not None
+        ):
             raise ValueError("water quantities require water service")
         return self
 
@@ -232,7 +245,10 @@ class Assignment(Record):
     outcome_evidence: tuple[UUID, ...]
 
 
-Input = Annotated[Evidence | Road | Site | Demand | Resource | Scenario | Inspection, Field(discriminator="kind")]
+Input = Annotated[
+    Evidence | Road | Site | Demand | Resource | Scenario | Inspection,
+    Field(discriminator="kind"),
+]
 
 
 class SolveSnapshot(Contract):
@@ -251,7 +267,10 @@ class SolveSnapshot(Contract):
     def scoped(self) -> Self:
         seen = set()
         for item in self.inputs:
-            if (item.organization_id, item.incident_id) != (self.incident.organization_id, self.incident.id):
+            if (item.organization_id, item.incident_id) != (
+                self.incident.organization_id,
+                self.incident.id,
+            ):
                 raise ValueError("snapshot scope mismatch")
             if item.id in seen:
                 raise ValueError("duplicate snapshot input")
@@ -259,9 +278,29 @@ class SolveSnapshot(Contract):
         return self
 
     def fingerprint(self) -> str:
-        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), allow_nan=False)
+        payload = json.dumps(
+            self.model_dump(mode="json"),
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
         return sha256(payload.encode()).hexdigest()
 
 
 class OperationalPayload(Contract):
-    record: Annotated[Incident | Evidence | Road | Site | Demand | Resource | Scenario | Inspection | Policy | Assignment, Field(discriminator="kind")] | SolveSnapshot
+    record: (
+        Annotated[
+            Incident
+            | Evidence
+            | Road
+            | Site
+            | Demand
+            | Resource
+            | Scenario
+            | Inspection
+            | Policy
+            | Assignment,
+            Field(discriminator="kind"),
+        ]
+        | SolveSnapshot
+    )

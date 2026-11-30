@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import itertools
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ from zoneinfo import ZoneInfo
 import psycopg
 from psycopg.types.json import Jsonb
 from pyproj import Geod
+from shapely.geometry import shape
 
 
 def checksum(data):
@@ -52,7 +54,7 @@ def build_osm(xml, *, district, timezone, bounds, source_date, source_url):
         if direction not in ("yes", "1", "true", "no", "0", "false", "-1"):
             continue
         refs = [n.get("ref") for n in way.findall("nd")]
-        for i, (a, b) in enumerate(zip(refs, refs[1:])):
+        for i, (a, b) in enumerate(itertools.pairwise(refs)):
             if a == b or any(x not in nodes for x in (a, b)):
                 continue
             if not all(
@@ -72,38 +74,41 @@ def build_osm(xml, *, district, timezone, bounds, source_date, source_url):
             )
             for src, dst in directions:
                 edges.append(
-                    dict(
-                        id=f"{way.get('id')}/{i}/{src}",
-                        start=src,
-                        end=dst,
-                        mode="motor",
-                        travel_s=None,
-                        bridge=tags.get("bridge", "no"),
-                        tunnel=tags.get("tunnel", "no"),
-                        layer=tags.get("layer", "0"),
-                    )
+                    {
+                        "id": f"{way.get('id')}/{i}/{src}",
+                        "start": src,
+                        "end": dst,
+                        "mode": "motor",
+                        "travel_s": None,
+                        "bridge": tags.get("bridge", "no"),
+                        "tunnel": tags.get("tunnel", "no"),
+                        "layer": tags.get("layer", "0"),
+                    }
                 )
-    payload = dict(
-        version="region.v1",
-        district=district,
-        timezone=timezone,
-        crs="OGC:CRS84",
-        bounds=bounds,
-        source=dict(
-            url=source_url,
-            access_date=source_date,
-            sha256=hashlib.sha256(xml).hexdigest(),
-            attribution="© OpenStreetMap contributors",
-            license="https://opendatacommons.org/licenses/odbl/1-0/",
-        ),
-        nodes=graph,
-        edges=edges,
-        sites=[],
-        demand=[],
-        capabilities=dict(
-            mapped_roads=True, validated_times=False, water_capacity=False, demand=False
-        ),
-    )
+    payload = {
+        "version": "region.v1",
+        "district": district,
+        "timezone": timezone,
+        "crs": "OGC:CRS84",
+        "bounds": bounds,
+        "source": {
+            "url": source_url,
+            "access_date": source_date,
+            "sha256": hashlib.sha256(xml).hexdigest(),
+            "attribution": "© OpenStreetMap contributors",
+            "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+        },
+        "nodes": graph,
+        "edges": edges,
+        "sites": [],
+        "demand": [],
+        "capabilities": {
+            "mapped_roads": True,
+            "validated_times": False,
+            "water_capacity": False,
+            "demand": False,
+        },
+    }
     return {"checksum": checksum(payload), "pack": payload}
 
 
@@ -155,8 +160,39 @@ def validate(bundle):
         edge["travel_s"] is None for edge in pack["edges"]
     ):
         raise ValueError("missing travel times")
-    if pack["capabilities"]["water_capacity"] or pack["capabilities"]["demand"]:
-        raise ValueError("surveyed service data requires a validated service pack")
+    if pack["capabilities"]["water_capacity"]:
+        water = [site for site in pack["sites"] if site.get("service") == "water"]
+        if not water or any(
+            not site.get("provenance")
+            or any(
+                type(site.get(key)) is not int or site[key] < 0
+                for key in ("stock_ml", "throughput_ml_h", "staff", "setup_s")
+            )
+            or not site.get("operating_intervals")
+            for site in water
+        ):
+            raise ValueError("unverified water capacity")
+    if pack["capabilities"]["demand"]:
+        if not origins:
+            raise ValueError("missing demand")
+        polygons = []
+        for origin in pack["demand"]:
+            if (
+                type(origin.get("people")) is not int
+                or origin["people"] <= 0
+                or not origin.get("provenance")
+                or not origin.get("mobility_mode")
+            ):
+                raise ValueError("unverified population")
+            poly = shape(origin["footprint"])
+            if (
+                poly.geom_type not in ("Polygon", "MultiPolygon")
+                or not poly.is_valid
+                or poly.is_empty
+                or any(poly.intersection(other).area > 0 for other in polygons)
+            ):
+                raise ValueError("invalid or overlapping demand footprint")
+            polygons.append(poly)
     remaining = set(nodes)
     components = 0
     while remaining:
@@ -166,12 +202,12 @@ def validate(bundle):
             linked = remaining & neighbors[queue.pop()]
             queue.extend(linked)
             remaining -= linked
-    return dict(
-        nodes=len(nodes),
-        directed_edges=len(seen),
-        components=components,
-        capabilities=pack["capabilities"],
-    )
+    return {
+        "nodes": len(nodes),
+        "directed_edges": len(seen),
+        "components": components,
+        "capabilities": pack["capabilities"],
+    }
 
 
 def main():

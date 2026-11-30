@@ -1,4 +1,5 @@
 """Single-district exercise input for the independent water accounting reference."""
+
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -25,6 +26,7 @@ class Site(Contract):
 
 class Allocation(Contract):
     """Exclusive reachable origin and dedicated site during a half-open interval."""
+
     origin: Identifier
     site: Identifier
     start_s: Quantity
@@ -45,7 +47,7 @@ class WaterCase(Contract):
         sites = {s.id for s in self.sites}
         if len(origins) != len(self.origins) or len(sites) != len(self.sites):
             raise ValueError("duplicate origin or site")
-        busy_until = {}
+        busy_until: dict[tuple[str, str], int] = {}
         for a in sorted(self.allocations, key=lambda a: a.start_s):
             if a.origin not in origins or a.site not in sites:
                 raise ValueError("unknown allocation endpoint")

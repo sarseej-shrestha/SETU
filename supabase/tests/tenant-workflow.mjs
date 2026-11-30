@@ -4,19 +4,24 @@ import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { build, preview } from "vite";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const config = JSON.parse(
-  execFileSync(
-    process.env.SUPABASE_CLI || "supabase",
-    ["status", "-o", "json"],
-    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-  ),
-);
-assert.equal(config.API_URL, "http://127.0.0.1:54321");
+const config = process.env.SETU_LOCAL_RESTORE_CONFIG
+  ? JSON.parse(await readFile(process.env.SETU_LOCAL_RESTORE_CONFIG, "utf8"))
+  : JSON.parse(
+      execFileSync(
+        process.env.SUPABASE_CLI || "supabase",
+        ["status", "-o", "json"],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+      ),
+    );
+if (process.env.SETU_LOCAL_RESTORE_CONFIG) {
+  assert.match(config.API_URL, /^http:\/\/127\.0\.0\.1:\d+$/);
+  assert.match(config.DB_URL, /dbname=setu_restore_[a-f0-9]{32}/);
+} else assert.equal(config.API_URL, "http://127.0.0.1:54321");
 const options = { auth: { persistSession: false, autoRefreshToken: false } };
 const admin = createClient(config.API_URL, config.SERVICE_ROLE_KEY, options);
 const ok = ({ data, error }) => {
@@ -416,13 +421,11 @@ try {
         .locator('meta[name="setu-upgrade-check"]')
         .waitFor({ state: "attached" });
       ok(
-        await admin
-          .from("memberships")
-          .insert({
-            organization_id: a.org,
-            user_id: a.id,
-            role: "coordinator",
-          }),
+        await admin.from("memberships").insert({
+          organization_id: a.org,
+          user_id: a.id,
+          role: "coordinator",
+        }),
       );
       await page.reload();
       await page

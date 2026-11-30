@@ -39,9 +39,10 @@ class Leg:
     arrive_s: int
 
 
-def _segment(edges, start_s, horizon_s, may_wait):
+def _segment(edges, start_s, horizon_s, may_wait, checkpoint):
     departure = start_s
     while departure <= horizon_s:
+        checkpoint()
         cursor = departure
         shift = departure
         legs = []
@@ -72,6 +73,7 @@ def earliest_route(
     safe_wait,
     depart_s,
     horizon_s,
+    checkpoint=lambda: None,
 ):
     """Return the earliest feasible trace in the declared menu, or None."""
     if not 0 <= depart_s <= horizon_s <= MAX_HORIZON_S:
@@ -101,7 +103,11 @@ def earliest_route(
             segment.append(edge)
             if edge.end in safe_wait or index == len(edges) - 1:
                 legs = _segment(
-                    segment, cursor, horizon_s, segment[0].start in safe_wait
+                    segment,
+                    cursor,
+                    horizon_s,
+                    segment[0].start in safe_wait,
+                    checkpoint,
                 )
                 if legs is None:
                     break

@@ -1,3 +1,4 @@
+import EvidencePanel from "./EvidencePanel";
 import Handover from "./Handover";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -58,6 +59,7 @@ export type State = {
   run: null | {
     id: string;
     revision: number;
+    job_id: string;
     input_hash: string;
     clock: string;
     assumptions: string[];
@@ -224,6 +226,12 @@ export default function Compare({
           </ul>
         </>
       )}
+      <EvidencePanel
+        db={db}
+        scope={scope}
+        state={d}
+        coordinator={coordinator}
+      />
       <h3>Reviewed restrictions</h3>
       {d.restrictions.length ? (
         d.restrictions.map((r) => (
@@ -338,7 +346,9 @@ export default function Compare({
           <p>
             {run.result.status} · {run.result.evaluated} policies evaluated ·
             input revision {run.revision}
-            {run.revision !== d.revision ? " · stale for approval" : ""}
+            {run.revision !== d.revision || run.job_id !== d.job?.id
+              ? " · stale for approval"
+              : ""}
           </p>
           <p>{run.result.reason}</p>
           {run.result.alternatives.map((p, i) => (
@@ -366,7 +376,11 @@ export default function Compare({
               </ul>
               {coordinator && (
                 <button
-                  disabled={busy || run.revision !== d.revision}
+                  disabled={
+                    busy ||
+                    run.revision !== d.revision ||
+                    run.job_id !== d.job?.id
+                  }
                   onClick={() =>
                     void rpc("approve_policy", {
                       run: run.id,

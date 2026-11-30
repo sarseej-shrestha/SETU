@@ -1,4 +1,8 @@
-# SETU — Predict. Protect. Recover.
+# SETU disaster-response workspace
+
+Open `/operations` for the authenticated incident, evidence, policy comparison, field and handover workflow. The [release runbook](docs/vault/07-Operations/01-Release-Runbook.md) describes installation, local verification and deployment preparation. The original offline presentation exercise remains available at `/`.
+
+## Original presentation exercise
 
 SETU (सेतु, “bridge” in Nepali) is a locally runnable infrastructure resilience planning prototype for a Southeastern Louisiana University student team’s 2026 Nexus Louisiana Technology Cup demonstration.
 
@@ -107,3 +111,5 @@ PYTHONPATH=services/engine/src uv run --project services/engine --frozen python 
 ```
 
 Supply `SETU_ADMIN_DSN` for that setup command. Start the persistent process with `PYTHONPATH=services/engine/src uv run --project services/engine --frozen python -m setu.worker`. Its separate `SETU_WORKER_DSN` must identify a login with the `setu_solver` role and one provisioned row per authorized organization in `ingestion_scopes`. Snapshots pin a digest of the running engine files. At `/operations`, review evidence, prepare an exercise, choose the deadline, target and crews, request a solve, then approve a specific policy. Source-backed regional forecasts and roads retain their own capability flags.
+
+For verification and deployment, follow the [release runbook](docs/vault/07-Operations/01-Release-Runbook.md). The worker can poll configured GDACS and NWPS sources while processing solve leases. The [frozen comparison](evaluation/evidence/policy-comparison.md) publishes all measured outcomes. Both bundled [regional road packs](regions/README.md) explicitly flag unavailable service data.

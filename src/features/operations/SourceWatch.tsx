@@ -127,7 +127,13 @@ export default function SourceWatch({
             {h.feed} ·{" "}
             {h.last_success
               ? "Last successful collection " +
-                new Date(h.last_success).toLocaleString()
+                new Date(h.last_success).toLocaleString() +
+                " (" +
+                Math.max(
+                  0,
+                  Math.floor((Date.now() - Date.parse(h.last_success)) / 60000),
+                ) +
+                " minutes ago)"
               : "Awaiting first successful collection"}
             {h.failure && " · Collection failed (" + h.failure + ")"}
           </li>

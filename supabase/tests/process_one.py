@@ -2,7 +2,6 @@
 
 import os
 import sys
-from pathlib import Path
 from subprocess import run
 from uuid import UUID, uuid4
 
@@ -23,11 +22,24 @@ with psycopg.connect(dsn, autocommit=True) as db:
     )
     try:
         db.execute("insert into public.ingestion_scopes values(%s,%s)", (role, org))
-        run(
-            [sys.executable, "-m", "setu.worker", "--once"],
-            check=True,
-            env=os.environ
-            | {"SETU_WORKER_DSN": make_conninfo(dsn, user=role, password=password)},
-        )
+        worker_dsn = make_conninfo(dsn, user=role, password=password)
+        cmd = [sys.executable, "-m", "setu.worker", "--once"]
+        image = os.environ.get("SETU_WORKER_IMAGE")
+        if image:
+            worker_dsn = make_conninfo(
+                worker_dsn, host="supabase_db_setu-december", port=5432
+            )
+            cmd = [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "supabase_network_setu-december",
+                "-e",
+                "SETU_WORKER_DSN",
+                image,
+                "--once",
+            ]
+        run(cmd, check=True, env=os.environ | {"SETU_WORKER_DSN": worker_dsn})
     finally:
         db.execute(sql.SQL("drop role {}").format(sql.Identifier(role)))

@@ -22,4 +22,4 @@ The joint policy accumulated 10.2817 unmet people-hours. Broad inspection accumu
 
 Elapsed in-process joint search p95 on 45 tiny requests was 1.050 ms. The evaluator rejected the three missing-demand requests before dispatch. All 90 scored trajectories passed its independent crew, traversal and stock checks. Complete rows include losses, ties, deadline coverage and runtimes. No practitioner or district holdout evidence has been collected.
 
-Reproduce with `PYTHONPATH=services/engine/src uv run --project services/engine --frozen python evaluation/benchmark.py --output /tmp/setu-policy-results.json`. Timing varies by host.
+Reproduce with `evaluation/reproduce_frozen.sh /tmp/setu-policy-results.json`. Timing varies by host.

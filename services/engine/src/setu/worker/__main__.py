@@ -46,6 +46,10 @@ def main():
     args = parser.parse_args()
     from .revision import engine_revision
 
+    if not args.once:
+        from setu.ingestion.scheduled import start_configured_feeds
+
+        start_configured_feeds()
     revision = engine_revision()
     while True:
         try:

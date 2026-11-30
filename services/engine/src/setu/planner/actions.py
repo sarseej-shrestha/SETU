@@ -105,8 +105,17 @@ def robust_graph(graph, worlds):
     }
 
 
-def command_sets(menu, worlds, *, clock_s=0, previous=(), allow_inspection=True):
+def command_sets(
+    menu,
+    worlds,
+    *,
+    clock_s=0,
+    previous=(),
+    allow_inspection=True,
+    checkpoint=lambda: None,
+):
     """Omitting a crew means wait at a safe location or continue its recorded commitment."""
+    checkpoint()
     graph = robust_graph(menu.graph, worlds)
     options = []
     previous_actions = {c.action for c in previous}
@@ -147,6 +156,7 @@ def command_sets(menu, worlds, *, clock_s=0, previous=(), allow_inspection=True)
                 safe_wait=menu.safe_wait,
                 depart_s=start,
                 horizon_s=menu.horizon_s,
+                checkpoint=checkpoint,
             )
             if legs is None:
                 continue
