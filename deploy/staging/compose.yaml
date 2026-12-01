@@ -1,0 +1,39 @@
+name: setu-staging
+services:
+  web:
+    image: caddy:2-alpine@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      SETU_WEB_HOST: ${SETU_WEB_HOST:?required}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../dist:/srv/web:ro
+      - tls-data:/data
+      - caddy-config:/config
+    mem_limit: 256m
+  worker:
+    image: ${SETU_WORKER_IMAGE:?required}
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - SETU_WORKER_DSN
+      - SETU_INGEST_DSN
+      - SETU_FEEDS
+    volumes:
+      - ${SETU_DB_CA_FILE:?required}:/run/setu/ca.crt:ro
+    cpus: 1.0
+    mem_limit: 1g
+volumes:
+  tls-data:
+  caddy-config:

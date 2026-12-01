@@ -23,3 +23,5 @@ The deployment package uses the existing Vite site and a separate persistent sol
 8. Roll back the paired web and worker builds to a compatible verified release, restore the matching template and stop admitting incompatible new jobs. Preserve queued field reports. Restore data into a distinct stack, verify migrations, payload hashes, policies, browser authorization and the saved engine before cutover. Never restore a drill over the source database. See [[02-Recovery-Runbook]].
 
 Hosted verification requires a named staging web origin, Supabase project, worker registry/runtime and explicit deploy/test authority for an isolated tenant. Local measurements and synthetic or regional policy scores do not establish hosted performance.
+
+The objective-aware release uses the [single-host AMD64 staging specification](../../../deploy/staging/README.md). Its migration head and worker digest supersede the regional candidate values above.

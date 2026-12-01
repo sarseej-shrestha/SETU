@@ -20,5 +20,6 @@ if [ "${1:-}" = "--local-stack" ]; then
   uv run --project services/engine --frozen python supabase/tests/solve_workflow.py
   uv run --project services/engine --frozen python supabase/tests/source_feeds.py
   uv run --project services/engine --frozen python supabase/tests/objective_compatibility.py
-  node supabase/tests/tenant-workflow.mjs --upgrade --regional
+  node supabase/tests/tenant-workflow.mjs
+  node supabase/tests/tenant-workflow.mjs --upgrade --regional --alternative --staging-smoke
 fi

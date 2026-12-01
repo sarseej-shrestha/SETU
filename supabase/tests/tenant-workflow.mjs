@@ -182,6 +182,41 @@ try {
       const { checkRegional } = await import("./robert-browser.mjs");
       await checkRegional(page, a, b, engineEnv, enginePython);
     }
+    if (process.argv.includes("--staging-smoke")) {
+      const { exerciseSmoke } = await import("../../deploy/staging/smoke.mjs");
+      const commander = await account("coordinator"),
+        field = await account("field");
+      ok(
+        await admin.from("memberships").insert({
+          organization_id: commander.org,
+          user_id: field.id,
+          role: "field",
+        }),
+      );
+      const isolated = await browser.newPage();
+      try {
+        await exerciseSmoke({
+          page: isolated,
+          origin: server.resolvedUrls.local[0].replace(/\/$/, ""),
+          api: config.API_URL,
+          key: config.PUBLISHABLE_KEY,
+          org: commander.org,
+          commander: { email: commander.email, password: commander.password },
+          field: { email: field.email, password: field.password },
+          onQueued: () =>
+            execFileSync(
+              enginePython,
+              ["supabase/tests/process_one.py", commander.org],
+              { env: engineEnv },
+            ),
+        });
+      } finally {
+        await isolated.close();
+      }
+      console.log(
+        "Staging smoke command passed against the local production build.",
+      );
+    }
     await page.getByLabel("Active incident").selectOption(first.data.id);
     await page.getByLabel("Field observation").fill("Observer at crossing");
     await page.getByRole("button", { name: "Queue report" }).click();
@@ -200,9 +235,17 @@ try {
     await page
       .getByRole("button", { name: "Load bounded water exercise" })
       .click();
-    await page
-      .getByLabel("Approval objective")
-      .selectOption("water.leximax.v2");
+    const selectedObjective = process.argv.includes("--alternative")
+      ? "water.leximax.v2"
+      : "water.v1";
+    assert.equal(
+      await page.getByLabel("Approval objective").inputValue(),
+      "water.v1",
+    );
+    if (selectedObjective !== "water.v1")
+      await page
+        .getByLabel("Approval objective")
+        .selectOption(selectedObjective);
     await page.getByRole("button", { name: "Request ranked policies" }).click();
     await page.getByText(/Job queued/).waitFor();
     execFileSync(enginePython, ["supabase/tests/process_one.py", a.org], {
@@ -285,7 +328,9 @@ try {
       .getByText("Crew confirmed work complete", { exact: false })
       .waitFor();
     const captured = await report.innerText();
-    assert.match(captured, /water.leximax.v2 · exercise · input revision/);
+    assert.ok(
+      captured.includes(selectedObjective + " · exercise · input revision"),
+    );
     assert.match(captured, /Residual water demand/);
     assert.match(captured, /SHA-256/);
     await page

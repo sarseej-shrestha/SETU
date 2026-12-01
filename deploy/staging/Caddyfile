@@ -1,0 +1,10 @@
+{$SETU_WEB_HOST} {
+ root * /srv/web
+ @shell path / /index.html /operations /operations/* /sw.js
+ header @shell Cache-Control "no-cache"
+ @assets path /assets/*
+ header @assets Cache-Control "public, max-age=31536000, immutable"
+ @operations path /operations /operations/*
+ rewrite @operations /index.html
+ file_server
+}

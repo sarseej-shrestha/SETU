@@ -1,0 +1,53 @@
+{
+  "project": "setu-quality-c36b0763f2",
+  "isolated_database": "setu_restore_51be3ea615bf4967998cbfec4de7e9eb",
+  "archive_sha256": "58433d884acfec6ce32a2e738a574f1b6b58b74b804ea6f7c7a3cd454b96147f",
+  "source_cutoff": "2026-12-01T07:29:07.852536+00:00",
+  "engine_digest": "312954c432fc96c30fa21c94f83444a8a09358ad109153bb97811d314619c011",
+  "migrations": [
+    "202611290001",
+    "202611290002",
+    "202611290003",
+    "202611290004",
+    "202611290005",
+    "202611290006",
+    "202611290007",
+    "202611290008",
+    "202611290009",
+    "202611290010",
+    "202611290011",
+    "202611290012",
+    "202611290013",
+    "202611290014",
+    "202611290015",
+    "202611300001",
+    "202611300002",
+    "202611300003",
+    "202611300004",
+    "202611300005",
+    "202612010001"
+  ],
+  "verified_rows": {
+    "organizations": 95,
+    "memberships": 64,
+    "incidents": 179,
+    "field_reports": 72,
+    "incident_revisions": 655,
+    "evidence": 78,
+    "source_items": 81,
+    "source_payloads": 36,
+    "solve_runs": 129,
+    "assignments": 86,
+    "stock_lots": 144,
+    "handovers": 24,
+    "audit_events": 636,
+    "idempotency_requests": 846
+  },
+  "replayed": 21,
+  "replayed_by_objective": {
+    "water.v1": 7,
+    "water.leximax.v2": 14
+  },
+  "restore_validation_seconds": 0.8523051670053974,
+  "separate_database_volumes": true
+}
