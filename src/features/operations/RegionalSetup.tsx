@@ -212,8 +212,9 @@ export function RegionalComparison({ result }: { result: Analysis }) {
         When worst-case service ties, v1 prefers lower operating cost. Leximax
         first improves losses in the remaining modeled worlds, which can justify
         paying for inspection. For example, if a closed crossing prevents all
-        service, inspecting can still help when the crossing proves open. Only
-        v1 is available for approval.
+        service, inspecting can still help when the crossing proves open.
+        Exercise coordinators can request a ranked solve under either objective
+        before approval.
       </p>
       {Object.entries(result.nominal).map(([id, r]) => (
         <article key={id}>

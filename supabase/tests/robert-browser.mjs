@@ -1,3 +1,4 @@
+import { checkObjectiveRace } from "./objective-race.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
@@ -31,6 +32,14 @@ export async function checkRegional(page, coordinator, field, env, python) {
     (await field.client.rpc("reset_robert_exercise", body)).error.message,
     /authorization_failure/,
   );
+  await checkObjectiveRace(
+    coordinator,
+    field,
+    fresh.data.id,
+    fresh.data.revision,
+    env,
+    python,
+  );
   const bad = await coordinator.client.rpc("reset_robert_exercise", {
     ...body,
     request: randomUUID(),
@@ -62,6 +71,19 @@ export async function checkRegional(page, coordinator, field, env, python) {
       .count(),
     8,
   );
+  await page.getByLabel("Approval objective").selectOption("water.leximax.v2");
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Approve policy 1", exact: true })
+      .isDisabled(),
+    true,
+  );
+  await page.getByRole("button", { name: "Request ranked policies" }).click();
+  await page.getByText(/Job queued/).waitFor();
+  execFileSync(python, ["supabase/tests/process_one.py", coordinator.org], {
+    env,
+  });
+  await page.getByText("Stored run objective · water.leximax.v2").waitFor();
   await page
     .getByRole("button", { name: "Approve policy 1", exact: true })
     .click();
@@ -79,7 +101,22 @@ export async function checkRegional(page, coordinator, field, env, python) {
     file.suggestedFilename(),
     "robert-B-r3-" + createHash("sha256").update(bytes).digest("hex") + ".json",
   );
-  assert.equal(JSON.parse(bytes).variant, "B");
+  const packet = JSON.parse(bytes);
+  assert.equal(packet.variant, "B");
+  assert.equal(packet.decision.objective_version, "water.leximax.v2");
+  assert.equal(packet.decision.data_mode, "exercise");
+  assert.equal(packet.decision.input_revision, 2);
+  assert.equal(packet.policy.policy_hash, packet.decision.policy_hash);
+  assert.ok(
+    packet.assignments.length > 0 &&
+      packet.assignments.every(
+        (a) => a.decision.input_hash === packet.decision.input_hash,
+      ),
+  );
+  await page
+    .locator(".print-handover")
+    .getByText("water.leximax.v2 · exercise · input revision 2")
+    .waitFor();
   assert.ok(!bytes.includes(coordinator.id));
   await page.getByText("Timed handover exercise", { exact: true }).click();
   await page.getByRole("button", { name: "Reveal timed task" }).click();

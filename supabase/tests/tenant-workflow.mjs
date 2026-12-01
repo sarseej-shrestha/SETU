@@ -200,6 +200,9 @@ try {
     await page
       .getByRole("button", { name: "Load bounded water exercise" })
       .click();
+    await page
+      .getByLabel("Approval objective")
+      .selectOption("water.leximax.v2");
     await page.getByRole("button", { name: "Request ranked policies" }).click();
     await page.getByText(/Job queued/).waitFor();
     execFileSync(enginePython, ["supabase/tests/process_one.py", a.org], {
@@ -282,6 +285,7 @@ try {
       .getByText("Crew confirmed work complete", { exact: false })
       .waitFor();
     const captured = await report.innerText();
+    assert.match(captured, /water.leximax.v2 · exercise · input revision/);
     assert.match(captured, /Residual water demand/);
     assert.match(captured, /SHA-256/);
     await page

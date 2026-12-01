@@ -14,6 +14,7 @@ type Command = {
   finish_s: number;
 };
 type Assignment = {
+  decision?: import("./Compare").Decision;
   id: string;
   revision: number;
   state: string;
@@ -61,7 +62,7 @@ export default function Assignments({
       }
       const { data, error } = await db
         .from("assignments")
-        .select("id,revision,state,assignee,commands")
+        .select("id,revision,state,assignee,commands,decision")
         .eq("organization_id", scope.org)
         .eq("incident_id", scope.incident)
         .order("id");
@@ -115,6 +116,21 @@ export default function Assignments({
           <strong>
             {a.commands.crew} · {a.state}
           </strong>
+          {a.decision && (
+            <details>
+              <summary>
+                {a.decision.objective_version} · {a.decision.data_mode} · input
+                revision {a.decision.input_revision}
+              </summary>
+              <p>
+                Run {a.decision.run_id} · policy {a.decision.policy_hash}
+              </p>
+              <p>
+                Engine {a.decision.engine_revision} · snapshot{" "}
+                {a.decision.input_hash}
+              </p>
+            </details>
+          )}
           <p>Planning clock {a.commands.planning_clock}</p>
           {a.commands.initial
             .filter((c) => c.crew === a.commands.crew)

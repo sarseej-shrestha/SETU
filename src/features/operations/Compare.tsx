@@ -32,6 +32,15 @@ type Policy = {
     },
   ][];
 };
+export type Decision = {
+  objective_version: string;
+  input_revision: number;
+  engine_revision: string;
+  data_mode: string;
+  input_hash: string;
+  run_id: string;
+  policy_hash: string;
+};
 export type State = {
   title: string;
   timezone: string;
@@ -71,6 +80,7 @@ export type State = {
     assumptions: string[];
     result: {
       status: string;
+      decision?: Omit<Decision, "run_id" | "policy_hash">;
       exercise_comparison?: Analysis;
       reason: string;
       evaluated: number;
@@ -79,6 +89,7 @@ export type State = {
   };
   assignments: {
     id: string;
+    decision?: Decision;
     resource_id: string;
     assignee: string | null;
     state: string;
@@ -123,6 +134,7 @@ export default function Compare({
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [reason, setReason] = useState("");
+  const [objective, setObjective] = useState("water.v1");
   const [target, setTarget] = useState("");
   const [deadline, setDeadline] = useState("");
   const [excluded, setExcluded] = useState<string[]>([]);
@@ -267,6 +279,54 @@ export default function Compare({
         }
       />
       <h3>Compare policies</h3>
+      <details>
+        <summary>Evidence for these priorities</summary>
+        <p>
+          Against the strongest adaptive comparator, leximax reduced aggregate
+          modeled unmet service by 1.45% on synthetic confirmation and 5.49% in
+          the Robert road-network exercise. Both missed the 15% target. Robert
+          used mapped geography and assumed demand, capacity, travel times and
+          closures. Eight one-input checks per script do not measure
+          combinations of changes. Field effectiveness and practitioner handover
+          time remain unmeasured.
+        </p>
+      </details>
+      <p>
+        Both objectives reject infeasible commands and prefer policies that meet
+        the deadline coverage floor in every modeled world and compatible
+        observation. If none meet it, they first maximize minimum deadline
+        coverage. They then minimize the largest unmet people-hours.
+      </p>
+      <p>
+        Water v1 breaks that loss tie with lower worst-case operating cost.
+        Water leximax v2 first compares each remaining world’s worst compatible
+        loss, largest first, then worst-case operating cost. Either can use
+        stable command ordering to break an exact tie. Leximax can therefore pay
+        for inspection to help one world even when the worst world cannot
+        benefit. Neither objective assumes scenario probabilities.
+      </p>
+      {coordinator && (
+        <label>
+          Approval objective
+          <select
+            value={objective}
+            onChange={(e) => setObjective(e.target.value)}
+          >
+            <option value="water.v1">Water v1 · worst loss then cost</option>
+            {d.mode === "exercise" && (
+              <option value="water.leximax.v2">
+                Water leximax v2 · remaining world losses before cost
+              </option>
+            )}
+          </select>
+        </label>
+      )}
+      {coordinator && (
+        <p>
+          Request ranked policies after selecting an objective. Previously
+          approved work stays committed.
+        </p>
+      )}
       <p>
         Limits per district: 2 crews, 6 response actions, 3 uncertain groups, 1
         inspection epoch, 12 hours, 8 routes per pair and 10,000 policies.
@@ -344,7 +404,8 @@ export default function Compare({
             <button
               disabled={busy}
               onClick={() =>
-                void rpc("compare_policies", {
+                void rpc("compare_objective", {
+                  objective,
                   expected: d.revision,
                   coverage_bp: Number(target || input.coverage_basis_points),
                   deadline: Number(deadline || input.deadline_s),
@@ -374,6 +435,14 @@ export default function Compare({
               ? " · stale for approval"
               : ""}
           </p>
+          <p>
+            Stored run objective ·{" "}
+            {run.result.decision?.objective_version ?? "water.v1"}
+          </p>
+          {objective !==
+            (run.result.decision?.objective_version ?? "water.v1") && (
+            <p>Request a solve for the selected objective before approving.</p>
+          )}
           <p>{run.result.reason}</p>
           {run.result.exercise_comparison && (
             <RegionalComparison result={run.result.exercise_comparison} />
@@ -405,11 +474,14 @@ export default function Compare({
                 <button
                   disabled={
                     busy ||
+                    objective !==
+                      (run.result.decision?.objective_version ?? "water.v1") ||
                     run.revision !== d.revision ||
                     run.job_id !== d.job?.id
                   }
                   onClick={() =>
-                    void rpc("approve_policy", {
+                    void rpc("approve_objective", {
+                      objective,
                       run: run.id,
                       policy: p.policy_hash,
                       expected: d.revision,

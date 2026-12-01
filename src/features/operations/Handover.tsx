@@ -2,7 +2,7 @@ import { downloadStudyPacket } from "./studyPacket";
 import { useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Scope } from "./offline";
-import type { State } from "./Compare";
+import type { Decision, State } from "./Compare";
 type Document = Pick<
   State,
   | "title"
@@ -14,6 +14,7 @@ type Document = Pick<
   | "observations"
   | "reports"
 > & {
+  decision: Decision | null;
   version: string;
   captured_at: string;
   assumptions: string[] | null;
@@ -93,13 +94,31 @@ export default function Handover({
               })}{" "}
               {doc.timezone}
             </p>
+            {doc.decision && (
+              <section aria-label="Approved decision">
+                <h2>Approved decision</h2>
+                <p>
+                  {doc.decision.objective_version} · {doc.decision.data_mode} ·
+                  input revision {doc.decision.input_revision}
+                </p>
+                <p>
+                  Run {doc.decision.run_id} · policy {doc.decision.policy_hash}
+                </p>
+                <p>
+                  Engine {doc.decision.engine_revision} · snapshot{" "}
+                  {doc.decision.input_hash}
+                </p>
+              </section>
+            )}
             <h2>Assignments and outcomes</h2>
             {doc.assignments.length ? (
               doc.assignments.map((a) => (
                 <p key={a.id}>
                   {a.commands.crew} · {a.state} · assigned to{" "}
                   {a.assignee ?? "unassigned"} ·{" "}
-                  {a.outcome ?? "No outcome recorded"}
+                  {a.outcome ?? "No outcome recorded"}{" "}
+                  {a.decision &&
+                    " · " + a.decision.objective_version + " · run " + a.run_id}
                 </p>
               ))
             ) : (

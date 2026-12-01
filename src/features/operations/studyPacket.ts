@@ -1,4 +1,4 @@
-import type { State } from "./Compare";
+import type { Decision, State } from "./Compare";
 type SourceDocument = Pick<
   State,
   | "title"
@@ -10,6 +10,7 @@ type SourceDocument = Pick<
   | "observations"
   | "reports"
 > & {
+  decision: Decision | null;
   captured_at: string;
   assumptions: string[] | null;
   approved: NonNullable<State["run"]>["result"]["alternatives"][number] | null;
@@ -33,11 +34,13 @@ export async function downloadStudyPacket(doc: SourceDocument) {
     version: "robert.study.v1",
     variant: doc.title.slice(-1),
     captured_at: doc.captured_at,
+    decision: doc.decision,
     revision: doc.revision,
     timezone: doc.timezone,
     mode: doc.mode,
     assignments: doc.assignments.map((a) => ({
       crew: a.commands.crew,
+      decision: a.decision,
       operator: operator(a.assignee),
       state: a.state,
       outcome: a.outcome,
