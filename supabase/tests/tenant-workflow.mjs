@@ -456,6 +456,9 @@ try {
           },
         ],
       });
+      const installedTarget = context.waitForEvent("serviceworker", {
+        timeout: 15000,
+      });
       await page.evaluate(async () => {
         const reg = await navigator.serviceWorker.ready;
         await reg.update();
@@ -465,8 +468,35 @@ try {
         {},
         { timeout: 15000 },
       );
+      // Closing the last controlled client permits activation, but does not wait
+      // for it. Observe the replacement worker independently of that window.
+      const replacement = await installedTarget;
+      const activation = await replacement.evaluateHandle(() => {
+        const next = self.registration.waiting;
+        if (!next) throw Error("Replacement has no waiting worker");
+        return {
+          done: new Promise((resolve, reject) => {
+            const timer = setTimeout(
+              () => reject(Error("Replacement failed to activate")),
+              15000,
+            );
+            next.addEventListener("statechange", () => {
+              if (next.state === "activated") {
+                clearTimeout(timer);
+                resolve(true);
+              }
+              if (next.state === "redundant") {
+                clearTimeout(timer);
+                reject(Error("Replacement became redundant"));
+              }
+            });
+          }),
+        };
+      });
       const origin = page.url();
       await page.close();
+      await activation.evaluate((state) => state.done);
+      await activation.dispose();
       page = await context.newPage();
       page.setDefaultTimeout(15000);
       await page.goto(origin);
