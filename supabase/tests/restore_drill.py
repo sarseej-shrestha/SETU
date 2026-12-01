@@ -11,9 +11,9 @@ from pathlib import Path
 from uuid import uuid4
 
 import psycopg
+from archive_replay import replay
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
-from setu.planner.wire import run
 from setu.worker.revision import engine_revision
 
 parser = argparse.ArgumentParser()
@@ -114,19 +114,15 @@ with psycopg.connect(config["DB_URL"], autocommit=True) as base:
             == 0
         )
         row = restored.execute(
-            "select snapshot,result from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space' limit 1",
+            "select snapshot,result,input_hash from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space' limit 1",
             (engine_revision(),),
         ).fetchone()
         if not row:
             raise RuntimeError(
                 "Restore has no complete run compatible with the installed engine"
             )
-        snap, result = row
-        reproduced = json.loads(
-            json.dumps(run(json.dumps(snap["planner"])), default=str)
-        )
-        for policy in result["alternatives"]:
-            policy.pop("policy_hash")
+        snap, result, input_hash = row
+        reproduced = replay(snap, input_hash)
         assert reproduced == result
         # RLS policies, foreign keys and reservation exclusion constraint must be restored.
         constraints = restored.execute(

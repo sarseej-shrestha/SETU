@@ -1,14 +1,13 @@
 """Persistent lease worker. Each claim commits before computation starts."""
 
 import argparse
-import hashlib
-import json
 import os
 import time
 
 import psycopg
 from psycopg.types.json import Jsonb
-from setu.planner.wire import run
+
+from .decision import solve_snapshot
 
 
 def process(db, engine_revision):
@@ -19,12 +18,7 @@ def process(db, engine_revision):
     try:
         if snapshot["engine_revision"] != engine_revision:
             raise ValueError("engine revision mismatch")
-        result = json.loads(
-            json.dumps(run(json.dumps(snapshot["planner"])), default=str)
-        )
-        for policy in result["alternatives"]:
-            content = json.dumps(policy, sort_keys=True, separators=(",", ":")).encode()
-            policy["policy_hash"] = hashlib.sha256(content).hexdigest()
+        result = solve_snapshot(snapshot, job.get("input_hash"))
     except (KeyError, ValueError, TypeError):
         result = None
     db.execute(

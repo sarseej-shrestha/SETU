@@ -10,9 +10,9 @@ from pathlib import Path
 from uuid import uuid4
 
 import psycopg
+from archive_replay import replay
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
-from setu.planner.wire import run
 from setu.worker.revision import engine_revision
 
 p = argparse.ArgumentParser()
@@ -104,22 +104,11 @@ with psycopg.connect(make_conninfo(cfg["DB_URL"], dbname=name)) as db:
         "select 1 from public.source_payloads where hash<>encode(extensions.digest(body,'sha256'),'hex') limit 1"
     ).fetchone()
     replayed = 0
-    for snap, result in db.execute(
-        "select snapshot,result from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space'",
+    for snap, result, input_hash in db.execute(
+        "select snapshot,result,input_hash from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space'",
         (engine_revision(),),
     ):
-        for policy in result["alternatives"]:
-            h = policy.pop("policy_hash")
-            assert (
-                h
-                == hashlib.sha256(
-                    json.dumps(policy, sort_keys=True, separators=(",", ":")).encode()
-                ).hexdigest()
-            )
-        assert (
-            json.loads(json.dumps(run(json.dumps(snap["planner"])), default=str))
-            == result
-        )
+        assert replay(snap, input_hash) == result
         replayed += 1
     assert replayed
 args.output.write_text(
