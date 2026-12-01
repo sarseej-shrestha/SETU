@@ -40,6 +40,58 @@ export async function checkRegional(page, coordinator, field, env, python) {
     env,
     python,
   );
+  const stale = await coordinator.client.rpc("reset_robert_exercise", {
+    ...body,
+    request: randomUUID(),
+  });
+  assert.ifError(stale.error);
+  const key = { org: coordinator.org, incident: stale.data.id };
+  const job = await coordinator.client.rpc("compare_objective", {
+    ...key,
+    expected: stale.data.revision,
+    request: randomUUID(),
+    coverage_bp: 9000,
+    deadline: 300,
+    crew_ids: ["a", "b"],
+    objective: "water.leximax.v2",
+  });
+  assert.ifError(job.error);
+  execFileSync(python, ["supabase/tests/process_one.py", coordinator.org], {
+    env,
+  });
+  const solved = await coordinator.client
+    .from("solve_runs")
+    .select("id,result")
+    .eq("job_id", job.data.job_id)
+    .single();
+  assert.ifError(solved.error);
+  const report = await coordinator.client.rpc("submit_report", {
+    ...key,
+    request: randomUUID(),
+    description: "Exercise crossing update",
+    observed_at: null,
+  });
+  assert.ifError(report.error);
+  const review = await coordinator.client.rpc("review_evidence", {
+    ...key,
+    request: randomUUID(),
+    expected: report.data.revision,
+    evidence: report.data.report_id,
+    decision: "accepted",
+    reason: "Changed inputs",
+  });
+  assert.ifError(review.error);
+  for (const expected of [stale.data.revision, review.data.revision]) {
+    const denied = await coordinator.client.rpc("approve_objective", {
+      ...key,
+      expected,
+      request: randomUUID(),
+      run: solved.data.id,
+      policy: solved.data.result.alternatives[0].policy_hash,
+      objective: "water.leximax.v2",
+    });
+    assert.match(denied.error.message, /stale_revision/);
+  }
   const bad = await coordinator.client.rpc("reset_robert_exercise", {
     ...body,
     request: randomUUID(),

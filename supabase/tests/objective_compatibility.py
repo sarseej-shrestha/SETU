@@ -67,6 +67,16 @@ with psycopg.connect(cfg["DB_URL"]) as db:
             "insert into public.solve_jobs(organization_id,incident_id,input_revision,snapshot,correlation_id,status) values(%s,%s,1,%s,%s,'complete') returning id",
             (org, incident, Jsonb(snap), uuid4()),
         ).fetchone()[0]
+        try:
+            with db.transaction():
+                db.execute(
+                    "insert into public.solve_runs(organization_id,incident_id,job_id,snapshot,input_hash,result) select organization_id,incident_id,id,snapshot,'mismatched','{}' from public.solve_jobs where id=%s",
+                    (job,),
+                )
+        except psycopg.Error as exc:
+            assert exc.diag.message_primary == "invalid_result_binding"
+        else:
+            raise AssertionError("published an unbound result")
         lot = uuid4()
         db.execute(
             "insert into public.stock_lots values(%s,%s,%s,100)", (org, incident, lot)

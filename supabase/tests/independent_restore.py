@@ -104,11 +104,14 @@ with psycopg.connect(make_conninfo(cfg["DB_URL"], dbname=name)) as db:
         "select 1 from public.source_payloads where hash<>encode(extensions.digest(body,'sha256'),'hex') limit 1"
     ).fetchone()
     replayed = 0
+    by_objective: dict[str, int] = {}
     for snap, result, input_hash in db.execute(
         "select snapshot,result,input_hash from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space'",
         (engine_revision(),),
     ):
         assert replay(snap, input_hash) == result
+        objective = snap.get("objective_version", "water.v1")
+        by_objective[objective] = by_objective.get(objective, 0) + 1
         replayed += 1
     assert replayed
 args.output.write_text(
@@ -122,6 +125,7 @@ args.output.write_text(
             "migrations": migrations,
             "verified_rows": receipt["restored_rows"],
             "replayed": replayed,
+            "replayed_by_objective": by_objective,
             "restore_validation_seconds": time.monotonic() - clock,
             "separate_database_volumes": True,
         },
