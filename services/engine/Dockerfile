@@ -6,6 +6,7 @@ RUN python -m pip install --no-cache-dir uv==0.13.10
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY src ./src
-USER 65532:65532
+# Render mounts runtime secret files with group 1000.
+USER 65532:1000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s CMD ["/srv/setu/.venv/bin/python","-m","setu.worker.health"]
 ENTRYPOINT ["/srv/setu/.venv/bin/python","-m","setu.worker"]

@@ -25,3 +25,5 @@ The deployment package uses the existing Vite site and a separate persistent sol
 Hosted verification requires a named staging web origin, Supabase project, worker registry/runtime and explicit deploy/test authority for an isolated tenant. Local measurements and synthetic or regional policy scores do not establish hosted performance.
 
 The objective-aware release uses the [single-host AMD64 staging specification](../../../deploy/staging/README.md). Its migration head and worker digest supersede the regional candidate values above.
+
+December 4. New staging uses the [Render and Supabase guide](../../../deploy/staging/RENDER.md). Local session-pooler qualification covers scoped identity, prepared statements, advisory locks and a real regional solve under the worker limits. Managed TLS, native latency and hosted operations await provisioning.

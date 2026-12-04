@@ -32,6 +32,20 @@ ACCOUNTS = (
 HOST = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}")
 
 
+def endpoint(d, ref, role, pool_host):
+    if d.get("port", "5432") != "5432" or d.get("hostaddr") or d.get("service"):
+        return False
+    if pool_host:
+        return (
+            bool(
+                re.fullmatch(r"aws-[0-9]+-[a-z0-9-]+\.pooler\.supabase\.com", pool_host)
+            )
+            and d.get("host") == pool_host
+            and d.get("user") == f"{role}.{ref}"
+        )
+    return d.get("host") == f"db.{ref}.supabase.co" and d.get("user") == role
+
+
 def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
     errors = {key: "missing" for key in REQUIRED if not env.get(key)}
 
@@ -95,8 +109,11 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             "SETU_COMMANDER_ID",
             "SETU_FIELD_ID",
             "SETU_ADMIN_DSN",
-            "SUPABASE_ACCESS_TOKEN",
-            "SUPABASE_DB_PASSWORD",
+            *(
+                ("SUPABASE_ACCESS_TOKEN", "SUPABASE_DB_PASSWORD")
+                if not env.get("SETU_POOLER_HOST")
+                else ()
+            ),
         ):
             if not env.get(key):
                 errors[key] = "missing"
@@ -112,7 +129,9 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             admin = conninfo_to_dict(env.get("SETU_ADMIN_DSN", ""))
             require(
                 "SETU_ADMIN_DSN",
-                admin.get("host") == f"db.{ref}.supabase.co"
+                endpoint(admin, ref, "postgres", env.get("SETU_POOLER_HOST"))
+                and admin.get("dbname") == "postgres"
+                and bool(admin.get("sslrootcert"))
                 and admin.get("sslmode") == "verify-full"
                 and not admin.get("hostaddr")
                 and not admin.get("service"),
@@ -130,13 +149,16 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             d = conninfo_to_dict(env.get(k, ""))
             require(
                 k,
-                d.get("host") == f"db.{ref}.supabase.co"
+                endpoint(d, ref, role, env.get("SETU_POOLER_HOST"))
                 and d.get("dbname") == "postgres"
-                and d.get("port", "5432") == "5432"
-                and d.get("user") == role
                 and bool(d.get("password"))
                 and d.get("sslmode") == "verify-full"
-                and d.get("sslrootcert") == "/run/setu/ca.crt"
+                and d.get("sslrootcert")
+                == (
+                    "/etc/secrets/db-ca.pem"
+                    if phase == "render-worker"
+                    else "/run/setu/ca.crt"
+                )
                 and not d.get("hostaddr")
                 and not d.get("service"),
             )
@@ -174,6 +196,24 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             ssl.create_default_context(cafile=ca)
         except (ssl.SSLError, OSError):
             require("SETU_DB_CA_FILE", False)
+    if phase == "render-worker":
+        require("SETU_POOLER_HOST", bool(env.get("SETU_POOLER_HOST")))
+        return {
+            k: v
+            for k, v in errors.items()
+            if k
+            in (
+                "SETU_PROJECT_REF",
+                "SETU_POOLER_HOST",
+                "SETU_WORKER_DSN",
+                "SETU_FEEDS",
+                "SETU_INGEST_DSN",
+                "SETU_DB_CA_FILE",
+                "SETU_EXERCISE_ORG",
+            )
+            or k.startswith("VITE_")
+            and v == "unexpected browser variable"
+        }
     if artifacts:
         try:
             digest = subprocess.check_output(
@@ -226,7 +266,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts", action="store_true")
     parser.add_argument(
-        "--phase", choices=("runtime", "provision", "verification"), default="runtime"
+        "--phase",
+        choices=("runtime", "provision", "verification", "render-worker"),
+        default="runtime",
     )
     args = parser.parse_args()
     if args.artifacts and args.phase != "runtime":

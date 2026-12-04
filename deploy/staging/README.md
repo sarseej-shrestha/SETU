@@ -1,4 +1,8 @@
-# SETU objective-aware staging deployment
+# SETU staging deployment
+
+Use the [Render and Supabase provisioning guide](RENDER.md) and [service Blueprint](render.yaml) for new staging. The Compose instructions below reproduce the earlier local qualification. Their VM, DNS and direct IPv6 assumptions apply only to that configuration.
+
+## Historical Compose qualification
 
 This specification targets **one existing Linux AMD64 VM and one dedicated managed Supabase staging project**. No destination has been authorized or deployed. The repository's existing Vite web build and persistent PostgreSQL worker are preserved.
 

@@ -47,6 +47,33 @@ with tempfile.TemporaryDirectory() as tmp:
         "SETU_WORKER_DSN": f"postgresql://setu_stage_solver:private-test-only@db.{ref}.supabase.co/postgres?sslmode=verify-full&sslrootcert=/run/setu/ca.crt",
     }
     assert check(env) == {}
+    pool = "aws-1-us-east-1.pooler.supabase.com"
+    pooled_dsn = (
+        f"postgresql://setu_stage_solver.{ref}:private-test-only@{pool}:5432/postgres"
+        "?sslmode=verify-full&sslrootcert=/etc/secrets/db-ca.pem"
+    )
+    render_env = env | {"SETU_POOLER_HOST": pool, "SETU_WORKER_DSN": pooled_dsn}
+    assert not check(render_env, phase="render-worker")
+    for invalid_dsn in (
+        pooled_dsn.replace(":5432", ":6543"),
+        pooled_dsn.replace(ref, "b" * 20),
+        pooled_dsn.replace("solver.", "ingestor."),
+        pooled_dsn.replace("aws-1", "aws-2"),
+        pooled_dsn.replace("verify-full", "require"),
+        pooled_dsn.replace("/etc/secrets/", "/tmp/"),
+        pooled_dsn + "&hostaddr=127.0.0.1",
+    ):
+        assert "SETU_WORKER_DSN" in check(
+            render_env | {"SETU_WORKER_DSN": invalid_dsn}, phase="render-worker"
+        )
+    provision = render_env | {
+        "SETU_COMMANDER_ID": str(uuid4()),
+        "SETU_FIELD_ID": str(uuid4()),
+        "SETU_ADMIN_DSN": pooled_dsn.replace("setu_stage_solver.", "postgres."),
+        "SUPABASE_ACCESS_TOKEN": "fixture-only",
+        "SUPABASE_DB_PASSWORD": "fixture-only",
+    }
+    assert not check(provision, phase="provision")
     assert check(env, phase="verification") == {}
     assert "SETU_ADMIN_DSN" in check(env, phase="provision")
     assert "SETU_FIELD_EMAIL" in check(
