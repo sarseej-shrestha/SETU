@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: setu-demo-planner
+    runtime: python
+    region: virginia
+    plan: free
+    branch: release/december-2026
+    autoDeployTrigger: "off"
+    rootDir: services/engine
+    buildCommand: pip install uv==0.13.10 && uv sync --frozen --no-dev
+    startCommand: .venv/bin/python -m setu.demo
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: PYTHONPATH
+        value: src
+      - key: SETU_WEB_ORIGIN
+        value: https://setu-development.onrender.com
+      - key: SETU_WORKER_DSN
+        sync: false

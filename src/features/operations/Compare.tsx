@@ -163,6 +163,58 @@ export default function Compare({
     return () => window.removeEventListener("setu-sync", update);
   }, [query.refetch]);
   const d = query.data;
+  const plannerUrl = import.meta.env.VITE_DEMO_PLANNER_URL as
+    string | undefined;
+  const localFallback =
+    new URLSearchParams(location.search).get("planner") === "local";
+  const onDemand = Boolean(
+    plannerUrl &&
+    !localFallback &&
+    d?.mode === "exercise" &&
+    d.input?.district === "robert-exercise.v1",
+  );
+  async function wake(job: string) {
+    setMsg(
+      "Request saved. Waking the exercise planner and waiting for ranked policies…",
+    );
+    const ticket = await db.rpc("issue_demo_wake", {
+      org: scope.org,
+      incident: scope.incident,
+      job,
+    });
+    if (ticket.error)
+      throw Error(
+        "Check the latest job status, then retry if it is still queued.",
+      );
+    const response = await fetch(plannerUrl + "/solve", {
+      method: "POST",
+      body: ticket.data,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!response.ok)
+      throw Error("Planner wake did not complete. Retry the queued job.");
+    const result = await response.json();
+    setMsg(
+      result.status === "ranked"
+        ? "Planner ready. Ranked policies saved."
+        : "Check the stored job status.",
+    );
+  }
+  async function retryWake(job: string) {
+    setBusy(true);
+    try {
+      await wake(job);
+    } catch {
+      setMsg(
+        "Wake interrupted. Retry the same job or start the fallback worker.",
+      );
+    } finally {
+      setBusy(false);
+      void query.refetch();
+    }
+  }
   async function rpc(name: string, args: Record<string, unknown>) {
     if (!navigator.onLine) {
       setMsg("Server confirmation requires a connection.");
@@ -177,8 +229,21 @@ export default function Compare({
         ...args,
       });
       setMsg(r.error?.message ?? "Accepted by server");
+      if (
+        !r.error &&
+        onDemand &&
+        name === "compare_objective" &&
+        r.data?.job_id
+      ) {
+        await query.refetch();
+        await wake(r.data.job_id);
+      }
       await query.refetch();
       window.dispatchEvent(new Event("setu-assignments"));
+    } catch {
+      setMsg(
+        "Request interrupted. Refresh job status and retry the queued job if needed.",
+      );
     } finally {
       setBusy(false);
     }
@@ -419,6 +484,34 @@ export default function Compare({
             </button>
           )}
         </>
+      )}
+      {onDemand && coordinator && input && (
+        <button
+          disabled={busy}
+          onClick={() => {
+            setObjective("water.v1");
+            void rpc("compare_objective", {
+              objective: "water.v1",
+              expected: d.revision,
+              coverage_bp: input.coverage_basis_points,
+              deadline: input.deadline_s,
+              crew_ids: [input.crews[0].id],
+            });
+          }}
+        >
+          Warm up planner with one crew
+        </button>
+      )}
+      {onDemand &&
+        coordinator &&
+        d.job &&
+        ["queued", "leased"].includes(d.job.status) && (
+          <button disabled={busy} onClick={() => void retryWake(d.job!.id)}>
+            Retry planner wake
+          </button>
+        )}
+      {localFallback && (
+        <p>Local fallback selected. Queued solves require the Mac worker.</p>
       )}
       {d.job && (
         <p>
