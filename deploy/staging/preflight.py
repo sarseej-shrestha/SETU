@@ -81,6 +81,11 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
         UUID(env.get("SETU_EXERCISE_ORG", ""))
     except ValueError:
         require("SETU_EXERCISE_ORG", False)
+    planner_key = "VITE_DEMO_PLANNER_URL"
+    if planner_key in env:
+        require(
+            planner_key, env[planner_key] == "https://setu-demo-planner.onrender.com"
+        )
     if phase == "verification":
         common = {
             "SETU_WEB_HOST",
@@ -89,6 +94,7 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             "VITE_SUPABASE_URL",
             "VITE_SUPABASE_PUBLISHABLE_KEY",
         }
+        common.add(planner_key)
         errors = {key: status for key, status in errors.items() if key in common}
         errors.update({key: "missing" for key in ACCOUNTS if not env.get(key)})
         for k in ("SETU_EXERCISE_EMAIL", "SETU_FIELD_EMAIL"):
@@ -183,6 +189,7 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             require("SETU_FEEDS", False)
     for k in env:
         if k.startswith("VITE_") and k not in (
+            planner_key,
             "VITE_SUPABASE_URL",
             "VITE_SUPABASE_PUBLISHABLE_KEY",
         ):
@@ -237,7 +244,10 @@ def check(env, artifacts=False, dist=ROOT / "dist", phase="runtime"):
             "web artifact", all((dist / f).is_file() for f in ("index.html", "sw.js"))
         )
         js = b"".join(p.read_bytes() for p in (dist / "assets").glob("*.js"))
-        for key in ("VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"):
+        web_keys = ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"]
+        if planner_key in env:
+            web_keys.append(planner_key)
+        for key in web_keys:
             require(
                 "web build environment", bool(env.get(key)) and env[key].encode() in js
             )

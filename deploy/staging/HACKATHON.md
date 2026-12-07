@@ -1,0 +1,47 @@
+# Robert water-service exercise
+
+Open [SETU operations](https://setu-development.onrender.com/operations). The static frontend and on-demand Python planner run on Render. Supabase hosts authentication, incident state, solve snapshots, assignments and reservations. All three use free services. The planner handles one coordinator-initiated Robert exercise job per request. It opens a verified-TLS database connection, claims the job and publishes under its lease. It does no scheduled work while idle.
+
+## Before presenting
+
+1. Open the commander and field accounts in separate browser profiles. Use the saved exercise logins. Select the SETU exercise organization. The field account ID for delegation is `9cbbff3f-aa9c-487a-826d-946440c178d2`.
+2. In the commander profile, open **Start a fresh regional exercise**, select **Matched exercise variant A**, then **Create fresh Robert exercise**. Check **Active incident**. Each reset creates a new incident in this organization and preserves earlier assignments, stock history and handovers.
+3. Within five minutes of the presentation, click **Warm up planner with one crew** once. Wait for **Planner ready. Ranked policies saved.** and **Stored run objective · water.v1**. This exercises login, queueing, the worker and result storage. Leave this run unapproved. The first request after idle can take longer. If interrupted, use **Refresh operational state** and, for a pending job, **Retry planner wake**. Both work on the original request.
+4. Create **variant B** for the presentation. Copy **Link to active incident** into the field profile. The short ID beside the incident title must match in both profiles. Keep the backup video on the presentation laptop.
+
+## Five-minute walkthrough
+
+| Time      | Presenter action                                                                                                                                                                                                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0:00–0:50 | Open **Robert sector · regional setup and readiness**. Show the mapped road network, dated gauge observation and flood scene. Point out that travel times, demand, staffing, stock and the crossing restriction are exercise inputs. The gauge has no verified local road-impact mapping.     |
+| 0:50–1:40 | In **Compare policies**, explain that both objectives protect deadline coverage and worst-case service. Water v1 then considers cost. Leximax considers remaining scenarios' losses before cost. Select **water.leximax.v2** in **Approval objective** and click **Request ranked policies**. |
+| 1:40–2:35 | Show the stored objective, initial commands, inspection branch and residual demand. Explain the service and cost tradeoff on this snapshot. Click **Approve policy 1**.                                                                                                                       |
+| 2:35–3:25 | Show the reservations. Paste the field account ID above in the first assignment's **Field account ID** and click **Delegate assignment**.                                                                                                                                                     |
+| 3:25–4:25 | In the field profile select the same incident and click **Refresh operational state**. Click **Acknowledge assignment**. **Start assignment** becomes available.                                                                                                                              |
+| 4:25–5:00 | Click **Refresh operational state**, then **Capture handover revision**. Show the acknowledgment, objective, exercise label, input revision and remaining work. Print from the captured handover if needed.                                                                                   |
+
+## Local fallback
+
+The fallback uses the same hosted database, accounts and public frontend. Internet and Supabase access remain necessary.
+
+1. Refresh operational state first. If the run already completed, use its stored policy. For an outstanding job, retain the incident and job. A lease expires after 30 seconds. A worker that loses ownership cannot publish a second result.
+2. On the prepared Mac open `~/Library/Application Support/SETU/free-development/Start SETU.command`. Keep it running. Open [operations in local-planner mode](https://setu-development.onrender.com/operations?planner=local), select the same incident, and confirm **Local fallback selected**. To bookmark both settings use `?planner=local&incident=<incident UUID>`.
+3. The Mac poller claims pending work. Refresh the existing job. For a fresh incident, click **Request ranked policies** once and follow the same approval and field steps.
+4. When the job finishes, open `~/Library/Application Support/SETU/free-development/Stop SETU.command`. Return to the normal operations URL. Use a separate fresh incident for a deliberate hosted warm-up. For a service or network outage affecting the public database, play the saved recording.
+
+## Repeat the browser checks
+
+Use Node from `.node-version`, the locked dependencies, and Playwright Chromium. Supply `SETU_WEB_HOST`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SETU_EXERCISE_ORG` and the two exercise account pairs (`SETU_EXERCISE_EMAIL/PASSWORD`, `SETU_FIELD_EMAIL/PASSWORD`) through the approved environment. `CHROMIUM_PATH` optionally selects an installed browser. Run accounts sequentially when testing sign-out.
+
+```sh
+node deploy/staging/warmup.mjs
+node deploy/staging/rehearsal.mjs ../demo-evidence/rehearsal --paced
+node deploy/staging/rehearsal.mjs ../demo-evidence/backup --record
+node deploy/staging/rehearsal.mjs ../demo-evidence/fallback --fallback
+```
+
+The verification scripts pin the public staging origin, Supabase project and demonstration tenant. The rehearsal uses fixture variant B, checks server-owned reservations and the worker identity, and verifies the printed acknowledgment. Each output directory holds screenshots and a JSON receipt. Recording adds a WebM. Keep captures outside the repository. The free service can sleep after 15 idle minutes and is subject to workspace quotas. [Render free service limits](https://render.com/docs/free)
+
+## Deployment settings for this exercise
+
+Use the existing static site with `VITE_DEMO_PLANNER_URL=https://setu-demo-planner.onrender.com` in its build environment. The public Supabase URL and publishable key are its only database configuration. The separate free web service is specified in `demo-planner.yaml`. On the database, apply migrations through `202612060001_demo_wake.sql`, then `demo-grants.sql` after provisioning the two exercise users and tenant. Configure the dedicated login password privately. Supply its verified-TLS IPv4 session-pooler DSN as the planner service's secret `SETU_WORKER_DSN`. Install the project's root certificate as Render secret file `db-ca.pem` and use `sslmode=verify-full&sslrootcert=/etc/secrets/db-ca.pem`. Use the exact static-site HTTPS origin for `SETU_WEB_ORIGIN`. Scheduled feeds are off. GET `/health` confirms the process can answer HTTP. Use the authenticated warm-up above to verify the full path.

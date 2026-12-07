@@ -36,7 +36,7 @@ function IncidentList({
   const [selected, setSelected] = useState(
     new URLSearchParams(location.search).get("incident") ?? "",
   );
-  const chosen = rows.find((r) => r.id === selected) ?? rows[0];
+  const chosen = selected ? rows.find((r) => r.id === selected) : rows[0];
   const scope = useMemo(
     () => (chosen ? { user, org, incident: chosen.id } : null),
     [user, org, chosen?.id],
@@ -183,22 +183,35 @@ function IncidentList({
           </li>
         ))}
       </ul>
+      {rows.length > 0 && (
+        <label>
+          Active incident
+          <select
+            aria-label="Active incident"
+            value={chosen?.id ?? ""}
+            onChange={(e) => setSelected(e.target.value)}
+          >
+            {!chosen && <option value="">Select an available incident</option>}
+            {rows.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.title} · {r.id.slice(0, 8)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {selected && !chosen && rows.length > 0 && (
+        <p role="status">
+          The selected incident is unavailable in this organization.
+        </p>
+      )}
       {chosen && scope && (
         <>
-          <label>
-            Active incident
-            <select
-              aria-label="Active incident"
-              value={chosen.id}
-              onChange={(e) => setSelected(e.target.value)}
-            >
-              {rows.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <a
+            href={`?incident=${chosen.id}${new URLSearchParams(location.search).get("planner") === "local" ? "&planner=local" : ""}`}
+          >
+            Link to active incident
+          </a>
           <Compare
             key={"compare-" + chosen.id}
             db={db}

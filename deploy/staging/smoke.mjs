@@ -15,6 +15,8 @@ export async function exerciseSmoke({
   commander,
   field,
   onQueued,
+  checkpoint = async () => {},
+  fallback = false,
 }) {
   const client = createClient(api, key, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -49,7 +51,12 @@ export async function exerciseSmoke({
   const fieldAuth = await fieldClient.auth.signInWithPassword(field);
   assert.ifError(fieldAuth.error);
   const fieldId = fieldAuth.data.user.id;
-  await page.goto(origin + "/operations?incident=" + incident);
+  await page.goto(
+    origin +
+      "/operations?incident=" +
+      incident +
+      (fallback ? "&planner=local" : ""),
+  );
   async function login(account) {
     await page.getByLabel("Email", { exact: true }).fill(account.email);
     await page.getByLabel("Password").fill(account.password);
@@ -58,11 +65,13 @@ export async function exerciseSmoke({
     await page.getByLabel("Active incident").selectOption(incident);
   }
   await login(commander);
+  await checkpoint("evidence", { incident, page });
   assert.equal(
     await page.getByLabel("Approval objective").inputValue(),
     "water.v1",
   );
   await page.getByLabel("Approval objective").selectOption("water.leximax.v2");
+  await checkpoint("compare", { incident, page });
   await page.getByRole("button", { name: "Request ranked policies" }).click();
   if (onQueued) {
     await page.getByText(/Job queued/).waitFor();
@@ -71,6 +80,7 @@ export async function exerciseSmoke({
   await page
     .getByText("Stored run objective · water.leximax.v2")
     .waitFor({ timeout: 65000 });
+  await checkpoint("ranked", { incident, page });
   await page
     .getByRole("button", { name: "Approve policy 1", exact: true })
     .click();
@@ -78,6 +88,7 @@ export async function exerciseSmoke({
     .locator("article")
     .filter({ has: page.getByRole("button", { name: "Delegate assignment" }) })
     .first();
+  await checkpoint("reserve", { incident, page, client });
   await assignment.getByLabel("Field account ID").fill(fieldId);
   await assignment.getByRole("button", { name: "Delegate assignment" }).click();
   // Wait for delegation to commit before switching accounts.
@@ -95,6 +106,7 @@ export async function exerciseSmoke({
     });
   await page.getByRole("button", { name: "Sign out" }).click();
   await login(field);
+  await checkpoint("field", { incident, page });
   await page
     .getByRole("button", { name: "Acknowledge assignment" })
     .first()
@@ -110,6 +122,7 @@ export async function exerciseSmoke({
     .getByText("water.leximax.v2 · exercise · input revision 2")
     .waitFor();
   assert.match(await captured.innerText(), /acknowledged/);
+  await checkpoint("handover", { incident, page });
   await page.getByRole("button", { name: "Sign out" }).click();
 }
 if (
