@@ -1,0 +1,465 @@
+{
+  "environment": "hosted",
+  "requests": 50,
+  "concurrency": 2,
+  "road_nodes": 13,
+  "directed_edges": 20,
+  "candidate_routes": 2,
+  "scope": "Warm Render Free Python web service in Virginia, hosted Supabase, two crews per exercise. Request through first persisted ranked result, including ticket exchange and HTTPS. Hardware model undisclosed. No Mac worker.",
+  "rows": [
+    {
+      "queue_s": 0.458772,
+      "job": "c8f1b1e4-e02d-459e-be37-287fca57399d",
+      "trial": 0,
+      "request_to_ranked_s": 0.8337917499593459,
+      "reset_to_ranked_s": 1.1887955839629285,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.328148,
+      "job": "45f138e5-2d79-4713-9d3b-7a777d8503d3",
+      "trial": 1,
+      "request_to_ranked_s": 0.6265517080319114,
+      "reset_to_ranked_s": 0.9826889170217328,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.350063,
+      "job": "39e49a8b-785d-4535-826b-ede059b42251",
+      "trial": 2,
+      "request_to_ranked_s": 0.7212424580357037,
+      "reset_to_ranked_s": 0.8484060410410166,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.33081,
+      "job": "4dbaf3d0-4c5e-4121-aedc-42f288b71937",
+      "trial": 3,
+      "request_to_ranked_s": 0.6809058749931864,
+      "reset_to_ranked_s": 0.8056276249699295,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.400059,
+      "job": "18695ce4-123c-4efd-a303-c0055bbfbe62",
+      "trial": 4,
+      "request_to_ranked_s": 0.6650827919947915,
+      "reset_to_ranked_s": 0.8754124590195715,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.38417,
+      "job": "81a323ce-bdc0-4a5e-8471-8adf077d0ab6",
+      "trial": 5,
+      "request_to_ranked_s": 0.6610226660268381,
+      "reset_to_ranked_s": 0.865879416000098,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.31765,
+      "job": "7c63a4ad-14b5-48c2-b399-2dd51421c6d8",
+      "trial": 6,
+      "request_to_ranked_s": 0.5815034999977797,
+      "reset_to_ranked_s": 0.6998771670041606,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.313374,
+      "job": "0b564597-8276-4a0b-95da-c5e1e496918a",
+      "trial": 7,
+      "request_to_ranked_s": 0.5935046669910662,
+      "reset_to_ranked_s": 0.7098409999744035,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.286768,
+      "job": "eda0a7e2-b866-4483-9e65-443707eead58",
+      "trial": 8,
+      "request_to_ranked_s": 0.591542667010799,
+      "reset_to_ranked_s": 0.7030231669778004,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.243229,
+      "job": "a0ca1fa4-ac6a-4e3c-84a8-12fd80ce24ec",
+      "trial": 9,
+      "request_to_ranked_s": 0.5820224999915808,
+      "reset_to_ranked_s": 0.7089582089683972,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.264271,
+      "job": "ac354625-c5b1-4474-81e1-731310c7af53",
+      "trial": 10,
+      "request_to_ranked_s": 0.5170260419836268,
+      "reset_to_ranked_s": 0.6295835419441573,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.237851,
+      "job": "f29021ad-f52a-4abd-a756-1f2e2343103b",
+      "trial": 11,
+      "request_to_ranked_s": 0.485771042003762,
+      "reset_to_ranked_s": 0.6046405420056544,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.243825,
+      "job": "b8ae8b15-e704-47c4-af3f-fb375b00f7a1",
+      "trial": 12,
+      "request_to_ranked_s": 0.4950132499798201,
+      "reset_to_ranked_s": 0.617819832987152,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.251444,
+      "job": "ddcc9020-ee83-43f6-8d39-1f571aaa0276",
+      "trial": 13,
+      "request_to_ranked_s": 0.4959939579712227,
+      "reset_to_ranked_s": 0.6225659999763593,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.258748,
+      "job": "74179c6d-a6ca-4849-a77a-f52229af2f9d",
+      "trial": 14,
+      "request_to_ranked_s": 0.6086876249755733,
+      "reset_to_ranked_s": 0.7244810839765705,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.290204,
+      "job": "5e31f727-a8e4-4619-9f9d-b5845e6de8a6",
+      "trial": 15,
+      "request_to_ranked_s": 0.6249816660420038,
+      "reset_to_ranked_s": 0.7374561250326224,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.296271,
+      "job": "f050c743-958a-4eab-a44d-dc6d2e4ad6b1",
+      "trial": 16,
+      "request_to_ranked_s": 0.6040704170009121,
+      "reset_to_ranked_s": 0.7148246670258231,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.269713,
+      "job": "2951f730-8c67-4ac4-9c88-90ce1cff96bc",
+      "trial": 17,
+      "request_to_ranked_s": 0.5936113329953514,
+      "reset_to_ranked_s": 0.7063144160201773,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.272055,
+      "job": "686ebd64-712b-4f06-ae11-d7b8465fc247",
+      "trial": 18,
+      "request_to_ranked_s": 0.6111607910133898,
+      "reset_to_ranked_s": 0.7273191660060547,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.346577,
+      "job": "cdeb87e2-f07d-4600-bdf6-4f89e5a3db6d",
+      "trial": 19,
+      "request_to_ranked_s": 0.7576197080197744,
+      "reset_to_ranked_s": 0.8837191250058822,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.301878,
+      "job": "5790c592-f176-4e81-aeeb-4dfcce88fa94",
+      "trial": 20,
+      "request_to_ranked_s": 0.5960046669933945,
+      "reset_to_ranked_s": 0.7268112080055289,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.246359,
+      "job": "d687ef60-581f-4a3b-aeb0-33926c7de413",
+      "trial": 21,
+      "request_to_ranked_s": 0.5866936250240542,
+      "reset_to_ranked_s": 0.714980042015668,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.252481,
+      "job": "41b8633b-27cc-496f-8a71-d0c79b60f505",
+      "trial": 22,
+      "request_to_ranked_s": 0.5695819170214236,
+      "reset_to_ranked_s": 0.689172416983638,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.365105,
+      "job": "5ec18c61-6e47-4575-98f0-ed77be0b4ace",
+      "trial": 23,
+      "request_to_ranked_s": 0.6637408750248142,
+      "reset_to_ranked_s": 0.9252913750242442,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.261813,
+      "job": "4b65a197-691c-41a8-b057-a63f7a3fcf71",
+      "trial": 24,
+      "request_to_ranked_s": 0.595095458033029,
+      "reset_to_ranked_s": 0.7141822500270791,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.338724,
+      "job": "780bf9bd-4b0d-408c-91b7-7a7653d1c6ab",
+      "trial": 25,
+      "request_to_ranked_s": 0.6678137500421144,
+      "reset_to_ranked_s": 0.7773130420246162,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.254361,
+      "job": "7cd9be9a-052b-401a-abce-686d6b081f57",
+      "trial": 26,
+      "request_to_ranked_s": 0.5991346670198254,
+      "reset_to_ranked_s": 0.7112927080015652,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.250823,
+      "job": "39cf553f-89db-439e-8c30-c58a101d0b4e",
+      "trial": 27,
+      "request_to_ranked_s": 0.5453790409956127,
+      "reset_to_ranked_s": 0.658055207983125,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.286621,
+      "job": "74e6d52b-7a8a-4284-98d2-0b0108217258",
+      "trial": 28,
+      "request_to_ranked_s": 0.62769895902602,
+      "reset_to_ranked_s": 0.7393654999905266,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.255264,
+      "job": "7a23b481-c8d4-472f-96b5-f40daa40f667",
+      "trial": 29,
+      "request_to_ranked_s": 0.5088845830177888,
+      "reset_to_ranked_s": 0.6308534999843687,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.259845,
+      "job": "f2020aeb-62e0-4837-9fc6-2e0bfb3b98d4",
+      "trial": 30,
+      "request_to_ranked_s": 0.5140020410181023,
+      "reset_to_ranked_s": 0.6300783749902621,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.24382,
+      "job": "20b84137-d3ab-46e3-b5b1-50a86ec8ad85",
+      "trial": 31,
+      "request_to_ranked_s": 0.5118230420048349,
+      "reset_to_ranked_s": 0.6253496250137687,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.247303,
+      "job": "911dd647-d1d9-4dce-8820-09bb32962993",
+      "trial": 32,
+      "request_to_ranked_s": 0.5893672920065001,
+      "reset_to_ranked_s": 0.6969458340317942,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.270646,
+      "job": "7f2d13fa-10b6-4fe3-b19c-2b38d9ab7d88",
+      "trial": 33,
+      "request_to_ranked_s": 0.5771060829865746,
+      "reset_to_ranked_s": 0.7017663749866188,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.264232,
+      "job": "d9e50439-be48-4b25-94cf-0d7dee9ae9bc",
+      "trial": 34,
+      "request_to_ranked_s": 0.605944124981761,
+      "reset_to_ranked_s": 0.7240085419616662,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.249292,
+      "job": "7c2846a1-b0d5-4d6f-a021-f6e81d5ef508",
+      "trial": 35,
+      "request_to_ranked_s": 0.5282610839931294,
+      "reset_to_ranked_s": 0.6401310000219382,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.251867,
+      "job": "a4bdfae0-b731-4a1d-810b-3d241389583d",
+      "trial": 36,
+      "request_to_ranked_s": 0.522901542019099,
+      "reset_to_ranked_s": 0.6352724999887869,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.242084,
+      "job": "1425f2d8-1a56-405b-81d7-609da24a86e6",
+      "trial": 37,
+      "request_to_ranked_s": 0.5129813330131583,
+      "reset_to_ranked_s": 0.6279891660087742,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.248757,
+      "job": "569af96d-ffca-475e-aec8-1958a28d4a8b",
+      "trial": 38,
+      "request_to_ranked_s": 0.5939232079545036,
+      "reset_to_ranked_s": 0.7069839999894612,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.239958,
+      "job": "97ac8223-fd9b-41e9-ad65-35d92036dfa8",
+      "trial": 39,
+      "request_to_ranked_s": 0.4999499580007978,
+      "reset_to_ranked_s": 0.6071827079867944,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.245203,
+      "job": "d3207f1d-ed3d-4e54-87e6-1ad0f74a2a7b",
+      "trial": 40,
+      "request_to_ranked_s": 0.4870616670232266,
+      "reset_to_ranked_s": 0.5999721669941209,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.273082,
+      "job": "a496d693-7328-49b5-928c-81b1f052558e",
+      "trial": 41,
+      "request_to_ranked_s": 0.6113177500083111,
+      "reset_to_ranked_s": 0.723612250003498,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.25029,
+      "job": "eaa7a35e-0d2d-4988-96eb-d5eb934cfbea",
+      "trial": 42,
+      "request_to_ranked_s": 0.5208290409645997,
+      "reset_to_ranked_s": 0.6344435829669237,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.253297,
+      "job": "5becb129-9ff4-4e15-be19-66034b7f0f48",
+      "trial": 43,
+      "request_to_ranked_s": 0.6145160410087556,
+      "reset_to_ranked_s": 0.7296928329742514,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.247385,
+      "job": "f3921bec-09a7-4201-b890-a6e40dc9d8d1",
+      "trial": 44,
+      "request_to_ranked_s": 0.5932564579998143,
+      "reset_to_ranked_s": 0.7077695829793811,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.24289,
+      "job": "f9a2c727-e197-450d-b0f0-bcaac82f2e7d",
+      "trial": 45,
+      "request_to_ranked_s": 0.5039691669517197,
+      "reset_to_ranked_s": 0.6143574579618871,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.240251,
+      "job": "ccf6f3ad-3f99-46a5-bc2d-79167a369de3",
+      "trial": 46,
+      "request_to_ranked_s": 0.4260529999737628,
+      "reset_to_ranked_s": 0.5427389999968,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.24805,
+      "job": "e66bb450-5700-4544-8a50-c0cde23ae8b7",
+      "trial": 47,
+      "request_to_ranked_s": 0.5084470000001602,
+      "reset_to_ranked_s": 0.631057457998395,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.255972,
+      "job": "c30774be-aba5-4dec-99c9-0d0994fec797",
+      "trial": 48,
+      "request_to_ranked_s": 0.5004832920385525,
+      "reset_to_ranked_s": 0.6181600000127219,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    },
+    {
+      "queue_s": 0.238316,
+      "job": "46d1bde7-1b44-4c97-94cf-a8c764d4e967",
+      "trial": 49,
+      "request_to_ranked_s": 0.44037166703492403,
+      "reset_to_ranked_s": 0.5604215000057593,
+      "status": "complete_within_declared_space",
+      "policies": 15
+    }
+  ],
+  "p95_request_to_ranked_s": 0.7212424580357037,
+  "p95_reset_to_ranked_s": 0.9252913750242442,
+  "percentile": "nearest rank",
+  "p95_queue_s": 0.38417
+}

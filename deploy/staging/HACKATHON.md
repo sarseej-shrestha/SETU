@@ -45,3 +45,11 @@ The verification scripts pin the public staging origin, Supabase project and dem
 ## Deployment settings for this exercise
 
 Use the existing static site with `VITE_DEMO_PLANNER_URL=https://setu-demo-planner.onrender.com` in its build environment. The public Supabase URL and publishable key are its only database configuration. The separate free web service is specified in `demo-planner.yaml`. On the database, apply migrations through `202612060001_demo_wake.sql`, then `demo-grants.sql` after provisioning the two exercise users and tenant. Configure the dedicated login password privately. Supply its verified-TLS IPv4 session-pooler DSN as the planner service's secret `SETU_WORKER_DSN`. Install the project's root certificate as Render secret file `db-ca.pem` and use `sslmode=verify-full&sslrootcert=/etc/secrets/db-ca.pem`. Use the exact static-site HTTPS origin for `SETU_WEB_ORIGIN`. Scheduled feeds are off. GET `/health` confirms the process can answer HTTP. Use the authenticated warm-up above to verify the full path.
+
+The bounded timing check used the existing regional harness with the on-demand flag, with the Mac worker stopped and the hosted service already warm:
+
+```sh
+python scripts/regional-latency.py --environment hosted --on-demand --requests 50 --concurrency 2 --output ../demo-evidence/hosted-latency.json
+```
+
+Supply the same coordinator login and tenant. Set `SETU_EXERCISE_URL` to the public Supabase URL, `SETU_EXERCISE_PUBLIC_KEY` to its publishable key and `SETU_AUTHORIZED_HOST` to the Supabase hostname. This qualification creates one fresh regional incident per request. The presentation warm-up uses one request.

@@ -1,0 +1,156 @@
+{
+  "origin": "https://setu-development.onrender.com/operations",
+  "web_commit": "747c7e639b59096d4502f24a2b3574a426bc6a77",
+  "planner_commit": "261cde81f5d055179a4977f9e075d0c1dfbf9679",
+  "region": "Render Virginia",
+  "supabase_plan": "free",
+  "render_plan": "free",
+  "base_usd_per_month": 0,
+  "warm_check": {
+    "incident": "1e196186-0ec4-4a3c-b52c-63e56ee2903e",
+    "job": "932b8fee-9ef9-45b5-b6c5-779157163c30",
+    "seconds": 2.49,
+    "completed_at": "2026-12-07T03:34:48.898Z"
+  },
+  "cold_check": {
+    "incident": "d06f8e0e-addc-4999-9e5b-e7058d6f091d",
+    "job": "b25f7ed5-5d13-4b10-aa84-e6cc01054361",
+    "seconds": 18.08,
+    "completed_at": "2026-12-07T03:54:52.899Z"
+  },
+  "last_inbound_before_idle": "2026-12-07T03:37:35.699941Z",
+  "paced_rehearsal": {
+    "origin": "https://setu-development.onrender.com",
+    "fallback": false,
+    "checkpoints": [
+      {
+        "name": "evidence",
+        "seconds": 0.1
+      },
+      {
+        "name": "compare",
+        "seconds": 50.1
+      },
+      {
+        "name": "ranked",
+        "seconds": 100.1
+      },
+      {
+        "name": "reserve",
+        "seconds": 155.1
+      },
+      {
+        "name": "field",
+        "seconds": 205.2
+      },
+      {
+        "name": "handover",
+        "seconds": 265.1
+      }
+    ],
+    "incident": "e4ee5443-5d3d-4ca1-944e-c9790f30c893",
+    "elapsed_seconds": 295.1
+  },
+  "after_cold": {
+    "origin": "https://setu-development.onrender.com",
+    "fallback": false,
+    "checkpoints": [
+      {
+        "name": "evidence",
+        "seconds": 0.3
+      },
+      {
+        "name": "compare",
+        "seconds": 0.3
+      },
+      {
+        "name": "ranked",
+        "seconds": 1.7
+      },
+      {
+        "name": "reserve",
+        "seconds": 2.2
+      },
+      {
+        "name": "field",
+        "seconds": 3.5
+      },
+      {
+        "name": "handover",
+        "seconds": 4.6
+      }
+    ],
+    "incident": "24945453-ac65-4140-bec1-14e1b1d4fa96",
+    "approval": {
+      "job": "22cc2fc4-b76e-4f9a-b5fe-3034cc67d8cb",
+      "run": "d367dbc6-4cbf-4036-95a6-e5d9e3faa238",
+      "worker": "setu_demo_host_solver",
+      "attempts": 1,
+      "crews": 2,
+      "reserved_ml": 10000
+    },
+    "elapsed_seconds": 4.7
+  },
+  "mac_fallback": {
+    "origin": "https://setu-development.onrender.com",
+    "fallback": true,
+    "checkpoints": [
+      {
+        "name": "evidence",
+        "seconds": 0.3
+      },
+      {
+        "name": "compare",
+        "seconds": 0.3
+      },
+      {
+        "name": "ranked",
+        "seconds": 0.7
+      },
+      {
+        "name": "reserve",
+        "seconds": 1.3
+      },
+      {
+        "name": "field",
+        "seconds": 2.6
+      },
+      {
+        "name": "handover",
+        "seconds": 3.8
+      }
+    ],
+    "incident": "493a1b5b-e566-46ff-bfc5-b7f170c8d08d",
+    "approval": {
+      "job": "caac1820-675f-4a68-8144-e450beff5844",
+      "run": "d5d591d9-f229-4673-ab22-895139430904",
+      "worker": "setu_stage_solver",
+      "attempts": 1,
+      "crews": 2,
+      "reserved_ml": 10000
+    },
+    "elapsed_seconds": 3.8
+  },
+  "offline": "Public-origin offline shell reload and persisted report; session removed, reauthenticated, exactly one accepted row.",
+  "ticket_checks": [
+    "Field denied",
+    "Other organization denied",
+    "Wrong origin denied",
+    "Valid ticket ranked",
+    "Used ticket denied",
+    "One stored run"
+  ],
+  "recording_sha256": "4781f4d0b0f679cd535fef56993fbe21ca1f5a88691d504b43a68d23e2b355cc",
+  "limitations": [
+    "Exercise inputs only",
+    "Automated timed walkthrough; practitioner timing unmeasured",
+    "Warm latency uses two concurrent external clients, prewarmed service and repeated regional inputs",
+    "First paced run overlapped another sign-out and timed out. Standalone paced run completed."
+  ],
+  "approval_checks": [
+    "Competing approvals rejected the superseded objective",
+    "Idempotent approval returned original receipt",
+    "One 10000 mL stock reservation",
+    "Accepted new evidence invalidated the older policy"
+  ]
+}

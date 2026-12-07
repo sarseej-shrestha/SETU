@@ -1,0 +1,1 @@
+{"job": "2d4fb52a-e51b-4157-8c14-97b5fca1ef20", "run": "ed506f20-71bb-4c32-b880-580065c8012f", "attempts": 2, "runs": 1, "seconds": 30.98, "stale_publication": "lease_expired", "initial_worker": "setu_demo_host_solver", "final_worker": "setu_stage_solver"}
