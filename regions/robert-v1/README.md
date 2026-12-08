@@ -34,3 +34,13 @@ Three adaptive comparators tied on aggregate loss. The frozen name tie-break sel
 In the nominal sustained-closure case, v1 waits at cost zero. Either world then loses 13.333 people-hours. Leximax pays for inspection, releasing the result at second 98. If clear, the second crew delivers and loss falls to 4.733 people-hours at total cost four. If closed, loss stays 13.333 at cost one. In the temporary scenario v1 can dispatch on the common delayed route and leximax can condition departure on inspection. With a known clear crossing both deliver without inspection. Within each script, changing travel, observation duration, demand or capacity individually by the declared bounds left the recommended crew/action branches stable. Actual timing and service quantities can still change. Neither this exercise nor the earlier synthetic confirmation establishes field efficacy.
 
 [Full results](../../evaluation/evidence/robert-v1-results.json) · [Original package and source checksums](manifest.json) · [Practitioner briefing](../../evaluation/study/robert-briefing.md)
+
+The compressed NOAA metadata and stageflow responses in nwps-replay reproduce the original hashes in gauge.json. The replay command verifies both hashes before committing source items, uses the same station and series parser as online collection, and labels the feed historical. It does not advance the live station feed. On a machine with the scoped ingestor DSN in its secret environment, run:
+
+```sh
+python -m setu.ingestion "$SETU_EXERCISE_ORG" nwps-replay regions/robert-v1
+python -m setu.ingestion "$SETU_EXERCISE_ORG" nwps ROBL1
+python -m setu.ingestion "$SETU_EXERCISE_ORG" gdacs-live
+```
+
+The NWPS station covers the gauge, GDACS covers global discovery and neither implies local road closure. The GFM mask is from the archived acquisition described in the manifest. A live scene requires a new bounded region-overlap and mask check. Source watch displays observation/issuance and collection times separately. Free staging uses deliberate collections; pressing refresh reads the saved records. [NOAA NWPS API](https://water.noaa.gov/about/api) · [GFM product documentation](https://extwiki.eodc.eu/GFM)

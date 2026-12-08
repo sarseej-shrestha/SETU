@@ -16,7 +16,11 @@ export type Entry = {
   key: string;
   scope: string;
   request: string;
-  command: "submit_report" | "update_assignment";
+  command:
+    | "submit_report"
+    | "report_assignment_progress"
+    | "submit_observation"
+    | "update_assignment";
   payload: Record<string, unknown>;
   state: "queued" | "sending" | "accepted" | "conflict" | "rejected";
   attempts: number;
@@ -63,7 +67,8 @@ export async function enqueue(
   };
   const tx = (await storage).transaction(["drafts", "outbox"], "readwrite");
   await tx.objectStore("outbox").add(item);
-  if (command === "submit_report") await tx.objectStore("drafts").delete(scope);
+  if (command === "submit_report" || command === "submit_observation")
+    await tx.objectStore("drafts").delete(scope);
   await tx.done;
 }
 export async function synchronize(

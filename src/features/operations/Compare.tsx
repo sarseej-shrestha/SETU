@@ -1,3 +1,5 @@
+import Recovery from "./Recovery";
+import IncidentMap from "./IncidentMap";
 import StudyTask from "./StudyTask";
 import RegionalSetup, {
   RegionalComparison,
@@ -137,6 +139,10 @@ export default function Compare({
   const [objective, setObjective] = useState("water.v1");
   const [target, setTarget] = useState("");
   const [deadline, setDeadline] = useState("");
+  const [remaining, setRemaining] = useState(""),
+    [access, setAccess] = useState("temporary"),
+    [basis, setBasis] = useState(""),
+    [confirmed, setConfirmed] = useState(false);
   const [excluded, setExcluded] = useState<string[]>([]);
   const query = useQuery<State>({
     queryKey: ["incident-state", scope.user, scope.org, scope.incident],
@@ -162,6 +168,30 @@ export default function Compare({
     window.addEventListener("setu-sync", update);
     return () => window.removeEventListener("setu-sync", update);
   }, [query.refetch]);
+  const packageQuery = useQuery({
+    queryKey: [
+      "region-package",
+      scope.user,
+      scope.org,
+      scope.incident,
+      query.data?.prepared,
+    ],
+    enabled: !!query.data?.prepared,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("planning_inputs")
+        .select("region:snapshot->>region_package")
+        .eq("organization_id", scope.org)
+        .eq("incident_id", scope.incident)
+        .order("input_revision", { ascending: false })
+        .limit(1);
+      if (error) throw error;
+      return data?.[0]?.region ?? null;
+    },
+  });
+  const regional =
+    packageQuery.data === "robert.v1" ||
+    query.data?.input?.district === "robert-exercise.v1";
   const d = query.data;
   const plannerUrl = import.meta.env.VITE_DEMO_PLANNER_URL as
     string | undefined;
@@ -193,6 +223,10 @@ export default function Compare({
       referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(120000),
     });
+    if (response.status === 429)
+      throw Error(
+        "Planner request limit reached. Wait one minute, then retry this job.",
+      );
     if (!response.ok)
       throw Error("Planner wake did not complete. Retry the queued job.");
     const result = await response.json();
@@ -240,9 +274,12 @@ export default function Compare({
       }
       await query.refetch();
       window.dispatchEvent(new Event("setu-assignments"));
-    } catch {
+    } catch (error) {
       setMsg(
-        "Request interrupted. Refresh job status and retry the queued job if needed.",
+        error instanceof Error &&
+          error.message.startsWith("Planner request limit")
+          ? error.message
+          : "Request interrupted. Refresh job status and retry the queued job if needed.",
       );
     } finally {
       setBusy(false);
@@ -274,7 +311,19 @@ export default function Compare({
         Refresh operational state
       </button>
       <p role="status">{msg}</p>
-      <h3>Evidence timeline</h3>
+      <nav aria-label="Incident sections">
+        <a href="#incident-evidence">Evidence</a> ·{" "}
+        <a href="#incident-planning">Response planning</a> ·{" "}
+        <a href="#incident-field">Field execution</a> ·{" "}
+        <a href="#recovery">Recovery</a>
+      </nav>
+      <h3 id="incident-evidence">Evidence timeline</h3>
+      <IncidentMap
+        db={db}
+        scope={scope}
+        regional={regional}
+        revision={d.revision}
+      />
       {d.reports.length === 0 ? (
         <p>No field reports.</p>
       ) : (
@@ -331,19 +380,86 @@ export default function Compare({
       ) : (
         <p>No confirmed restrictions recorded.</p>
       )}
-      <RegionalSetup
-        state={d}
-        coordinator={coordinator}
-        busy={busy}
-        apply={(settings, trajectory) =>
-          void rpc("prepare_robert_exercise", {
-            settings,
-            trajectory,
-            expected: d.revision,
-          })
-        }
-      />
-      <h3>Compare policies</h3>
+      {(regional || (d.mode === "exercise" && !d.prepared && coordinator)) && (
+        <RegionalSetup
+          state={d}
+          coordinator={coordinator}
+          busy={busy}
+          apply={(settings, trajectory) =>
+            void rpc("prepare_robert_exercise", {
+              settings,
+              trajectory,
+              expected: d.revision,
+            })
+          }
+        />
+      )}
+      <h3 id="incident-planning">Compare policies</h3>
+      {coordinator && d.mode === "exercise" && regional && (
+        <details>
+          <summary>Reassess Robert exercise conditions</summary>
+          <p>
+            Committed crews and promised stock are excluded. Enter remaining
+            demand outside ongoing assignments.
+          </p>
+          <label>
+            Remaining unserved people
+            <input
+              type="number"
+              min={1}
+              max={500}
+              value={remaining}
+              onChange={(e) => setRemaining(e.target.value)}
+            />
+          </label>
+          <label>
+            Reassessed crossing
+            <select value={access} onChange={(e) => setAccess(e.target.value)}>
+              <option value="temporary">
+                Possible closure for 240 seconds
+              </option>
+              <option value="sustained">Possible sustained closure</option>
+              <option value="clear">Open throughout</option>
+            </select>
+          </label>
+          <label>
+            Reassessment basis
+            <input
+              maxLength={500}
+              value={basis}
+              onChange={(e) => setBasis(e.target.value)}
+            />
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={confirmed}
+              onChange={(e) => setConfirmed(e.target.checked)}
+            />
+            I confirm available crews are at the exercise start nodes.
+          </label>
+          <button
+            disabled={
+              busy ||
+              !confirmed ||
+              !basis.trim() ||
+              !(Number(remaining) >= 1 && Number(remaining) <= 500)
+            }
+            onClick={() =>
+              void rpc("reassess_exercise", {
+                expected: d.revision,
+                remaining_people: Number(remaining),
+                trajectory: access,
+                rationale: basis,
+                positions_confirmed: confirmed,
+              })
+            }
+          >
+            Save revised planning inputs
+          </button>
+        </details>
+      )}
+
       <details>
         <summary>Evidence for these priorities</summary>
         <p>
@@ -629,6 +745,12 @@ export default function Compare({
               </fieldset>
             ),
         )}
+      <Recovery
+        db={db}
+        scope={scope}
+        coordinator={coordinator}
+        revision={d.revision}
+      />
       <Handover
         key={scope.incident}
         db={db}

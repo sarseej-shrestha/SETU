@@ -182,6 +182,44 @@ try {
       const { checkRegional } = await import("./robert-browser.mjs");
       await checkRegional(page, a, b, engineEnv, enginePython);
     }
+    if (process.argv.includes("--pilot")) {
+      const { verifyPilot } = await import("../../deploy/staging/pilot.mjs");
+      const pilotCommander = await account("coordinator"),
+        pilotField = await account("field");
+      ok(
+        await admin
+          .from("memberships")
+          .insert({
+            organization_id: pilotCommander.org,
+            user_id: pilotField.id,
+            role: "field",
+          }),
+      );
+      execFileSync(
+        enginePython,
+        ["regions/robert-v1/package.py", "--install"],
+        { env: engineEnv },
+      );
+      const result = await verifyPilot({
+        browser,
+        origin: server.resolvedUrls.local[0].replace(/\/$/, ""),
+        api: config.API_URL,
+        key: config.PUBLISHABLE_KEY,
+        org: pilotCommander.org,
+        commander: {
+          email: pilotCommander.email,
+          password: pilotCommander.password,
+        },
+        field: { email: pilotField.email, password: pilotField.password },
+        onQueued: () =>
+          execFileSync(
+            enginePython,
+            ["supabase/tests/process_one.py", pilotCommander.org],
+            { env: engineEnv },
+          ),
+      });
+      console.log("Pilot lifecycle receipt", JSON.stringify(result));
+    }
     if (process.argv.includes("--staging-smoke")) {
       const { exerciseSmoke } = await import("../../deploy/staging/smoke.mjs");
       const commander = await account("coordinator"),
@@ -265,24 +303,31 @@ try {
         .from("memberships")
         .insert({ organization_id: a.org, user_id: b.id, role: "field" }),
     );
+    await page.getByRole("button", { name: "Refresh assignments" }).click();
+    let delegated = 0;
     for (const article of await page
       .locator("article")
       .filter({
         has: page.getByRole("button", { name: "Delegate assignment" }),
       })
       .all()) {
-      await article.getByLabel("Field account ID").fill(b.id);
+      await article.getByLabel("Field personnel").selectOption(b.id);
       await article
         .getByRole("button", { name: "Delegate assignment" })
         .click();
-      await page.waitForFunction(
-        () =>
-          !Array.from(document.querySelectorAll("button")).some(
-            (b) => b.textContent === "Delegate assignment" && b.disabled,
-          ),
-        {},
-        { timeout: 5000 },
-      );
+      delegated++;
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const rows = ok(
+          await a.client
+            .from("assignments")
+            .select("id")
+            .eq("incident_id", first.data.id)
+            .eq("assignee", b.id),
+        );
+        if (rows.length === delegated) break;
+        assert.ok(attempt < 49, "Delegation did not persist");
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
     }
     await page.getByRole("button", { name: "Sign out" }).click();
     console.log("Switching to field account");
@@ -352,7 +397,16 @@ try {
     await login(a);
     await page
       .getByLabel("Active incident")
-      .selectOption({ label: "Browser incident" });
+      .selectOption(
+        ok(
+          await a.client
+            .from("incidents")
+            .select("id")
+            .eq("organization_id", a.org)
+            .eq("title", "Browser incident")
+            .single(),
+        ).id,
+      );
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -405,12 +459,12 @@ try {
         }),
     );
     assert.deepEqual(
-      ok(await a.client.rpc("submit_report", saved.payload)),
+      ok(await a.client.rpc(saved.command, saved.payload)),
       saved.receipt,
     );
     assert.match(
       (
-        await a.client.rpc("submit_report", {
+        await a.client.rpc(saved.command, {
           ...saved.payload,
           description: "changed",
         })

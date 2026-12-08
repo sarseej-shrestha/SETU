@@ -1,0 +1,60 @@
+{
+  "environment": "Isolated local Supabase with separate commander and field Chromium sessions",
+  "pilot": {
+    "incident": "3c4a781b-f1b2-4f06-a12c-ced1488b1087",
+    "revision": 23,
+    "objective": "water.leximax.v2",
+    "reports": 4,
+    "consumed_ml": 2000,
+    "physical_ml": 8000,
+    "available_crews_on_replan": 1,
+    "after_action_schema": "setu.after-action.v1"
+  },
+  "checks": [
+    "field and cross-tenant roster denied",
+    "geolocated observation and conflicting report, idempotency and mismatched retry",
+    "commander review, exercise reassessment, stored v2 approval",
+    "authorized roster delegation, inspection branch, progress and blocker reports",
+    "water consumption and retention of existing commitments through replan",
+    "outstanding work and field closure denied",
+    "resolved assessment, frozen export and closed-incident write denial",
+    "production service-worker offline reload, upgrade, account change and one server receipt"
+  ],
+  "checks_command": "node supabase/tests/tenant-workflow.mjs --pilot --regional --alternative --staging-smoke --upgrade",
+  "planner_confirmation": {
+    "matched_all_historical_case_rows": true,
+    "baseline": "broad_inspection",
+    "totals_people_hours": {
+      "immediate_robust": 29.05222222222222,
+      "time_aware_greedy": 26.715555555555554,
+      "broad_inspection": 26.715555555555554,
+      "targeted_inspection": 26.715555555555554,
+      "water.v1": 27.555555555555554,
+      "water.leximax.v2": 26.328055555555554
+    },
+    "outcomes": {
+      "water.v1": {
+        "delta_people_hours": -0.84,
+        "median": 0.0,
+        "wins": 34,
+        "ties": 188,
+        "losses": 18,
+        "worst_delta": -0.09999999999999999,
+        "mean_coverage": 0.3478185009435009
+      },
+      "water.leximax.v2": {
+        "delta_people_hours": 0.3874999999999999,
+        "median": 0.0,
+        "wins": 50,
+        "ties": 188,
+        "losses": 2,
+        "worst_delta": -0.003333333333333355,
+        "mean_coverage": 0.4095609251859252
+      }
+    },
+    "feasibility_violations": 0
+  },
+  "web_tests": 53,
+  "engine_evaluation_tests": 46,
+  "human_validation": "unmeasured"
+}

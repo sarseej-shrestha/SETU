@@ -1,4 +1,5 @@
 import { csv, readCsv } from "./regionalInputs";
+import Recovery from "./Recovery";
 import Compare from "./Compare";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Field from "./Field";
@@ -30,7 +31,9 @@ function IncidentList({
   role: string;
   user: string;
 }) {
-  const [rows, setRows] = useState<Incident[]>([]);
+  const [rows, setRows] = useState<
+    (Incident & { closed_at?: string | null })[]
+  >([]);
   const [message, setMessage] = useState("Loading incidents…");
   const [refresh, setRefresh] = useState(0);
   const [selected, setSelected] = useState(
@@ -71,7 +74,9 @@ function IncidentList({
       }
       const { data, error } = await db
         .from("incidents")
-        .select("id,organization_id,title,timezone,revision,mode")
+        .select(
+          "id,organization_id,title,timezone,revision,mode,closed_at:after_action->>closed_at",
+        )
         .eq("organization_id", org)
         .order("created_at", { ascending: false });
       if (!current) return;
@@ -80,7 +85,7 @@ function IncidentList({
         return;
       }
       try {
-        const items = (data ?? []).map((row) => {
+        const items = (data ?? []).map(({ closed_at, ...row }) => {
           const record = readOperationalRecord({
             record: {
               ...row,
@@ -91,7 +96,7 @@ function IncidentList({
           });
           if (!("kind" in record) || record.kind !== "incident")
             throw new Error("Unexpected incident response");
-          return record;
+          return { ...record, closed_at };
         });
         await cacheSnapshot(key, items);
         if (!current) return;
@@ -175,14 +180,22 @@ function IncidentList({
         </details>
       )}
       <p role="status">{message}</p>
-      <ul>
-        {rows.map((r) => (
-          <li key={r.id}>
-            <strong>{r.title}</strong> · {r.mode} · {r.timezone} · revision{" "}
-            {r.revision}
-          </li>
-        ))}
-      </ul>
+      {rows.length <= 8 && (
+        <ul>
+          {rows.map((r) => (
+            <li key={r.id}>
+              <strong>{r.title}</strong> · {r.mode} · {r.timezone} · revision{" "}
+              {r.revision}
+            </li>
+          ))}
+        </ul>
+      )}
+      {rows.length > 8 && (
+        <p>
+          {rows.length} incidents in this organization. Select the incident by
+          title and short ID.
+        </p>
+      )}
       {rows.length > 0 && (
         <label>
           Active incident
@@ -194,7 +207,7 @@ function IncidentList({
             {!chosen && <option value="">Select an available incident</option>}
             {rows.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.title} · {r.id.slice(0, 8)}
+                {r.title} · {r.id.slice(0, 8)} {r.closed_at ? "· closed" : ""}
               </option>
             ))}
           </select>
@@ -212,13 +225,23 @@ function IncidentList({
           >
             Link to active incident
           </a>
-          <Compare
-            key={"compare-" + chosen.id}
-            db={db}
-            scope={scope}
-            coordinator={role === "coordinator"}
-          />
-          {role !== "viewer" && (
+          {chosen.closed_at ? (
+            <Recovery
+              key={chosen.id}
+              db={db}
+              scope={scope}
+              coordinator={false}
+              revision={chosen.revision}
+            />
+          ) : (
+            <Compare
+              key={"compare-" + chosen.id}
+              db={db}
+              scope={scope}
+              coordinator={role === "coordinator"}
+            />
+          )}
+          {!chosen.closed_at && role !== "viewer" && (
             <Field
               coordinator={role === "coordinator"}
               key={chosen.id}

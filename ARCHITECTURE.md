@@ -54,3 +54,11 @@ The recovery impact chart is explicitly labeled as the guided scenario. It compa
 ## Tradeoffs
 
 A schematic offline map and in-memory state remove API availability, authentication and database setup risks for a recorded demonstration. There is no durability across reloads; JSON export captures an exercise record. Exact search provides an auditable optimum for small datasets; production scale would require decomposition, mixed-integer methods or approximation. All scientific claims are limited to implemented geometry and graph calculations.
+
+## Incident lifecycle extension
+
+Scoped field reports carry optional position and observation time, a supporting reference and an explicit disputed report ID. Duplicate writes return the original receipt. A dispute links two records for coordinator review. Content similarity does not merge independent observations. The regional diagram draws versioned OSM segments and exercise locations locally; the incident list describes reported locations without WebGL or tiles.
+
+Exercise reassessment creates a new immutable planning revision from the Robert package, with operator-confirmed residual demand, positions and access assumptions. It excludes active crew reservations and deducts outstanding stock promises from physical stock. A previously approved assignment retains its own snapshot. A crew returning to a start node requires commander confirmation. Consumption measures water used; the system has no independent delivery sensor.
+
+Recovery tasks and incident closure are organization-scoped SQL commands. Closing locks the incident, checks unfinished work, advances the revision and captures a versioned after-action document in the same transaction. Later writes requiring an incident revision or solve job are rejected. Operators may read or export the closed record. An 8-second request-read timeout and 120 database-ticket attempts per rolling minute bound each synchronous demo planner instance.

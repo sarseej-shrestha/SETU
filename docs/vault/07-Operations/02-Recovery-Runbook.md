@@ -7,3 +7,11 @@ The November drill restored and verified a database containing 35 saved runs in 
 Run `node supabase/tests/tenant-workflow.mjs --upgrade` to test two production app-shell builds at the same origin. The drill queues a report, revokes membership, replaces the shell, activates the new worker after closing the old page, restores membership and verifies a single server receipt. Unsent content remains partitioned by user and organization. Roll back the frontend and worker to the paired verified build when necessary; preserve drafts, receipts and the original database. Deploy schema changes with forward-compatible migrations and use the isolated restore before any destructive recovery.
 
 [[01-Release-Runbook]] · [[SETU-020]]
+
+## Pilot schema and rollback
+
+Apply the four 20261207 migrations in filename order after 202612060001. Before migration, save a restricted custom-format database archive, record its checksum, and inventory storage objects. Back up referenced object bytes separately if any exist. Closed incident exports contain tenant data. Keep raw backups and credentials out of this vault.
+
+For a frontend regression, redeploy the previous verified client and keep the new tables and sealed closure records. Previous clients can show controls on a closed incident; the database rejects writes. Previously queued submit_report commands still work. A browser with new offline submissions requires a client that understands submit_observation and report_assignment_progress to manage them. Restore a database backup only into an isolated target, check archived payload hashes, replay, closure documents, auth and resource constraints before considering cutover. Replacing staging data requires an explicit decision about writes since backup.
+
+Run supabase/tests/restore_drill.py against the dedicated local stack. Use qualification_stack.py and independent_restore.py for a separate container, ports and volume. Run the scoped two-account pilot check after applying migrations. Start the free planner with its existing Render configuration. Keep scheduled collection disabled unless the operators explicitly budget the usage.

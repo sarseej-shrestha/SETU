@@ -19,7 +19,24 @@ export default function Field({
   db: SupabaseClient;
   scope: Scope;
 }) {
-  const [draft, setDraft] = useState("");
+  const empty = {
+    description: "",
+    place: "",
+    latitude: "",
+    longitude: "",
+    observed: "",
+    reference: "",
+    conflict: "",
+  };
+  const [form, setForm] = useState(empty);
+  const draft = form.description;
+  function change(key: keyof typeof form, value: string) {
+    const next = { ...form, [key]: value };
+    setForm(next);
+    void saveDraft(scope, JSON.stringify({ version: 2, form: next })).catch(
+      (e) => setMessage(String(e)),
+    );
+  }
   const [ready, setReady] = useState(false);
   const [list, setList] = useState<Entry[]>([]);
   const [message, setMessage] = useState("");
@@ -46,7 +63,18 @@ export default function Field({
     void Promise.all([readDraft(scope), entries(scope)]).then(
       ([text, items]) => {
         if (current) {
-          setDraft(text);
+          let saved = { ...empty, description: text };
+          try {
+            const value = JSON.parse(text);
+            if (
+              value?.version === 2 &&
+              typeof value.form?.description === "string"
+            )
+              saved = { ...empty, ...value.form };
+          } catch {
+            /* Legacy plain text draft. */
+          }
+          setForm(saved);
           setReady(true);
           setList(items);
         }
@@ -67,7 +95,7 @@ export default function Field({
     };
   }, [scope, sync]);
   return (
-    <section>
+    <section id="incident-field">
       <Assignments
         db={db}
         scope={scope}
@@ -84,11 +112,20 @@ export default function Field({
           if (!draft.trim()) return;
           setReady(false);
           try {
-            await enqueue(scope, "submit_report", {
+            if (Boolean(form.latitude) !== Boolean(form.longitude))
+              throw Error("Enter both coordinates or leave both unknown.");
+            await enqueue(scope, "submit_observation", {
               description: draft,
-              observed_at: null,
+              observed_at: form.observed
+                ? new Date(form.observed).toISOString()
+                : null,
+              place: form.place || null,
+              latitude: form.latitude ? Number(form.latitude) : null,
+              longitude: form.longitude ? Number(form.longitude) : null,
+              reference: form.reference || null,
+              conflicts_with: form.conflict || null,
             });
-            setDraft("");
+            setForm(empty);
             setList(await entries(scope));
             void sync(true);
           } catch (e) {
@@ -106,13 +143,67 @@ export default function Field({
             disabled={!ready}
             value={draft}
             onChange={(e) => {
-              setDraft(e.target.value);
-              void saveDraft(scope, e.target.value).catch((e) =>
-                setMessage(String(e)),
-              );
+              change("description", e.target.value);
             }}
           />
         </label>
+        <details>
+          <summary>Observation location, time and evidence</summary>
+          <label>
+            Place or asset
+            <input
+              maxLength={180}
+              value={form.place}
+              onChange={(e) => change("place", e.target.value)}
+            />
+          </label>
+          <label>
+            Observed time (device timezone)
+            <input
+              type="datetime-local"
+              value={form.observed}
+              onChange={(e) => change("observed", e.target.value)}
+            />
+          </label>
+          <label>
+            Latitude
+            <input
+              type="number"
+              step="any"
+              min="-90"
+              max="90"
+              value={form.latitude}
+              onChange={(e) => change("latitude", e.target.value)}
+            />
+          </label>
+          <label>
+            Longitude
+            <input
+              type="number"
+              step="any"
+              min="-180"
+              max="180"
+              value={form.longitude}
+              onChange={(e) => change("longitude", e.target.value)}
+            />
+          </label>
+          <label>
+            Supporting evidence reference
+            <input
+              maxLength={500}
+              value={form.reference}
+              onChange={(e) => change("reference", e.target.value)}
+            />
+          </label>
+          <label>
+            Conflicting report ID (from timeline)
+            <input
+              pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+              value={form.conflict}
+              onChange={(e) => change("conflict", e.target.value)}
+            />
+          </label>
+        </details>
         <button disabled={!ready || !draft.trim()}>Queue report</button>
       </form>
       <button onClick={() => void sync(true)}>Synchronize now</button>
@@ -120,8 +211,10 @@ export default function Field({
       <ul>
         {list.map((i) => (
           <li key={i.key}>
-            {String(i.payload.description ?? i.payload.target)} ·{" "}
-            <strong>{i.state}</strong> · {i.detail}
+            {String(
+              i.payload.description ?? i.payload.note ?? i.payload.target,
+            )}{" "}
+            · <strong>{i.state}</strong> · {i.detail}
           </li>
         ))}
       </ul>

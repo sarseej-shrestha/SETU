@@ -47,3 +47,37 @@
     background: white;
   }
 }
+.operations-workspace nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block: 1rem;
+}
+.operations-workspace textarea,
+.operations-workspace select,
+.operations-workspace input {
+  max-width: 100%;
+  min-width: 0;
+}
+.operations-workspace textarea {
+  min-height: 4rem;
+}
+.operations-workspace section {
+  overflow-wrap: anywhere;
+}
+.operations-workspace summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+@media (max-width: 38rem) {
+  .operations-workspace {
+    margin: 0;
+    padding: 1rem;
+  }
+  .operations-workspace fieldset {
+    min-width: 0;
+  }
+  .operations-workspace button {
+    min-height: 44px;
+  }
+}

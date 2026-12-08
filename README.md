@@ -1,6 +1,10 @@
 # SETU disaster-response workspace
 
-Open `/operations` for the authenticated incident, evidence, policy comparison, field and handover workflow. The [release runbook](docs/vault/07-Operations/01-Release-Runbook.md) describes installation, local verification and deployment preparation. The original offline presentation exercise remains available at `/`.
+Developed by **Sarseej Shrestha and Raman**, Computer Science students at Southeastern Louisiana University.
+
+Open `/operations` for the authenticated incident, evidence, policy comparison, field, handover and recovery workflow. The [release runbook](docs/vault/07-Operations/01-Release-Runbook.md) describes installation, local verification and deployment preparation. The original offline presentation exercise remains available at `/`.
+
+[Commander and field quick start](deploy/staging/HACKATHON.md) · [Pilot completion matrix](docs/vault/06-Validation/04-Pilot-Completion.md)
 
 ## Original presentation exercise
 

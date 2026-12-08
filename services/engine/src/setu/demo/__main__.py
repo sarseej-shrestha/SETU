@@ -2,6 +2,8 @@
 
 import json
 import os
+import time
+from collections import deque
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from uuid import UUID
 
@@ -38,11 +40,36 @@ def execute(ticket):
         return "ranked" if run else "check_job"
 
 
+class WakeBudget:
+    """Bound database attempts on the single synchronous demonstration instance."""
+
+    def __init__(self, limit=120):
+        self.limit = limit
+        self.attempts = deque()
+
+    def allow(self, now):
+        while self.attempts and self.attempts[0] <= now - 60:
+            self.attempts.popleft()
+        if len(self.attempts) >= self.limit:
+            return False
+        self.attempts.append(now)
+        return True
+
+
 class Handler(BaseHTTPRequestHandler):
+    timeout = 8
+    budget = WakeBudget()
+
+    def log_request(self, code="-", size="-"):
+        # Never log raw request targets or one-use tickets.
+        self.log_message("request status=%s", code)
+
     def reply(self, code, status):
         body = json.dumps({"status": status}).encode()
         self.send_response(code)
         self.send_header("Access-Control-Allow-Origin", os.environ["SETU_WEB_ORIGIN"])
+        if code == 429:
+            self.send_header("Retry-After", "60")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
@@ -68,6 +95,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, OSError):
             return self.reply(400, "invalid_request")
         try:
+            if not self.budget.allow(time.monotonic()):
+                return self.reply(429, "request_limit")
             status = execute(ticket)
         except psycopg.Error as exc:
             if exc.diag.message_primary == "invalid_ticket":

@@ -1,3 +1,4 @@
+import { usePersonnel } from "./personnel";
 import { useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -41,9 +42,10 @@ export default function Assignments({
   const [message, setMessage] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [saving, setSaving] = useState(false);
-  const [fieldUser, setFieldUser] = useState("");
-  const [note, setNote] = useState("");
-  const [amount, setAmount] = useState("0");
+  const roster = usePersonnel(db, scope, coordinator);
+  const [owners, setOwners] = useState<Record<string, string>>({});
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
   useEffect(() => {
     let active = true;
     const key = scopeKey(scope) + "assignments";
@@ -94,9 +96,9 @@ export default function Assignments({
         assignment: a.id,
         expected: a.revision,
         target,
-        note: note.trim() || null,
+        note: notes[a.id]?.trim() || null,
         consumed_ml: ["completed", "cancelled"].includes(target)
-          ? Number(amount)
+          ? Number(amounts[a.id] ?? 0)
           : 0,
       });
       onQueued();
@@ -107,7 +109,12 @@ export default function Assignments({
   return (
     <section>
       <h3>Assignments</h3>
-      <button onClick={() => setRefresh((n) => n + 1)}>
+      <button
+        onClick={() => {
+          setRefresh((n) => n + 1);
+          if (coordinator) void roster.refetch();
+        }}
+      >
         Refresh assignments
       </button>
       <p>{message}</p>
@@ -153,14 +160,29 @@ export default function Assignments({
               {coordinator && a.state === "reserved" && (
                 <>
                   <label>
-                    Field account ID
-                    <input
-                      value={fieldUser}
-                      onChange={(e) => setFieldUser(e.target.value)}
-                    />
+                    Field personnel
+                    <select
+                      value={owners[a.id] ?? ""}
+                      onChange={(e) =>
+                        setOwners({ ...owners, [a.id]: e.target.value })
+                      }
+                    >
+                      <option value="">
+                        {roster.error
+                          ? roster.error.message
+                          : roster.data?.length
+                            ? "Choose field personnel"
+                            : "No field personnel available"}
+                      </option>
+                      {roster.data?.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.label}
+                        </option>
+                      ))}
+                    </select>
                   </label>
                   <button
-                    disabled={saving || !fieldUser.trim()}
+                    disabled={saving || !owners[a.id]}
                     onClick={async () => {
                       setSaving(true);
                       try {
@@ -169,7 +191,7 @@ export default function Assignments({
                           incident: scope.incident,
                           assignment: a.id,
                           expected: a.revision,
-                          field_user: fieldUser,
+                          field_user: owners[a.id],
                           request: crypto.randomUUID(),
                         });
                         setMessage(error?.message ?? "Assignment delegated");
@@ -204,18 +226,46 @@ export default function Assignments({
                   <label>
                     Outcome evidence
                     <textarea
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
+                      value={notes[a.id] ?? ""}
+                      onChange={(e) =>
+                        setNotes({ ...notes, [a.id]: e.target.value })
+                      }
                     />
                   </label>
+                  {["acknowledged", "underway"].includes(a.state) &&
+                    (["progress", "blocked"] as const).map((kind) => (
+                      <button
+                        key={kind}
+                        disabled={saving || !notes[a.id]?.trim()}
+                        onClick={async () => {
+                          setSaving(true);
+                          try {
+                            await enqueue(scope, "report_assignment_progress", {
+                              assignment: a.id,
+                              kind,
+                              note: notes[a.id],
+                            });
+                            onQueued();
+                          } finally {
+                            setSaving(false);
+                          }
+                        }}
+                      >
+                        {kind === "blocked"
+                          ? "Report blocker"
+                          : "Report progress"}
+                      </button>
+                    ))}
                   <label>
                     Actual water consumed (mL)
                     <input
                       type="number"
                       min="0"
                       step="1"
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
+                      value={amounts[a.id] ?? "0"}
+                      onChange={(e) =>
+                        setAmounts({ ...amounts, [a.id]: e.target.value })
+                      }
                     />
                   </label>
                   {[
@@ -226,9 +276,9 @@ export default function Assignments({
                       key={t}
                       disabled={
                         saving ||
-                        !note.trim() ||
-                        !Number.isSafeInteger(Number(amount)) ||
-                        Number(amount) < 0
+                        !notes[a.id]?.trim() ||
+                        !Number.isSafeInteger(Number(amounts[a.id] ?? 0)) ||
+                        Number(amounts[a.id] ?? 0) < 0
                       }
                       onClick={() => void transition(a, t)}
                     >

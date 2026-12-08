@@ -16,6 +16,11 @@ type Item = {
   title: string;
   issued_time: string | null;
   units: string | null;
+  alert_level: string | null;
+  country: string | null;
+  valid_from: string | null;
+  coverage: string | null;
+  sample: { primary: number; validTime: string } | null;
   geometry?: { type: string; coordinates: number[] } | null;
 };
 export default function SourceWatch({
@@ -27,6 +32,7 @@ export default function SourceWatch({
   org: string;
   coordinator?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const [health, setHealth] = useState<Health[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [message, setMessage] = useState("Loading source state…");
@@ -53,7 +59,7 @@ export default function SourceWatch({
       db
         .from("source_items")
         .select(
-          "feed,item_key,revision,mode,received_at,title:detail->>title,issued_time:detail->>issued_time,units:detail->>units,geometry:detail->geometry",
+          "feed,item_key,revision,mode,received_at,title:detail->>title,issued_time:detail->>issued_time,units:detail->>units,geometry:detail->geometry,alert_level:detail->>alert_level,country:detail->>country,valid_from:detail->>valid_from,coverage:detail->>coverage,sample:detail->sample",
         )
         .eq("organization_id", org)
         .order("received_at", { ascending: false })
@@ -84,7 +90,19 @@ export default function SourceWatch({
             g.coordinates.every((v) => typeof v === "number")
               ? { type: "Point", coordinates: g.coordinates.map(Number) }
               : null;
-          return { ...row, geometry: point };
+          const sample = row.sample;
+          return {
+            ...row,
+            geometry: point,
+            sample:
+              sample &&
+              typeof sample === "object" &&
+              !Array.isArray(sample) &&
+              typeof sample.primary === "number" &&
+              typeof sample.validTime === "string"
+                ? { primary: sample.primary, validTime: sample.validTime }
+                : null,
+          };
         }),
       );
       setRegions(
@@ -135,6 +153,9 @@ export default function SourceWatch({
                 ) +
                 " minutes ago)"
               : "Awaiting first successful collection"}
+            {h.last_success &&
+              Date.now() - Date.parse(h.last_success) > 86400000 &&
+              " · stale collection (over 24 hours)"}
             {h.failure && " · Collection failed (" + h.failure + ")"}
           </li>
         ))}
@@ -166,12 +187,51 @@ export default function SourceWatch({
             Land outlines: Natural Earth. Discovery locations: GDACS.
           </small>
           <h3>Recent source revisions</h3>
+          {items.length > 6 && (
+            <button
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded
+                ? "Show six latest revisions"
+                : "Show all loaded revisions"}
+            </button>
+          )}
           <ul>
-            {items.map((i) => (
+            {(expanded ? items : items.slice(0, 6)).map((i) => (
               <li key={[i.feed, i.item_key, i.revision].join("/")}>
                 <strong>{i.title}</strong> · {i.mode} · {i.feed} · {i.item_key}
                 {i.issued_time && " · issued " + i.issued_time}
-                {i.units && " · " + i.units}
+                {i.alert_level && " · GDACS alert " + i.alert_level}
+                {i.country && " · " + i.country}
+                {i.valid_from && " · event start " + i.valid_from}
+                {i.coverage && (
+                  <p>
+                    {i.coverage} ·{" "}
+                    {i.item_key.endsWith("/forecast")
+                      ? "First forecast point"
+                      : "Latest observed point"}
+                    :{" "}
+                    {i.sample
+                      ? i.sample.primary +
+                        " " +
+                        (i.units ?? "units unknown") +
+                        " at " +
+                        i.sample.validTime
+                      : "unavailable"}
+                    . Local road impact mapping unavailable.
+                  </p>
+                )}
+                <small>
+                  Collected {i.received_at} ·{" "}
+                  {Math.max(
+                    0,
+                    Math.floor(
+                      (Date.now() - Date.parse(i.received_at)) / 60000,
+                    ),
+                  )}{" "}
+                  minutes ago
+                </small>
                 {coordinator && i.feed.startsWith("GDACS/") && (
                   <button
                     disabled={busy}

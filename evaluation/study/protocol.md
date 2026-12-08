@@ -16,3 +16,7 @@ P1 uses orders AB, BA, AB, BA for tasks 1–4. P2 uses BA, AB, BA, AB. Alternate
 Pair measurements by participant and task. Publish all eight pairs, incomplete pairs, median paired percentage time reduction, raw medians and errors per workflow. A zero baseline time has undefined percentage change. The 30% target is limited to this small study. Keep consent and identifying details private.
 
 No participants have completed this protocol. Next external dependency is two willing practitioners and authorization for outreach. No outreach was sent.
+
+## Supervised pilot usability check
+
+Before timing, give the commander and field operator separate accounts and a fresh exercise ID. Ask each to identify data mode, source age and unverified conditions unaided. Have the field operator submit a located report, have the commander review and reassess, then approve and delegate. Ask the field operator to record a blocker, complete with a measured exercise quantity, and resolve an assigned recovery assessment. Have the commander reconcile stock and attempt closure. Record errors, requests for help and whether the user could identify which decision and revision authorized work. Keep these exploratory observations separate from the paired handover endpoint. Stop if a participant tries to act on an actual emergency. Record no real patient or household details.

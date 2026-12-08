@@ -89,7 +89,7 @@ export async function exerciseSmoke({
     .filter({ has: page.getByRole("button", { name: "Delegate assignment" }) })
     .first();
   await checkpoint("reserve", { incident, page, client });
-  await assignment.getByLabel("Field account ID").fill(fieldId);
+  await assignment.getByLabel("Field personnel").selectOption(fieldId);
   await assignment.getByRole("button", { name: "Delegate assignment" }).click();
   // Wait for delegation to commit before switching accounts.
   await page

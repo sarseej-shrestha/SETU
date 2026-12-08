@@ -35,6 +35,10 @@ tables = [
     "memberships",
     "incidents",
     "field_reports",
+    "recovery_tasks",
+    "observation_context",
+    "stock_reservations",
+    "resource_reservations",
     "incident_revisions",
     "evidence",
     "source_items",
@@ -113,6 +117,11 @@ with psycopg.connect(config["DB_URL"], autocommit=True) as base:
             ).fetchone()[0]
             == 0
         )
+        for (summary,) in restored.execute(
+            "select after_action from public.incidents where after_action is not null"
+        ):
+            assert summary["schema"] == "setu.after-action.v1"
+            assert all(task["status"] == "resolved" for task in summary["assessments"])
         row = restored.execute(
             "select snapshot,result,input_hash from public.solve_runs where snapshot->>'engine_revision'=%s and result->>'status'='complete_within_declared_space' limit 1",
             (engine_revision(),),

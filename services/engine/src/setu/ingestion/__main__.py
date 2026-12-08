@@ -1,6 +1,8 @@
 import argparse
+import json
 import os
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from uuid import UUID
 
 import httpx
@@ -18,6 +20,10 @@ g.add_argument("--mode", choices=["historical", "live"], required=True)
 sub.add_parser("gdacs-live")
 n = sub.add_parser("nwps")
 n.add_argument("station")
+replay = sub.add_parser("nwps-replay")
+replay.add_argument(
+    "package", type=Path, help="Robert package containing gauge.json and nwps-replay/"
+)
 args = p.parse_args()
 with (
     psycopg.connect(os.environ["SETU_INGEST_DSN"], autocommit=True) as db,
@@ -39,6 +45,17 @@ with (
         ) - timedelta(days=2)
         c.collect(
             name, lambda: c.gdacs(name, since.isoformat(), today.isoformat(), "live")
+        )
+    elif args.source == "nwps-replay":
+        record = json.loads((args.package / "gauge.json").read_text())
+        station = record["key"].split("/")[0]
+        name = "NWPS/replay/" + station
+        hashes = {
+            "station": record["revision"].split("/")[1],
+            "stageflow": record["raw_sha256"],
+        }
+        c.collect(
+            name, lambda: c.nwps(name, station, (args.package / "nwps-replay", hashes))
         )
     else:
         name = "NWPS/" + args.station.upper()

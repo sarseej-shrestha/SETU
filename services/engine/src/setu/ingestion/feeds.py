@@ -1,5 +1,6 @@
 """Collect official source responses atomically and keep the previous valid revision on failure."""
 
+import gzip
 import hashlib
 import json
 import time
@@ -120,6 +121,11 @@ class Collector:
                         "geometry": item["geometry"],
                         "episode": props["episodeid"],
                         "source_modified": props.get("datemodified"),
+                        "alert_level": props.get("alertlevel"),
+                        "country": props.get("country"),
+                        "hazard_type": props.get("eventtype"),
+                        "valid_from": props.get("fromdate"),
+                        "valid_to": props.get("todate"),
                         "issued_time": None,
                         "source": "Global Disaster Awareness and Coordination System, GDACS",
                     },
@@ -128,18 +134,35 @@ class Collector:
                 return
         raise ValueError("discovery page bound reached")
 
-    def nwps(self, feed, site):
+    def nwps(self, feed, site, archive=None):
+        mode = "historical" if archive is not None else "live"
+
+        def source(url, name):
+            if archive is None:
+                return self.fetch(url)
+            directory, expected = archive
+            with gzip.open(directory / (name + ".json.gz"), "rb") as f:
+                body = f.read(8 * 1024 * 1024 + 1)
+            digest = fingerprint(body)
+            if len(body) > 8 * 1024 * 1024 or digest != expected[name]:
+                raise ValueError("archive integrity check failed")
+            self.db.execute(
+                "insert into public.source_payloads(organization_id,hash,body) values(%s,%s,%s) on conflict do nothing",
+                (self.org, digest, body),
+            )
+            return json.loads(body), digest
+
         if not site.isalnum() or len(site) > 10:
             raise ValueError("invalid station")
         url = "https://api.water.noaa.gov/nwps/v1/gauges/" + site.lower()
-        station, meta = self.fetch(url)
+        station, meta = source(url, "station")
         if station["lid"].lower() != site.lower():
             raise ValueError("station identity mismatch")
         self.item(
             feed,
             site + "/metadata",
             meta,
-            "live",
+            mode,
             meta,
             {
                 "title": station["name"],
@@ -149,7 +172,7 @@ class Collector:
                 "source": "NOAA NWPS",
             },
         )
-        data, digest = self.fetch(url + "/stageflow")
+        data, digest = source(url + "/stageflow", "stageflow")
         for kind in ("observed", "forecast"):
             series = data[kind]
             if not isinstance(series["data"], list):
@@ -161,11 +184,19 @@ class Collector:
                 + "/"
                 + meta
             )
+            points = [
+                p
+                for p in series["data"]
+                if isinstance(p.get("validTime"), str) and p.get("primary") is not None
+            ]
+            representative = (max if kind == "observed" else min)(
+                points, key=lambda p: p["validTime"], default=None
+            )
             self.item(
                 feed,
                 site + "/" + kind,
                 revision,
-                "live",
+                mode,
                 digest,
                 {
                     "title": station["name"] + " " + kind,
@@ -174,6 +205,8 @@ class Collector:
                     "station_hash": meta,
                     "count": len(series["data"]),
                     "points": series["data"],
+                    "sample": representative,
+                    "coverage": station["name"],
                     "source": "NOAA NWPS",
                     "road_impact_mapping": "unsupported",
                 },
@@ -189,7 +222,14 @@ class Collector:
             try:
                 with self.db.transaction():
                     operation()
-            except (ValueError, KeyError, TypeError, httpx.HTTPError, psycopg.Error, OSError) as exc:
+            except (
+                ValueError,
+                KeyError,
+                TypeError,
+                httpx.HTTPError,
+                psycopg.Error,
+                OSError,
+            ) as exc:
                 failure = exc
                 self.db.execute(
                     "insert into public.source_health values(%s,%s,clock_timestamp(),null,%s) on conflict(organization_id,feed) do update set last_attempt=excluded.last_attempt,failure=excluded.failure",
