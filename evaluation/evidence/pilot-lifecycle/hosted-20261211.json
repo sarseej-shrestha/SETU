@@ -1,0 +1,134 @@
+{
+  "verified_utc": "2026-12-11T15:45:57.351113+00:00",
+  "origin": "https://setu-development.onrender.com/operations",
+  "services": {
+    "web": {
+      "service": "srv-dcah3e5g1s2s73b3la6g",
+      "deployment": "dep-dce1j7on74is73al009g",
+      "status": "live",
+      "commit": "3461588cee3f124a1c6a9bfe530e28a3b3a431e4",
+      "finished_at": "2026-12-11T15:41:47.834761Z"
+    },
+    "planner": {
+      "service": "srv-dcb2gogjo6nc73d66s00",
+      "deployment": "dep-dce1j7nlot8c73a2jmd0",
+      "status": "live",
+      "commit": "3461588cee3f124a1c6a9bfe530e28a3b3a431e4",
+      "finished_at": "2026-12-11T15:42:19.843834Z"
+    }
+  },
+  "base_usd_per_month": 0,
+  "schema_versions": [
+    "202611290001",
+    "202611290002",
+    "202611290003",
+    "202611290004",
+    "202611290005",
+    "202611290006",
+    "202611290007",
+    "202611290008",
+    "202611290009",
+    "202611290010",
+    "202611290011",
+    "202611290012",
+    "202611290013",
+    "202611290014",
+    "202611290015",
+    "202611300001",
+    "202611300002",
+    "202611300003",
+    "202611300004",
+    "202611300005",
+    "202612010001",
+    "202612060001",
+    "202612070001",
+    "202612070002",
+    "202612070003",
+    "202612070004"
+  ],
+  "lifecycle": {
+    "incident": "918404b3-851a-4cf9-b8ff-986b5018b3ea",
+    "revision": 23,
+    "stale_refreshes": 0,
+    "objective": "water.leximax.v2",
+    "reports": 4,
+    "consumed_ml": 2000,
+    "physical_ml": 8000,
+    "available_crews_on_replan": 1,
+    "after_action_schema": "setu.after-action.v1"
+  },
+  "audit_events": [
+    "created",
+    "exercise_prepared",
+    "field_report_received",
+    "field_report_received",
+    "evidence_reviewed",
+    "evidence_reviewed",
+    "exercise_reassessed",
+    "policy_approved",
+    "inspection_observed",
+    "assignment_delegated",
+    "assignment_acknowledged",
+    "assignment_underway",
+    "field_report_received",
+    "field_report_received",
+    "assignment_completed",
+    "evidence_reviewed",
+    "evidence_reviewed",
+    "exercise_reassessed",
+    "assignment_cancelled",
+    "recovery_assess",
+    "recovery_start",
+    "recovery_resolve",
+    "recovery_close"
+  ],
+  "jobs": [
+    {
+      "id": "bb13bcd4-c88b-4e91-9524-bedc554af327",
+      "status": "complete",
+      "owner": "setu_demo_host_solver",
+      "attempts": 1,
+      "objective": "water.leximax.v2",
+      "run_id": "b51dad5e-c2bb-4c2f-a90b-4f5ba7ec8ecf"
+    },
+    {
+      "id": "9823f020-d554-4d69-aabc-43e6e58b9e6d",
+      "status": "complete",
+      "owner": "setu_demo_host_solver",
+      "attempts": 1,
+      "objective": "water.v1",
+      "run_id": "4c6368f2-258a-45e8-b266-3f0bc3243f5c"
+    }
+  ],
+  "active_reservations_at_closure": 0,
+  "offline_and_stale": {
+    "incident": "9dec5e90-6862-40b1-a6dc-6994f54c6b97",
+    "job": "c3e8fe17-ed55-4902-829b-b0e1d2d28282",
+    "report": "0e023f12-178c-4c87-a320-0c6687257574",
+    "offline_reload": true,
+    "reauthenticated": true,
+    "server_reports": 1,
+    "old_policy_rejected_at_revisions": [
+      2,
+      3
+    ],
+    "assignments": 0
+  },
+  "authorization_checks": [
+    "Field personnel lookup denied for field user",
+    "Random organization lookup denied for field user",
+    "Field closure denied",
+    "Outstanding task prevented closure",
+    "Closed incident denied subsequent field write"
+  ],
+  "backup": {
+    "sha256": "cb54ba63aa10ba694271c8c3cdca55f72517991d1ba2e539b4fa5e3108ecdbc7",
+    "archive_table_data_entries": 67,
+    "restore_exercised_on": "Separate local exercise archive; see independent-restore.json"
+  },
+  "scope": "Automated two-account exercise. No practitioners participated. Public URL and hosted database needed. Earlier latency measurements were not repeated.",
+  "verification_notes": [
+    "Two earlier isolated lifecycle attempts stopped before closure: one waited for a download before confirming closure, one waited for assessment persistence. Their records were preserved. The final run checked server acceptance for each recovery command and observed the resolved outcome before closure; it completed without a stale retry.",
+    "The browser downloaded and parsed after-action JSON. Database readback confirmed closure at revision 23, two hosted jobs and no active stock or crew reservations."
+  ]
+}

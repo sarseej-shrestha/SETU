@@ -78,6 +78,28 @@ export async function verifyPilot({
       .first()
       .waitFor();
   }
+  let staleRefreshes = 0;
+  async function recoveryClick(page, label) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = page.waitForResponse(
+        (r) =>
+          r.url().endsWith("/rpc/recovery_command") &&
+          r.request().method() === "POST",
+      );
+      await click(page, label);
+      const r = await response;
+      if (r.ok()) return;
+      const failure = await r.json();
+      assert.equal(failure.message, "stale_revision");
+      staleRefreshes++;
+      await refresh(page);
+      await page
+        .locator("#recovery")
+        .getByText("stale_revision", { exact: true })
+        .waitFor();
+    }
+    throw Error("Recovery command remained stale after refresh");
+  }
   async function until(fn) {
     for (let i = 0; i < 100; i++) {
       if (await fn()) return;
@@ -135,14 +157,20 @@ export async function verifyPilot({
       for (const r of (await state()).reports.filter(
         (v) => v.review === "pending",
       )) {
-        await rpc("review_evidence", {
-          incident,
-          expected: (await state()).revision,
-          evidence: r.id,
-          decision: r.id === receipt.report_id ? "rejected" : "accepted",
-          reason: "Commander reviewed the exercise notes",
-          request: randomUUID(),
-        });
+        await refresh(a);
+        await a
+          .getByLabel("Review rationale", { exact: true })
+          .fill("Commander reviewed the exercise notes");
+        const row = a.locator("#evidence-" + r.id);
+        await click(
+          row,
+          r.id === receipt.report_id ? "Reject evidence" : "Accept evidence",
+        );
+        await until(
+          async () =>
+            (await state()).reports.find((v) => v.id === r.id)?.review ===
+            (r.id === receipt.report_id ? "rejected" : "accepted"),
+        );
       }
     }
     await review();
@@ -228,57 +256,45 @@ export async function verifyPilot({
     const [stock] = await check("stock_lots", "physical_ml");
     assert.equal(stock.physical_ml, Number(settings.stock_ml.value) - 2000);
     await review();
-    const reassess = {
-      incident,
-      expected: (await state()).revision,
-      request: randomUUID(),
-      remaining_people: 15,
-      trajectory: "clear",
-      rationale: "Remaining community demand excludes ongoing work",
-      positions_confirmed: true,
-    };
-    await rpc("reassess_exercise", reassess);
+    await refresh(a);
+    await a.getByLabel("Remaining unserved people").fill("15");
+    await a.getByLabel("Reassessed crossing").selectOption("clear");
+    await a
+      .getByLabel("Reassessment basis")
+      .fill("Remaining community demand excludes ongoing work");
+    await a.getByLabel("I confirm available crews").check();
+    await click(a, "Save revised planning inputs");
+    await until(async () => (await state()).input?.crews.length === 1);
     const d = await state();
     assert.equal(d.input.crews.length, 1);
     assert.equal(d.input.stock_ml, stock.physical_ml);
-    const j = await rpc("compare_objective", {
-      incident,
-      expected: d.revision,
-      objective: "water.v1",
-      request: randomUUID(),
-      coverage_bp: 10000,
-      deadline: 300,
-      crew_ids: d.input.crews.map((v) => v.id),
-    });
-    if (onQueued) await onQueued();
-    else {
-      const ticket = await rpc("issue_demo_wake", { incident, job: j.job_id });
-      const r = await fetch("https://setu-demo-planner.onrender.com/solve", {
-        method: "POST",
-        headers: { Origin: origin, "Content-Type": "text/plain" },
-        body: ticket,
-      });
-      assert.equal((await r.json()).status, "ranked");
+    await a.getByLabel("Approval objective").selectOption("water.v1");
+    await click(a, "Request ranked policies");
+    if (onQueued) {
+      await a.getByText(/Job queued/).waitFor();
+      await onQueued();
     }
+    await a
+      .getByText("Stored run objective · water.v1")
+      .waitFor({ timeout: 125000 });
     assert.equal((await state()).job.status, "complete");
-    for (const row of await check("assignments", "id,state,revision"))
-      if (row.state === "reserved")
-        await rpc("update_assignment", {
-          incident,
-          assignment: row.id,
-          expected: row.revision,
-          target: "cancelled",
-          note: "Exercise stood down",
-          consumed_ml: 0,
-          request: randomUUID(),
-        });
+    const reserved = a
+      .locator("article")
+      .filter({ has: a.getByRole("button", { name: "Delegate assignment" }) });
+    await reserved.getByLabel("Outcome evidence").fill("Exercise stood down");
+    await click(reserved, "Cancel assignment");
+    await until(async () =>
+      (await check("assignments", "state")).some(
+        (v) => v.state === "cancelled",
+      ),
+    );
     await refresh(a);
     await a
       .getByLabel("Damage or need assessment")
       .fill("Inspect access after water distribution");
     await a.getByLabel("Recovery owner").selectOption(fieldId);
     await a.getByLabel("Recovery priority").selectOption("urgent");
-    await click(a, "Assign recovery task");
+    await recoveryClick(a, "Assign recovery task");
     await until(
       async () => (await check("recovery_tasks", "status")).length === 1,
     );
@@ -298,27 +314,38 @@ export async function verifyPilot({
       /authorization_failure/,
     );
     await refresh(b);
-    await click(b, "Start recovery task");
+    await recoveryClick(b, "Start recovery task");
     await b
       .getByLabel("Recovery outcome")
       .fill("Entrance inspection documented in exercise log");
-    await click(b, "Resolve recovery task");
+    await recoveryClick(b, "Resolve recovery task");
     await until(
       async () =>
         (await check("recovery_tasks", "status"))[0].status === "resolved",
     );
     await refresh(a);
+    await a
+      .locator("#recovery")
+      .getByText("Entrance inspection documented in exercise log", {
+        exact: true,
+      })
+      .waitFor();
     await a.getByText("Close incident", { exact: true }).click();
     await a
       .getByLabel("Closure summary")
       .fill("Exercise follow-up and stock reconciliation complete");
-    await click(a, "Confirm incident closure");
-    const exported = await a
+    await recoveryClick(a, "Confirm incident closure");
+    await a
       .getByRole("link", { name: "Export after-action summary" })
-      .getAttribute("href");
-    const doc = JSON.parse(
-      decodeURIComponent(exported.split(",").slice(1).join(",")),
+      .waitFor();
+    const downloading = a.waitForEvent("download");
+    await a.getByRole("link", { name: "Export after-action summary" }).click();
+    const file = await downloading;
+    assert.equal(
+      file.suggestedFilename(),
+      "after-action-" + incident + ".json",
     );
+    const doc = JSON.parse(readFileSync(await file.path(), "utf8"));
     assert.equal(doc.incident, incident);
     assert.equal(doc.assessments[0].status, "resolved");
     assert.equal(doc.stock_reconciliation[0].consumed_ml, 2000);
@@ -340,6 +367,7 @@ export async function verifyPilot({
     return {
       incident,
       revision: doc.revision,
+      stale_refreshes: staleRefreshes,
       objective: doc.handover.decision.objective_version,
       reports: doc.reports.length,
       consumed_ml: 2000,
