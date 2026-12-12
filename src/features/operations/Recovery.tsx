@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Scope } from "./offline";
@@ -16,11 +16,13 @@ export default function Recovery({
   scope,
   coordinator,
   revision,
+  closureBlockers,
 }: {
   db: SupabaseClient;
   scope: Scope;
   coordinator: boolean;
   revision: number;
+  closureBlockers: string[];
 }) {
   const roster = usePersonnel(db, scope, coordinator);
   const [assessment, setAssessment] = useState(""),
@@ -33,29 +35,35 @@ export default function Recovery({
     queryKey: ["recovery", scope.user, scope.org, scope.incident, revision],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const [a, b] = await Promise.all([
-        db
-          .from("recovery_tasks")
-          .select("*")
-          .eq("organization_id", scope.org)
-          .eq("incident_id", scope.incident)
-          .order("created_at"),
-        db
-          .from("incidents")
-          .select("revision,after_action")
-          .eq("organization_id", scope.org)
-          .eq("id", scope.incident)
-          .single(),
-      ]);
-      if (a.error || b.error)
+      const { data, error } = await db
+        .from("incidents")
+        .select(
+          "revision,after_action,recovery_tasks(id,assessment,priority,owner_id,status,outcome,created_at)",
+        )
+        .eq("organization_id", scope.org)
+        .eq("id", scope.incident)
+        .order("created_at", { referencedTable: "recovery_tasks" })
+        .single();
+      if (error)
         throw Error(
           "Recovery state unavailable. Reconnect and refresh operational state.",
         );
-      return { tasks: a.data as Task[], ...b.data };
+      return {
+        tasks: data.recovery_tasks as Task[],
+        revision: data.revision,
+        after_action: data.after_action,
+      };
     },
   });
+  const inFlight = useRef(false);
+  const refreshing = q.isFetching || q.isPlaceholderData;
+  const locked = pending || refreshing || !navigator.onLine || !!q.error;
+  const blockers = [...closureBlockers];
+  if (q.data?.tasks.some((t) => t.status !== "resolved"))
+    blockers.push("resolve open recovery tasks");
   async function command(operation: string, args: Record<string, unknown>) {
-    if (!q.data || pending) return;
+    if (!q.data || locked || inFlight.current) return;
+    inFlight.current = true;
     setPending(true);
     try {
       const { error } = await db.rpc("recovery_command", {
@@ -69,14 +77,27 @@ export default function Recovery({
       setMessage(
         error?.message === "outstanding_work"
           ? "Resolve needs, review evidence, finish pending solves and reconcile all assignments before closing."
-          : (error?.message ?? "Recorded by server"),
+          : error?.message === "stale_revision"
+            ? "Another operator changed this incident. Review the refreshed state before retrying."
+            : (error?.message ??
+              {
+                assess: "Recovery task assigned.",
+                start: "Task started.",
+                resolve: "Recovery outcome saved.",
+                close: "Incident closed.",
+              }[operation] + " Confirmed by server."),
       );
       if (!error && operation === "assess") setAssessment("");
       await q.refetch();
       window.dispatchEvent(new Event("setu-sync"));
       if (operation === "close" && !error)
         window.dispatchEvent(new Event("setu-incidents"));
+    } catch {
+      setMessage(
+        "Confirmation unavailable. Refresh recovery state before retrying.",
+      );
     } finally {
+      inFlight.current = false;
       setPending(false);
     }
   }
@@ -152,9 +173,7 @@ export default function Recovery({
                   <option>urgent</option>
                 </select>
               </label>
-              <button disabled={pending || !navigator.onLine}>
-                Assign recovery task
-              </button>
+              <button disabled={locked}>Assign recovery task</button>
             </form>
           )}
           {!q.data.tasks.length && <p>No recovery assessments recorded.</p>}
@@ -173,7 +192,7 @@ export default function Recovery({
                 (t.owner_id === scope.user || coordinator) &&
                 (t.status === "open" ? (
                   <button
-                    disabled={pending}
+                    disabled={locked}
                     onClick={() => void command("start", { task: t.id })}
                   >
                     Start recovery task
@@ -183,7 +202,7 @@ export default function Recovery({
                     <label>
                       Recovery outcome
                       <textarea
-                        disabled={pending || q.isPlaceholderData}
+                        disabled={locked}
                         maxLength={2000}
                         value={notes[t.id] ?? ""}
                         onChange={(e) =>
@@ -192,7 +211,7 @@ export default function Recovery({
                       />
                     </label>
                     <button
-                      disabled={pending || !notes[t.id]?.trim()}
+                      disabled={locked || !notes[t.id]?.trim()}
                       onClick={() =>
                         void command("resolve", {
                           task: t.id,
@@ -213,6 +232,12 @@ export default function Recovery({
                 Closure freezes the after-action record and prevents further
                 commands for this incident.
               </p>
+              {blockers.length > 0 && (
+                <p>
+                  Before closing: {blockers.join(", ")}. Refresh after other
+                  operators finish.
+                </p>
+              )}
               <label>
                 Closure summary
                 <textarea
@@ -224,7 +249,7 @@ export default function Recovery({
                 />
               </label>
               <button
-                disabled={pending || !notes.close?.trim()}
+                disabled={locked || blockers.length > 0 || !notes.close?.trim()}
                 onClick={() => void command("close", { outcome: notes.close })}
               >
                 Confirm incident closure
@@ -233,7 +258,22 @@ export default function Recovery({
           )}
         </>
       )}
-      <p role="status">{message}</p>
+      <p role="status">
+        {pending
+          ? "Waiting for server confirmation…"
+          : refreshing
+            ? "Updating recovery state…"
+            : (q.error?.message ?? message)}
+      </p>
+      <button
+        onClick={() => {
+          void q.refetch();
+          window.dispatchEvent(new Event("setu-sync"));
+        }}
+        disabled={pending || refreshing}
+      >
+        Refresh recovery state
+      </button>
     </section>
   );
 }

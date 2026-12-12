@@ -41,10 +41,12 @@ export default function Field({
   const [list, setList] = useState<Entry[]>([]);
   const [message, setMessage] = useState("");
   const busy = useRef(false);
+  const [syncing, setSyncing] = useState(false);
   const sync = useCallback(
     async (force = false) => {
       if (busy.current) return;
       busy.current = true;
+      setSyncing(true);
       try {
         await synchronize(db, scope, force);
         if (navigator.onLine) window.dispatchEvent(new Event("setu-sync"));
@@ -52,6 +54,7 @@ export default function Field({
       } catch (e) {
         setMessage(String(e));
       } finally {
+        setSyncing(false);
         busy.current = false;
         setList(await entries(scope));
       }
@@ -206,8 +209,20 @@ export default function Field({
         </details>
         <button disabled={!ready || !draft.trim()}>Queue report</button>
       </form>
-      <button onClick={() => void sync(true)}>Synchronize now</button>
-      <p role="status">{message}</p>
+      <p>
+        Queued is saved on this device. Sending awaits a receipt. Accepted means
+        the server received the report. The commander reviews it in the evidence
+        timeline. For a conflict or rejection, read the reason before submitting
+        a correction.
+      </p>
+      <button disabled={syncing} onClick={() => void sync(true)}>
+        Synchronize now
+      </button>
+      <p role="status">
+        {syncing && navigator.onLine
+          ? "Synchronizing with the server…"
+          : message}
+      </p>
       <ul>
         {list.map((i) => (
           <li key={i.key}>

@@ -2,6 +2,8 @@
 
 Open [SETU operations](https://setu-development.onrender.com/operations). The static frontend and on-demand Python planner run on Render. Supabase hosts authentication, incident state, solve snapshots, assignments and reservations. All three use free services. The planner handles one coordinator-initiated Robert exercise job per request. It opens a verified-TLS database connection, claims the job and publishes under its lease. It does no scheduled work while idle.
 
+For the December 15 presentation, use the [two-presenter scripts, checkpoint setup, Q&A and rehearsal sheet](PRESENTATION.md). The earlier handover walkthrough below has its own timing receipt.
+
 ## Before presenting
 
 1. Open the commander and field accounts in separate browser profiles. Use the saved exercise logins. Select the SETU exercise organization.

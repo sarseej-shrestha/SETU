@@ -47,9 +47,36 @@ export async function verifyPilot({
     settings,
   });
   const ctxA = await browser.newContext(),
-    ctxB = await browser.newContext(),
+    ctxB = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    }),
     a = await ctxA.newPage(),
     b = await ctxB.newPage();
+  // Record only the signed-in, allowlisted element. All other page contents
+  // stay hidden during capture, including roster labels and session controls.
+  async function clip(page, selector, name, perform) {
+    const dir = process.env.SETU_PRESENTATION_CLIPS;
+    if (!dir) return perform?.();
+    const element = page.locator(selector).first();
+    await element.scrollIntoViewIfNeeded();
+    const style = await page.addStyleTag({
+      content: `body * {visibility:hidden!important} ${selector}, ${selector} * {visibility:visible!important} select, input, option, #recovery article p:first-of-type {visibility:hidden!important}`,
+    });
+    try {
+      await page.screencast.start({ path: dir + "/" + name + ".webm" });
+      try {
+        await page.waitForTimeout(1800);
+        await perform?.();
+        await page.waitForTimeout(2200);
+      } finally {
+        await page.screencast.stop();
+      }
+    } finally {
+      await style.evaluate((e) => e.remove());
+    }
+  }
   const click = (page, name) =>
     page.getByRole("button", { name, exact: true }).click();
   const check = async (table, columns) => {
@@ -95,7 +122,7 @@ export async function verifyPilot({
       await refresh(page);
       await page
         .locator("#recovery")
-        .getByText("stale_revision", { exact: true })
+        .getByText(/Another operator changed this incident/)
         .waitFor();
     }
     throw Error("Recovery command remained stale after refresh");
@@ -110,6 +137,14 @@ export async function verifyPilot({
   try {
     await login(a, commander);
     await login(b, field);
+    for (const page of [a, b]) {
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+        "Workspace exceeds viewport",
+      );
+    }
     const rejected = await f.rpc("field_personnel", { org });
     assert.match(rejected.error.message, /authorization_failure/);
     assert.match(
@@ -175,6 +210,7 @@ export async function verifyPilot({
     }
     await review();
     await refresh(a);
+    await clip(a, "li[id^=evidence-]", "01-evidence");
     await a
       .getByText("Reassess Robert exercise conditions", { exact: true })
       .click();
@@ -194,7 +230,9 @@ export async function verifyPilot({
     await a
       .getByText("Stored run objective · water.leximax.v2")
       .waitFor({ timeout: 125000 });
-    await click(a, "Approve policy 1");
+    await clip(a, "article:has(h4)", "02-policy", () =>
+      click(a, "Approve policy 1"),
+    );
     await until(
       async () => (await check("stock_reservations", "active")).length > 0,
     );
@@ -237,7 +275,9 @@ export async function verifyPilot({
     await fieldArticle
       .getByLabel("Outcome evidence")
       .fill("Distribution resumed");
-    await click(fieldArticle, "Report progress");
+    await clip(b, "article:has(textarea)", "03-field", () =>
+      click(fieldArticle, "Report progress"),
+    );
     await until(async () =>
       (await check("observation_context", "progress_kind")).some(
         (row) => row.progress_kind === "progress",
@@ -257,6 +297,7 @@ export async function verifyPilot({
     assert.equal(stock.physical_ml, Number(settings.stock_ml.value) - 2000);
     await review();
     await refresh(a);
+    await clip(a, "section[aria-label='Resource commitments']", "04-stock");
     await a.getByLabel("Remaining unserved people").fill("15");
     await a.getByLabel("Reassessed crossing").selectOption("clear");
     await a
@@ -298,6 +339,15 @@ export async function verifyPilot({
     await until(
       async () => (await check("recovery_tasks", "status")).length === 1,
     );
+    await a.getByText("Close incident", { exact: true }).click();
+    await a.getByLabel("Closure summary").fill("Premature closure check");
+    assert.equal(
+      await a
+        .getByRole("button", { name: "Confirm incident closure" })
+        .isDisabled(),
+      true,
+    );
+    await a.getByText("Close incident", { exact: true }).click();
     const close = {
       incident,
       operation: "close",
@@ -338,6 +388,7 @@ export async function verifyPilot({
     await a
       .getByRole("link", { name: "Export after-action summary" })
       .waitFor();
+    await clip(a, "#recovery", "05-closure");
     const downloading = a.waitForEvent("download");
     await a.getByRole("link", { name: "Export after-action summary" }).click();
     const file = await downloading;

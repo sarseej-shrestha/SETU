@@ -311,12 +311,36 @@ export default function Compare({
         Refresh operational state
       </button>
       <p role="status">{msg}</p>
+      <p role="status">
+        {query.isFetching
+          ? "Refreshing operational state…"
+          : "Showing server-confirmed revision " +
+            d.revision +
+            ". Refresh after a teammate acts."}
+      </p>
       <nav aria-label="Incident sections">
         <a href="#incident-evidence">Evidence</a> ·{" "}
         <a href="#incident-planning">Response planning</a> ·{" "}
         <a href="#incident-field">Field execution</a> ·{" "}
         <a href="#recovery">Recovery</a>
       </nav>
+      <p>
+        {!coordinator
+          ? "Open Field execution to submit an observation or check your assignment."
+          : d.reports.some((r) => r.review === "pending")
+            ? "Next: review pending evidence and record your rationale."
+            : ["queued", "leased"].includes(d.job?.status ?? "")
+              ? "Planning is underway. Wait for a stored result before approving."
+              : d.assignments.some(
+                    (a) => !["completed", "cancelled"].includes(a.state),
+                  )
+                ? "Next: check committed crews, inspection outcomes and field acknowledgments."
+                : d.assignments.length
+                  ? "Next: reconcile remaining needs and open Recovery for follow-up."
+                  : run && run.revision === d.revision
+                    ? "Next: compare ranked policies and approve only if the assumptions hold."
+                    : "Next: check regional inputs and resource availability before requesting ranked policies."}
+      </p>
       <h3 id="incident-evidence">Evidence timeline</h3>
       <IncidentMap
         db={db}
@@ -656,6 +680,10 @@ export default function Compare({
           {run.result.exercise_comparison && (
             <RegionalComparison result={run.result.exercise_comparison} />
           )}
+          <p>
+            Unmet people-hours measure how many people lack modeled water
+            service and for how long. Read each outcome before committing crews.
+          </p>
           {run.result.alternatives.map((p, i) => (
             <article key={p.policy_hash}>
               <h4>Policy {i + 1}</h4>
@@ -704,12 +732,30 @@ export default function Compare({
           ))}
         </>
       )}
-      {d.stock.map((l) => (
-        <p key={l.lot}>
-          Physical stock {l.physical_ml} mL · reserved {l.reserved_ml} mL ·
-          available {l.physical_ml - l.reserved_ml} mL
+      <section aria-label="Resource commitments">
+        <h3>Resource commitments</h3>
+        <p>
+          {
+            new Set(
+              d.assignments
+                .filter((a) => !["completed", "cancelled"].includes(a.state))
+                .map((a) => a.resource_id),
+            ).size
+          }{" "}
+          crews committed. Reassess before planning again to check remaining
+          crews and stock.
         </p>
-      ))}
+        <p>
+          Physical stock includes reserved water. Completion deducts actual
+          consumption and releases the unused reservation.
+        </p>
+        {d.stock.map((l) => (
+          <p key={l.lot}>
+            Physical stock {l.physical_ml} mL · reserved {l.reserved_ml} mL ·
+            available {l.physical_ml - l.reserved_ml} mL
+          </p>
+        ))}
+      </section>
       {coordinator &&
         d.assignments.slice(0, 1).map(
           (a) =>
@@ -749,6 +795,22 @@ export default function Compare({
         db={db}
         scope={scope}
         coordinator={coordinator}
+        closureBlockers={[
+          ...(d.assignments.some(
+            (a) => !["completed", "cancelled"].includes(a.state),
+          )
+            ? ["finish or cancel assignments"]
+            : []),
+          ...(d.reports.some((r) => r.review === "pending")
+            ? ["review pending reports"]
+            : []),
+          ...(["queued", "leased"].includes(d.job?.status ?? "")
+            ? ["wait for planning"]
+            : []),
+          ...(d.stock.some((l) => l.reserved_ml > 0)
+            ? ["reconcile reserved water"]
+            : []),
+        ]}
         revision={d.revision}
       />
       <Handover

@@ -231,6 +231,7 @@ function IncidentList({
               db={db}
               scope={scope}
               coordinator={false}
+              closureBlockers={[]}
               revision={chosen.revision}
             />
           ) : (

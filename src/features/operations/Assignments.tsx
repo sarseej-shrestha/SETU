@@ -109,6 +109,11 @@ export default function Assignments({
   return (
     <section>
       <h3>Assignments</h3>
+      <p>
+        {coordinator
+          ? "Choose field personnel on the reserved assignment, then delegate. Refresh assignments to see the field operator’s acknowledgment."
+          : "Refresh assignments after delegation. Acknowledge your assignment, then start it. Report a blocker if work stops. Record completion with actual water used."}
+      </p>
       <button
         onClick={() => {
           setRefresh((n) => n + 1);
@@ -117,7 +122,7 @@ export default function Assignments({
       >
         Refresh assignments
       </button>
-      <p>{message}</p>
+      <p role="status">{message}</p>
       {items.map((a) => (
         <article key={a.id}>
           <strong>
@@ -245,6 +250,7 @@ export default function Assignments({
                               kind,
                               note: notes[a.id],
                             });
+                            setNotes((current) => ({ ...current, [a.id]: "" }));
                             onQueued();
                           } finally {
                             setSaving(false);
