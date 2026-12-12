@@ -45,3 +45,17 @@ If the planner is still waking, narrate the actual job state. Refresh and retry 
 Use the [recording sheet](../../evaluation/study/results-template.csv) with evidence type **founder rehearsal**. Record each person's role, variant and short incident IDs in an accompanying dated note. Time first spoken word to visible export, plus planner request to stored ranking and delegation to acknowledgment. Record every hint, wrong click, duplicate, unexpected wait, unreadable phone control or state that looked successful before server confirmation. For each issue note role, action, expected/observed result and revision. Omit account identifiers.
 
 Fail the rehearsal if the wrong incident or crew is selected, a report lacks its receipt, the stored objective differs, stock does not reconcile, closure bypasses unresolved work, the export is missing or five minutes expires. Refresh the affected view, compare incident IDs and server revision, and record the failure. Rehearse again on fresh incidents. Founder runs cannot fill practitioner rows.
+
+## Prepared tabs and backup
+
+The staging check prepared these three separate exercise records. Sign in first. Check the short ID and state before presenting. If someone has advanced an exercise, prepare a fresh one using the instructions above.
+
+- [Response exercise · 9168140c](https://setu-development.onrender.com/operations?incident=9168140c-7ec8-436c-9168-31f7464fc23b) starts with two pending observations.
+- [Recovery checkpoint · 4fd9bba4](https://setu-development.onrender.com/operations?incident=4fd9bba4-1d2a-4d22-afa4-161c65bf2624) starts with one urgent open recovery task and zero pending evidence reviews.
+- [Closed export · e04d4400](https://setu-development.onrender.com/operations?incident=e04d4400-c316-4075-a97a-3ab2590eb2e0) contains the verified revision 23 export for the shortened talk.
+
+An operator with the staging verification environment can prepare replacements with `SETU_PRESENTATION_CHECKPOINT=response node deploy/staging/pilot.mjs` and `SETU_PRESENTATION_CHECKPOINT=recovery node deploy/staging/pilot.mjs`. Each creates a separate incident. Preserve the returned IDs. Warm on a third, disposable A within five minutes of taking the stage.
+
+The laptop backup is `../demo-evidence/SETU-Dec15-captioned.mp4` relative to the repository. It shows captioned excerpts of one signed-in automated public-origin run. The earlier `SETU-exercise.mp4` remains available. To record again, set `SETU_PRESENTATION_CLIPS` to a new private local directory, leave the checkpoint variable unset, and run `node deploy/staging/pilot.mjs` with the approved staging test environment. Run `python3 deploy/staging/caption-presentation.py CLIP_DIRECTORY NEW_OUTPUT.mp4`. Inspect clips and captions before sharing. The [release receipt](../../evaluation/evidence/pilot-lifecycle/presentation-hosted.json) identifies the tested services and recording checksum.
+
+To roll back this frontend-only release, use Render’s existing SETU static site, manually deploy commit `3461588cee3f124a1c6a9bfe530e28a3b3a431e4`, and check its revision before repeating the isolated lifecycle and offline checks. The planner already runs that commit. This presentation update required no database migration.

@@ -25,3 +25,9 @@ The starting release is 4edeebf. Render reported the public frontend at 747c7e6 
 | Externally blocked | Recruit two independent practitioners and authorize their participation. Obtain district coordinator sign-off on source coverage, road access, water units, stock, staffing and a recovery/support owner before live dispatch. |
 
 Reproducing the fixed synthetic confirmation set yielded identical per-trajectory losses and aggregate totals. V1 lost 27.556 modeled people-hours versus 26.716 for the selected adaptive baseline. Leximax lost 26.328. Both median paired changes were zero. The 15% target remains unmet. No evaluation cases or objective definitions changed.
+
+## December 15 presentation candidate
+
+Frontend `16d6c6b` and planner `3461588` passed the public-origin rehearsal with the Mac worker stopped. Recovery now reads tasks and revision in one database request. Commands wait for refreshed state; the closed incident opens its frozen export. Earlier checks also needed to wait for the server's response before requesting the download. The final local and hosted runs each reached revision 23 with zero stale retries. The public run verified a phone-width field profile, a desktop commander, two single-attempt hosted solves, 2,000 mL actual consumption, no remaining reservations and denial of premature and unauthorized closure. A separate offline run synchronized one report and rejected the stale policy twice. The release receipt distinguishes tested code, checkpoints and recording. [Presentation evidence](../../../evaluation/evidence/pilot-lifecycle/presentation-hosted.json) · [Founder handoff](../../../deploy/staging/PRESENTATION.md)
+
+The new five-minute and ninety-second scripts are speaking budgets. Founder delivery time and independent practitioner timing remain unmeasured.

@@ -13,7 +13,10 @@ export async function verifyPilot({
   commander,
   field,
   onQueued,
+  checkpoint,
 }) {
+  if (checkpoint && !["response", "recovery"].includes(checkpoint))
+    throw Error("Choose response or recovery");
   const options = { auth: { persistSession: false, autoRefreshToken: false } };
   async function client(account) {
     const c = createClient(api, key, options);
@@ -60,12 +63,21 @@ export async function verifyPilot({
     const dir = process.env.SETU_PRESENTATION_CLIPS;
     if (!dir) return perform?.();
     const element = page.locator(selector).first();
-    await element.scrollIntoViewIfNeeded();
+    await element.evaluate((el) =>
+      el.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
     const style = await page.addStyleTag({
       content: `body * {visibility:hidden!important} ${selector}, ${selector} * {visibility:visible!important} select, input, option, #recovery article p:first-of-type {visibility:hidden!important}`,
     });
     try {
-      await page.screencast.start({ path: dir + "/" + name + ".webm" });
+      await element.screenshot({
+        path: dir + "/" + name + ".png",
+        animations: "disabled",
+      });
+      await page.screencast.start({
+        path: dir + "/" + name + ".webm",
+        size: page.viewportSize(),
+      });
       try {
         await page.waitForTimeout(1800);
         await perform?.();
@@ -188,6 +200,13 @@ export async function verifyPilot({
         .error.message,
       /payload_mismatch/,
     );
+    if (checkpoint === "response") {
+      assert.equal(
+        (await state()).reports.filter((r) => r.review === "pending").length,
+        2,
+      );
+      return { incident, checkpoint };
+    }
     async function review() {
       for (const r of (await state()).reports.filter(
         (v) => v.review === "pending",
@@ -210,7 +229,7 @@ export async function verifyPilot({
     }
     await review();
     await refresh(a);
-    await clip(a, "li[id^=evidence-]", "01-evidence");
+    await clip(a, "ul:has(>li[id^=evidence-])", "01-evidence");
     await a
       .getByText("Reassess Robert exercise conditions", { exact: true })
       .click();
@@ -348,6 +367,7 @@ export async function verifyPilot({
       true,
     );
     await a.getByText("Close incident", { exact: true }).click();
+    if (checkpoint === "recovery") return { incident, checkpoint };
     const close = {
       incident,
       operation: "close",
@@ -446,6 +466,7 @@ if (
   try {
     const receipt = await verifyPilot({
       browser,
+      checkpoint: env.SETU_PRESENTATION_CHECKPOINT,
       origin,
       api: env.VITE_SUPABASE_URL,
       key: env.VITE_SUPABASE_PUBLISHABLE_KEY,

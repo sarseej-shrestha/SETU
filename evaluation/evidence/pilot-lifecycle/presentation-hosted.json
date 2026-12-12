@@ -1,0 +1,178 @@
+{
+  "verified_utc": "2026-12-12T04:44:28.140526+00:00",
+  "origin": "https://setu-development.onrender.com/operations",
+  "services": {
+    "web": {
+      "service": "srv-dcah3e5g1s2s73b3la6g",
+      "deployment": "dep-dced13t9el5s73aar5fg",
+      "status": "live",
+      "commit": "16d6c6b13d76b93794662cb1192bf3f78065dff8",
+      "finished_at": "2026-12-12T04:42:18.374766Z"
+    },
+    "planner": {
+      "service": "srv-dcb2gogjo6nc73d66s00",
+      "deployment": "dep-dce1j7nlot8c73a2jmd0",
+      "status": "live",
+      "commit": "3461588cee3f124a1c6a9bfe530e28a3b3a431e4",
+      "finished_at": "2026-12-11T15:42:19.843834Z"
+    }
+  },
+  "base_usd_per_month": 0,
+  "schema_versions": [
+    "202611290001",
+    "202611290002",
+    "202611290003",
+    "202611290004",
+    "202611290005",
+    "202611290006",
+    "202611290007",
+    "202611290008",
+    "202611290009",
+    "202611290010",
+    "202611290011",
+    "202611290012",
+    "202611290013",
+    "202611290014",
+    "202611290015",
+    "202611300001",
+    "202611300002",
+    "202611300003",
+    "202611300004",
+    "202611300005",
+    "202612010001",
+    "202612060001",
+    "202612070001",
+    "202612070002",
+    "202612070003",
+    "202612070004"
+  ],
+  "lifecycle": {
+    "incident": "e04d4400-c316-4075-a97a-3ab2590eb2e0",
+    "revision": 23,
+    "stale_refreshes": 0,
+    "objective": "water.leximax.v2",
+    "reports": 4,
+    "consumed_ml": 2000,
+    "physical_ml": 8000,
+    "available_crews_on_replan": 1,
+    "after_action_schema": "setu.after-action.v1"
+  },
+  "audit_events": [
+    "created",
+    "exercise_prepared",
+    "field_report_received",
+    "field_report_received",
+    "evidence_reviewed",
+    "evidence_reviewed",
+    "exercise_reassessed",
+    "policy_approved",
+    "inspection_observed",
+    "assignment_delegated",
+    "assignment_acknowledged",
+    "assignment_underway",
+    "field_report_received",
+    "field_report_received",
+    "assignment_completed",
+    "evidence_reviewed",
+    "evidence_reviewed",
+    "exercise_reassessed",
+    "assignment_cancelled",
+    "recovery_assess",
+    "recovery_start",
+    "recovery_resolve",
+    "recovery_close"
+  ],
+  "jobs": [
+    {
+      "id": "7f71b86e-a480-4d41-92fd-b16f327ecfcb",
+      "status": "complete",
+      "owner": "setu_demo_host_solver",
+      "attempts": 1,
+      "objective": "water.leximax.v2",
+      "run_id": "9f2237f8-80fb-4875-b7a4-12dc09ee8338"
+    },
+    {
+      "id": "cf11a42a-c557-49d2-b3a0-f535a116740d",
+      "status": "complete",
+      "owner": "setu_demo_host_solver",
+      "attempts": 1,
+      "objective": "water.v1",
+      "run_id": "b6a1aef8-6f44-488c-adcd-53b6f7a71b65"
+    }
+  ],
+  "active_reservations_at_closure": 0,
+  "offline_and_stale": {
+    "incident": "84cfd5a4-6a85-40ee-b9d9-ab6b9063f50a",
+    "job": "cc26b72b-0d73-415d-a3c7-9609723bfc68",
+    "report": "aeb9d623-0c78-4bbe-9758-f18fca3c08dc",
+    "offline_reload": true,
+    "reauthenticated": true,
+    "server_reports": 1,
+    "old_policy_rejected_at_revisions": [
+      2,
+      3
+    ],
+    "assignments": 0
+  },
+  "authorization_checks": [
+    "Field personnel lookup denied for field user",
+    "Random organization lookup denied for field user",
+    "Field closure denied",
+    "Outstanding task prevented closure",
+    "Closed incident denied subsequent field write"
+  ],
+  "backup": {
+    "sha256": "cb54ba63aa10ba694271c8c3cdca55f72517991d1ba2e539b4fa5e3108ecdbc7",
+    "archive_table_data_entries": 67,
+    "restore_exercised_on": "Separate local exercise archive; see independent-restore.json"
+  },
+  "scope": "Automated two-account exercise. No practitioners participated. Public URL and hosted database needed. Earlier latency measurements were not repeated.",
+  "verification_notes": [
+    "Recovery task and incident revision loaded together. Premature closure button disabled with an unresolved task; server denied a direct attempt. Browser checked the resolved outcome, downloaded the closed incident export and parsed it.",
+    "Commander desktop and 390 by 844 field context; horizontal overflow check on both profiles. No local worker process during hosted verification."
+  ],
+  "presentation_checkpoints": {
+    "response": {
+      "incident": "9168140c-7ec8-436c-9168-31f7464fc23b",
+      "revision": 4,
+      "pending_evidence": 2,
+      "open_tasks": 0
+    },
+    "recovery": {
+      "incident": "4fd9bba4-1d2a-4d22-afa4-161c65bf2624",
+      "revision": 20,
+      "pending_evidence": 0,
+      "open_tasks": 1
+    }
+  },
+  "backup_recording": {
+    "file": "SETU-Dec15-captioned.mp4",
+    "sha256": "ab81e5a47864a7afde1ac03e47ca406b6a9a5c1f8032d9ccaf8957ecaa49249c",
+    "kind": "Captioned excerpts and detail frames from the single automated hosted lifecycle above",
+    "duration_s": 39.96,
+    "width": 1280,
+    "height": 720
+  },
+  "local_checks": {
+    "frontend": "16d6c6b13d76b93794662cb1192bf3f78065dff8",
+    "unit_tests": 53,
+    "local_lifecycle": {
+      "incident": "ede37fda-a6af-4cfe-90a4-74863537483a",
+      "revision": 23,
+      "stale_refreshes": 0,
+      "objective": "water.leximax.v2",
+      "reports": 4,
+      "consumed_ml": 2000,
+      "physical_ml": 8000,
+      "available_crews_on_replan": 1,
+      "after_action_schema": "setu.after-action.v1"
+    },
+    "other_passed": [
+      "TypeScript",
+      "production build",
+      "format check",
+      "vault validator",
+      "two-account tenant-workflow --pilot --regional --alternative --staging-smoke --upgrade"
+    ]
+  }
+}
