@@ -1,0 +1,127 @@
+{
+  "verified_at": "2026-12-13T02:58:31.299168+00:00",
+  "origin": "https://setu-development.onrender.com/operations",
+  "frontend": {
+    "id": "dep-dcf0ir29lscs73fbi4gg",
+    "status": "live",
+    "commit": "bfd5d3f59892a30424ddbbb55acb16dcef44cecf",
+    "finishedAt": "2026-12-13T02:57:11.435383Z"
+  },
+  "planner": {
+    "id": "dep-dcf0i140916s739fh8jg",
+    "status": "live",
+    "commit": "1de0a88aff527de3caa636e2ae5d039662e8a780",
+    "finishedAt": "2026-12-13T02:55:56.4031Z"
+  },
+  "engine_revision": "d32d9f35325ae93042f97d44f94843bb8db71601a51903b46d25c54114552ef7",
+  "previous_engine_revision": "312954c432fc96c30fa21c94f83444a8a09358ad109153bb97811d314619c011",
+  "migration": "202612120001",
+  "prechange_backup_sha256": "b8fabceefa38e7d941ed5eae063d561fa149fd3f25afd8970e10c5164ac2a731",
+  "mac_worker_running_at_hosted_start": false,
+  "local": {
+    "corridor": {
+      "incident": "a1faae31-2612-484d-9bf9-365d0121802c",
+      "revision": 9,
+      "geography": "Melamchi mobile water exercise",
+      "stock_ml": 8500,
+      "reserved_ml": 0,
+      "reported_ml": 1500,
+      "objective": "water.leximax.v2",
+      "approved_pack_ml": 5000,
+      "worksheet": "setu.resource-worksheet.v1"
+    },
+    "pilot": {
+      "incident": "96bd3e4c-d8da-45a2-9110-4f12bf2babae",
+      "revision": 23,
+      "stale_refreshes": 0,
+      "objective": "water.leximax.v2",
+      "reports": 4,
+      "consumed_ml": 2000,
+      "physical_ml": 8000,
+      "available_crews_on_replan": 1,
+      "after_action_schema": "setu.after-action.v1"
+    }
+  },
+  "hosted": {
+    "corridor": {
+      "incident": "30ab6354-31b7-47f1-925c-ce6f964ef42d",
+      "revision": 9,
+      "geography": "Melamchi mobile water exercise",
+      "stock_ml": 8500,
+      "reserved_ml": 0,
+      "reported_ml": 1500,
+      "objective": "water.leximax.v2",
+      "approved_pack_ml": 5000,
+      "worksheet": "setu.resource-worksheet.v1",
+      "hosted_jobs": [
+        {
+          "id": "cf43db10-ec78-4b23-bd97-e5c3a88aa74b",
+          "status": "complete",
+          "attempts": 1,
+          "owner": "setu_demo_host_solver"
+        },
+        {
+          "id": "8864e449-ce5c-49f1-9402-eb09962d385f",
+          "status": "complete",
+          "attempts": 1,
+          "owner": "setu_demo_host_solver"
+        }
+      ]
+    },
+    "pilot": {
+      "incident": "1cc2946f-5e38-457c-986e-1dc55f81dcf4",
+      "revision": 23,
+      "stale_refreshes": 0,
+      "objective": "water.leximax.v2",
+      "reports": 4,
+      "consumed_ml": 2000,
+      "physical_ml": 8000,
+      "available_crews_on_replan": 1,
+      "after_action_schema": "setu.after-action.v1",
+      "hosted_jobs": [
+        {
+          "id": "0cb45a7b-59e9-4dff-b1dd-59a87fa4386f",
+          "status": "complete",
+          "attempts": 1,
+          "owner": "setu_demo_host_solver"
+        },
+        {
+          "id": "02e108b9-0f0f-48bb-92db-ee56a57fcc30",
+          "status": "complete",
+          "attempts": 1,
+          "owner": "setu_demo_host_solver"
+        }
+      ]
+    },
+    "pilot-offline": {
+      "incident": "ebc1f314-ac9d-4ec6-a697-df0ba94e1f43",
+      "job": "ad21f075-59fe-452d-8f54-25e39851274b",
+      "report": "44e23c05-daef-4d81-bab7-259b6f34a97e",
+      "offline_reload": true,
+      "reauthenticated": true,
+      "server_reports": 1,
+      "old_policy_rejected_at_revisions": [
+        2,
+        3
+      ],
+      "assignments": 0,
+      "hosted_jobs": [
+        {
+          "id": "ad21f075-59fe-452d-8f54-25e39851274b",
+          "status": "complete",
+          "attempts": 1,
+          "owner": "setu_demo_host_solver"
+        }
+      ]
+    }
+  },
+  "local_checks": [
+    "47 pytest evaluation tests",
+    "53 Vitest tests",
+    "TypeScript production build, format check, Ruff, mypy and vault validator",
+    "production offline upgrade and tenant integration",
+    "local rollback-only rejection of expired corridor and correct pin of prior Robert input",
+    "AMD64 artifact, Compose/Caddy preflight and local IPv4 pooler session/lease checks"
+  ],
+  "evidence_scope": "Automated isolated exercises. No practitioner, founder rehearsal, invoice or field measurement."
+}
