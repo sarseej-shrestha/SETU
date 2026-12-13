@@ -33,6 +33,7 @@ class Action:
     duration_s: int
     load_ml: int
     cost: int
+    alternate_loads_ml: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,9 @@ def validate_menu(menu: Menu):
     for a in menu.actions:
         if (
             a.kind not in ("respond", "inspect")
+            or len(a.alternate_loads_ml) > 2
+            or len(set(a.alternate_loads_ml)) != len(a.alternate_loads_ml)
+            or any(not 0 < size < a.load_ml for size in a.alternate_loads_ml)
             or a.duration_s <= 0
             or min(a.cost, a.load_ml) < 0
             or (a.kind == "inspect") != (a.load_ml == 0)
@@ -133,9 +137,7 @@ def command_sets(
                 or action.required not in crew.capabilities
             ):
                 continue
-            if action.load_ml > crew.payload_ml or (
-                action.load_ml and node != menu.depot_node
-            ):
+            if action.load_ml and node != menu.depot_node:
                 continue
             start = max(clock_s, available)
             if (
@@ -164,7 +166,7 @@ def command_sets(
                 continue
             finish = (legs[-1].arrive_s if legs else start) + action.duration_s
             if finish <= menu.horizon_s:
-                choices.append(
+                choices.extend(
                     Command(
                         crew.id,
                         action.id,
@@ -172,8 +174,10 @@ def command_sets(
                         finish,
                         action.target_node,
                         legs,
-                        action.load_ml,
+                        load,
                     )
+                    for load in (action.load_ml, *sorted(action.alternate_loads_ml))
+                    if load <= min(crew.payload_ml, menu.stock_ml)
                 )
         options.append(choices)
     for choices in product(*options):

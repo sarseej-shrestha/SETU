@@ -23,7 +23,7 @@ def verify_commands(menu: Menu, world: World, commands, *, epoch_s=0, initial_co
         if cmd.start_s > available[crew.id] and node not in menu.safe_wait:
             raise ValueError("unsafe waiting")
         if (
-            cmd.load_ml != action.load_ml
+            cmd.load_ml not in (action.load_ml, *action.alternate_loads_ml)
             or cmd.load_ml > crew.payload_ml
             or (cmd.load_ml and node != menu.depot_node)
         ):

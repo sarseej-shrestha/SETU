@@ -123,6 +123,7 @@ def _key(commands):
             c.start_s,
             c.finish_s,
             tuple((l.edge, l.depart_s) for l in c.route),
+            c.load_ml,
         )
         for c in commands
     )
