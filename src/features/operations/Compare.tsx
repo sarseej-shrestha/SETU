@@ -1,3 +1,4 @@
+import { PackFit, CorridorPlate, type CorridorSetup } from "./Atlas";
 import CorridorImport from "./CorridorImport";
 import Recovery from "./Recovery";
 import IncidentMap from "./IncidentMap";
@@ -118,6 +119,14 @@ function quantity(value: string, scale = 1) {
   const [a, b = "1"] = String(value).split("/");
   return ((Number(a) / Number(b)) * scale).toFixed(2);
 }
+function departure(policy: Policy) {
+  const inspect = policy.initial.some((c) => c.action === "inspect");
+  if (inspect)
+    return policy.initial.some((c) => c.action !== "inspect")
+      ? "Inspect and act together"
+      : "Inspect before follow-up";
+  return policy.initial.length ? "Act without inspection" : "Wait or continue";
+}
 const commands = (cs: Cmd[]) =>
   cs
     .map(
@@ -184,23 +193,45 @@ export default function Compare({
       scope.user,
       scope.org,
       scope.incident,
-      query.data?.prepared,
+      query.data?.revision,
     ],
     enabled: !!query.data?.prepared,
+    // The component is keyed by incident. Keep its region mounted while fetching a newer revision.
+    placeholderData: (previous) => previous,
     queryFn: async () => {
       const { data, error } = await db
         .from("planning_inputs")
-        .select("region:snapshot->>region_package")
+        .select("region:snapshot->>region_package,setup:snapshot->setup")
         .eq("organization_id", scope.org)
         .eq("incident_id", scope.incident)
         .order("input_revision", { ascending: false })
         .limit(1);
       if (error) throw error;
-      return data?.[0]?.region ?? null;
+      return data?.[0] as
+        { region: string; setup: CorridorSetup | null } | undefined;
+    },
+  });
+  const consumption = useQuery({
+    queryKey: [
+      "consumed-water",
+      scope.org,
+      scope.user,
+      scope.incident,
+      query.data?.revision,
+    ],
+    enabled: !!query.data,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("stock_reservations")
+        .select("lot_id,consumed_ml")
+        .eq("organization_id", scope.org)
+        .eq("incident_id", scope.incident);
+      if (error) throw error;
+      return data;
     },
   });
   const regional =
-    packageQuery.data === "robert.v1" ||
+    packageQuery.data?.region === "robert.v1" ||
     query.data?.input?.district === "robert-exercise.v1";
   const d = query.data;
   const plannerUrl = import.meta.env.VITE_DEMO_PLANNER_URL as
@@ -307,52 +338,85 @@ export default function Compare({
     );
   const input = d.input,
     run = d.run;
+  const hasPending = d.reports.some((r) => r.review === "pending");
+  const hasWork = d.assignments.some(
+    (a) => !["completed", "cancelled"].includes(a.state),
+  );
+  const [nextTarget, nextLabel] = !coordinator
+    ? ["incident-field", "Open field execution"]
+    : hasPending
+      ? ["incident-evidence", "Review evidence"]
+      : ["queued", "leased"].includes(d.job?.status ?? "")
+        ? ["incident-planning", "View solve status"]
+        : hasWork
+          ? ["resource-ledger", "Check commitments"]
+          : d.assignments.length
+            ? ["recovery", "Open recovery"]
+            : run?.revision === d.revision && run.result.alternatives.length
+              ? ["ranked-options", "Compare outcomes"]
+              : ["incident-planning", "Review planning inputs"];
   return (
     <section>
-      <h2>Incident operations</h2>
-      {d.mode === "exercise" && coordinator && (
-        <StudyTask
-          initialVariant={d.title === "Robert handover B" ? "B" : "A"}
-        />
-      )}
-      <p>
-        Revision {d.revision} · {d.timezone} · {d.mode}
-      </p>
-      <button onClick={() => void query.refetch()}>
-        Refresh operational state
-      </button>
-      <p role="status">{msg}</p>
-      <p role="status">
-        {query.isFetching
-          ? "Refreshing operational state…"
-          : "Showing server-confirmed revision " +
-            d.revision +
-            ". Refresh after a teammate acts."}
-      </p>
-      <nav aria-label="Incident sections">
-        <a href="#incident-evidence">Evidence</a> ·{" "}
-        <a href="#incident-planning">Response planning</a> ·{" "}
-        <a href="#incident-field">Field execution</a> ·{" "}
-        <a href="#recovery">Recovery</a>
-      </nav>
-      <p>
+      <div className="revision-strip">
+        {" "}
+        <p>
+          Revision {d.revision} · {d.timezone} · {d.mode}
+        </p>
+        <button onClick={() => void query.refetch()}>
+          Refresh operational state
+        </button>
+        <p role="status">{msg}</p>
+        <p role="status">
+          {query.error
+            ? "Refresh failed · " + query.error.message
+            : !navigator.onLine
+              ? "Offline · last loaded revision " + d.revision
+              : query.isFetching
+                ? "Refreshing operational state…"
+                : "Showing server-confirmed revision " +
+                  d.revision +
+                  ". Refresh after a teammate acts."}
+        </p>
+      </div>
+      <p className="next-action">
+        <strong>Next action</strong>{" "}
         {!coordinator
           ? "Open Field execution to submit an observation or check your assignment."
           : d.reports.some((r) => r.review === "pending")
-            ? "Next: review pending evidence and record your rationale."
+            ? "review pending evidence and record your rationale."
             : ["queued", "leased"].includes(d.job?.status ?? "")
               ? "Planning is underway. Wait for a stored result before approving."
               : d.assignments.some(
                     (a) => !["completed", "cancelled"].includes(a.state),
                   )
-                ? "Next: check committed crews, inspection outcomes and field acknowledgments."
+                ? "check committed crews, inspection outcomes and field acknowledgments."
                 : d.assignments.length
-                  ? "Next: reconcile remaining needs and open Recovery for follow-up."
+                  ? "reconcile remaining needs and open Recovery for follow-up."
                   : run && run.revision === d.revision
-                    ? "Next: compare ranked policies and approve only if the assumptions hold."
-                    : "Next: check regional inputs and resource availability before requesting ranked policies."}
+                    ? "compare ranked policies and approve only if the assumptions hold."
+                    : "check regional inputs and resource availability before requesting ranked policies."}
+        <a href={"#" + nextTarget}>{nextLabel} →</a>
       </p>
-      <h3 id="incident-evidence">Evidence timeline</h3>
+      <h2 id="incident-evidence">Situation</h2>
+      <h3>Evidence timeline</h3>
+      {packageQuery.data?.region === "corridor.v1" &&
+        packageQuery.data.setup && (
+          <>
+            <CorridorPlate setup={packageQuery.data.setup} />
+            <p className="map-source">
+              <strong>
+                Geography · {packageQuery.data.setup.sources.geography.status}
+              </strong>{" "}
+              {packageQuery.data.setup.sources.geography.basis}
+            </p>
+            <p>
+              <strong>
+                Travel · {packageQuery.data.setup.sources.travel.status}
+              </strong>{" "}
+              {packageQuery.data.setup.sources.travel.basis}
+            </p>
+          </>
+        )}
       <IncidentMap
         db={db}
         scope={scope}
@@ -429,7 +493,7 @@ export default function Compare({
           }
         />
       )}
-      {packageQuery.data === "corridor.v1" &&
+      {packageQuery.data?.region === "corridor.v1" &&
         coordinator &&
         !d.assignments.length && (
           <CorridorImport
@@ -439,7 +503,10 @@ export default function Compare({
             onSaved={() => void query.refetch()}
           />
         )}
-      <h3 id="incident-planning">Compare policies</h3>
+      <h2 id="incident-planning">Compare policies</h2>
+      {run?.result.alternatives.length ? (
+        <a href="#ranked-options">View stored policy outcomes →</a>
+      ) : null}
       {input?.services.map((site) => (
         <p key={site.origin}>
           {site.people} people at the {site.origin} point. At the exercise rate
@@ -533,20 +600,24 @@ export default function Compare({
           time remain unmeasured.
         </p>
       </details>
-      <p>
-        Both objectives reject infeasible commands and prefer policies that meet
-        the deadline coverage floor in every modeled world and compatible
-        observation. If none meet it, they first maximize minimum deadline
-        coverage. They then minimize the largest unmet people-hours.
-      </p>
-      <p>
-        Water v1 breaks that loss tie with lower worst-case operating cost.
-        Water leximax v2 first compares each remaining world’s worst compatible
-        loss, largest first, then worst-case operating cost. Either can use
-        stable command ordering to break an exact tie. Leximax can therefore pay
-        for inspection to help one world even when the worst world cannot
-        benefit. Neither objective assumes scenario probabilities.
-      </p>
+      <details>
+        <summary>How the objectives rank policies</summary>
+        <p>
+          Both objectives reject infeasible commands and prefer policies that
+          meet the deadline coverage floor in every modeled world and compatible
+          observation. If none meet it, they first maximize minimum deadline
+          coverage. They then minimize the largest unmet people-hours.
+        </p>
+        <p>
+          Water v1 breaks that loss tie with lower worst-case operating cost.
+          Water leximax v2 first compares each remaining world’s worst
+          compatible loss, largest first, then worst-case operating cost. Either
+          can use stable command ordering to break an exact tie. Leximax can
+          therefore pay for inspection to help one world even when the worst
+          world cannot benefit. Neither objective assumes scenario
+          probabilities.
+        </p>
+      </details>
       {coordinator && (
         <label>
           Approval objective
@@ -555,12 +626,11 @@ export default function Compare({
             onChange={(e) => setObjective(e.target.value)}
           >
             <option value="water.v1">
-              Protect worst-case service, then conserve cost (water.v1)
+              Protect worst-case service, then conserve cost
             </option>
             {d.mode === "exercise" && (
               <option value="water.leximax.v2">
                 Protect worst-case service, then improve other outcomes
-                (water.leximax.v2)
               </option>
             )}
           </select>
@@ -596,7 +666,14 @@ export default function Compare({
         </>
       ) : (
         <>
-          <p>{input.assumptions.join(" ")}</p>
+          <details>
+            <summary>Review input sources and assumptions</summary>
+            <ul>
+              {input.assumptions.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          </details>
           <p>
             Uncertain edges:{" "}
             {input.access_groups.map((g) => g.join(", ")).join(" / ") || "none"}
@@ -701,7 +778,13 @@ export default function Compare({
       )}
       {run && (
         <>
-          <p>
+          <p
+            className={
+              run.revision !== d.revision || run.job_id !== d.job?.id
+                ? "attention"
+                : undefined
+            }
+          >
             {run.result.status} · {run.result.evaluated} policies evaluated ·
             input revision {run.revision}
             {run.revision !== d.revision || run.job_id !== d.job?.id
@@ -717,73 +800,93 @@ export default function Compare({
             <p>Request a solve for the selected objective before approving.</p>
           )}
           <p>{run.result.reason}</p>
-          {run.result.exercise_comparison && (
-            <RegionalComparison result={run.result.exercise_comparison} />
-          )}
           <p>
             Unmet people-hours measure how many people lack modeled water
             service and for how long. Read each outcome before committing crews.
           </p>
           {run.result.alternatives.length > 0 && (
-            <details open>
+            <details open id="ranked-options" className="decision-spread">
               <summary>What does inspecting change?</summary>
               <p>
                 These are feasible alternatives on the stored inputs. Inspection
                 occupies the named crew until its result arrives. Compare
-                remaining service and cost under the same world.
+                service and cost under the same road conditions. The first
+                ranked policy for each available departure choice appears below.
               </p>
-              {run.result.alternatives
-                .filter(
-                  (p, i, all) =>
-                    all.findIndex(
-                      (other) =>
-                        other.initial.some((c) => c.action === "inspect") ===
-                        p.initial.some((c) => c.action === "inspect"),
-                    ) === i,
-                )
-                .map((p) => {
-                  const inspection = p.initial.find(
-                    (c) => c.action === "inspect",
-                  );
-                  return (
-                    <section key={p.policy_hash}>
-                      <h4>
-                        {inspection
-                          ? "Send an observer"
-                          : p.initial.length ||
-                              p.branches.some(([, cmds]) => cmds.length > 0)
-                            ? "Act without inspection"
-                            : "Wait or continue existing work"}
-                      </h4>
-                      <p>
-                        {inspection
-                          ? inspection.crew +
-                            " spends " +
-                            (inspection.finish_s - inspection.start_s) +
-                            " seconds travelling and observing; result at second " +
-                            inspection.finish_s +
-                            "."
-                          : "No crew time spent inspecting."}{" "}
-                        Initial commands: {commands(p.initial)}
-                      </p>
-                      {p.metrics.map(([world, outcome, m]) => (
-                        <p key={world + outcome}>
-                          {world} · {outcome}:{" "}
-                          {commands(
-                            p.branches.find(([o]) => o === outcome)?.[1] ?? [],
-                          )}
-                          . {quantity(m.loss_people_hours)} unmet people-hours;{" "}
-                          {quantity(m.coverage, 100)}% deadline coverage; cost{" "}
-                          {m.cost} exercise units.
+              <div className="policy-grid">
+                {" "}
+                {run.result.alternatives
+                  .filter(
+                    (p, i, all) =>
+                      all.findIndex(
+                        (other) => departure(other) === departure(p),
+                      ) === i,
+                  )
+                  .map((p) => {
+                    const scout = p.initial.find((c) => c.action === "inspect");
+                    return (
+                      <section className="policy-option" key={p.policy_hash}>
+                        <div className="atlas-label">
+                          Rank {run.result.alternatives.indexOf(p) + 1} ·{" "}
+                          {run.result.decision?.objective_version ===
+                          "water.leximax.v2"
+                            ? "Service across scenarios"
+                            : "Worst-case service, then cost"}
+                        </div>
+                        <h4>{departure(p)}</h4>
+                        <p>{commands(p.initial)}</p>
+                        <p>
+                          {scout
+                            ? `Observation at second ${scout.finish_s}; ${scout.finish_s - scout.start_s} crew-seconds committed to travel and inspection.`
+                            : "No crew time spent inspecting."}
                         </p>
-                      ))}
-                    </section>
-                  );
-                })}
+                        <table>
+                          <caption>Modeled outcomes</caption>
+                          <thead>
+                            <tr>
+                              <th>Road / report</th>
+                              <th>Unmet people-hours</th>
+                              <th>Deadline coverage</th>
+                              <th>Cost units</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {p.metrics.map(([w, o, m]) => (
+                              <tr key={w + o}>
+                                <th>
+                                  {w}
+                                  <small>{o}</small>
+                                </th>
+                                <td>{quantity(m.loss_people_hours)}</td>
+                                <td>{quantity(m.coverage, 100)}%</td>
+                                <td>{m.cost}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        <dl>
+                          {p.branches.map(([o, cs]) => (
+                            <div key={o}>
+                              <dt>{o}</dt>
+                              <dd>{commands(cs)}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <a href={"#policy-" + p.policy_hash}>
+                          Review policy {run.result.alternatives.indexOf(p) + 1}{" "}
+                          →
+                        </a>
+                      </section>
+                    );
+                  })}
+              </div>
             </details>
           )}
+          {run.result.exercise_comparison && (
+            <RegionalComparison result={run.result.exercise_comparison} />
+          )}
           {run.result.alternatives.map((p, i) => (
-            <article key={p.policy_hash}>
+            <article key={p.policy_hash} id={"policy-" + p.policy_hash}>
               <h4>Policy {i + 1}</h4>
               <p>Initial commands: {commands(p.initial)}</p>
               <ul>
@@ -830,8 +933,12 @@ export default function Compare({
           ))}
         </>
       )}
-      <section aria-label="Resource commitments">
-        <h3>Resource commitments</h3>
+      <section aria-label="Resource commitments" id="resource-ledger">
+        <h2>Resource ledger</h2>
+        {packageQuery.data?.region === "corridor.v1" &&
+          packageQuery.data.setup && (
+            <PackFit setup={packageQuery.data.setup} />
+          )}
         <p>
           {
             new Set(
@@ -847,11 +954,52 @@ export default function Compare({
           Physical stock includes reserved water. Completion deducts actual
           consumption and releases the unused reservation.
         </p>
+        {input && (
+          <ul className="crew-list">
+            {input.crews.map((c) => (
+              <li key={c.id}>
+                <b>{c.id}</b> ·{" "}
+                {d.assignments.some(
+                  (a) =>
+                    a.commands.crew === c.id &&
+                    !["completed", "cancelled"].includes(a.state),
+                )
+                  ? "Committed"
+                  : `Available from second ${c.available_s} in the solve input`}
+              </li>
+            ))}
+          </ul>
+        )}
         {d.stock.map((l) => (
-          <p key={l.lot}>
-            Physical stock {l.physical_ml} mL · reserved {l.reserved_ml} mL ·
-            available {l.physical_ml - l.reserved_ml} mL
-          </p>
+          <div className="ledger" key={l.lot}>
+            <div className="atlas-label">Water lot · {l.lot.slice(0, 8)}</div>
+            <dl>
+              {[
+                ["Physically on hand", l.physical_ml],
+                ["Reserved", l.reserved_ml],
+                ["Available to assign", l.physical_ml - l.reserved_ml],
+                [
+                  "Consumed",
+                  consumption.data
+                    ?.filter((r) => r.lot_id === l.lot)
+                    .reduce((n, r) => n + Number(r.consumed_ml), 0),
+                ],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    {typeof value === "number" ? (
+                      <>
+                        {value.toLocaleString("en-US")} <small>mL</small>
+                      </>
+                    ) : (
+                      "Unavailable"
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         ))}
       </section>
       {coordinator &&
@@ -911,6 +1059,11 @@ export default function Compare({
         ]}
         revision={d.revision}
       />
+      {d.mode === "exercise" && coordinator && (
+        <StudyTask
+          initialVariant={d.title === "Robert handover B" ? "B" : "A"}
+        />
+      )}
       <Handover
         key={scope.incident}
         db={db}

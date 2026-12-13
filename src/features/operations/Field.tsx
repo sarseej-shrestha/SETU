@@ -229,7 +229,11 @@ export default function Field({
             {String(
               i.payload.description ?? i.payload.note ?? i.payload.target,
             )}{" "}
-            · <strong>{i.state}</strong> · {i.detail}
+            ·{" "}
+            <strong className="queue-state" data-state={i.state}>
+              {i.state}
+            </strong>{" "}
+            · {i.detail}
           </li>
         ))}
       </ul>

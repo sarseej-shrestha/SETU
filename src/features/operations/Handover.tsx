@@ -40,8 +40,8 @@ export default function Handover({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
-    <section>
-      <h3>Handover</h3>
+    <section id="handover">
+      <h2>Handover</h2>
       <button
         disabled={busy}
         onClick={async () => {

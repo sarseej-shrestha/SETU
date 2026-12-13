@@ -104,7 +104,12 @@ export default function Recovery({
   const closed = q.data?.after_action;
   return (
     <section id="recovery">
-      <h3>Recovery and after-action review</h3>
+      <h2>Recovery and after-action review</h2>
+      {coordinator && !closed && blockers.length > 0 && (
+        <p className="attention">
+          <strong>Closure pending</strong> · {blockers.join(", ")}.
+        </p>
+      )}
       {!q.data && <p>{q.error?.message ?? "Loading recovery state…"}</p>}
       {q.data && (
         <>

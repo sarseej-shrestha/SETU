@@ -1,3 +1,4 @@
+import { RoutePlate, type AtlasPoint } from "./Atlas";
 import { useQuery } from "@tanstack/react-query";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Scope } from "./offline";
@@ -64,79 +65,52 @@ export default function IncidentMap({
       };
     },
   });
-  const points = (q.data?.reports ?? []).flatMap((r) => {
+  const points: AtlasPoint[] = regional
+    ? Object.entries(roadNodes).map(([id, [lon, lat]]) => ({
+        id,
+        lon,
+        lat,
+        label: id,
+        detail: "Mapped road node",
+        geometryOnly: true,
+      }))
+    : [];
+  if (regional)
+    for (const f of entrances.features) {
+      const [lon, lat] = f.geometry.coordinates;
+      points.push({
+        id: "site-" + f.properties.role,
+        label: f.properties.role,
+        lon,
+        lat,
+        detail:
+          "Mapped exercise location. Current access and staffing require confirmation.",
+      });
+    }
+  for (const r of q.data?.reports ?? []) {
     const c = q.data?.contexts.get(r.id);
-    return c && c.latitude !== null && c.longitude !== null
-      ? [{ xy: [c.longitude, c.latitude], label: c.place || r.description }]
-      : [];
-  });
-  const coords = [
-    ...(regional ? Object.values(roadNodes) : []),
-    ...points.map((p) => p.xy),
-  ];
-  const xs = coords.map((p) => p[0]),
-    ys = coords.map((p) => p[1]);
-  const x = (v: number) =>
-    12 +
-    (476 * (v - Math.min(...xs))) /
-      Math.max(0.00001, Math.max(...xs) - Math.min(...xs));
-  const y = (v: number) =>
-    188 -
-    (176 * (v - Math.min(...ys))) /
-      Math.max(0.00001, Math.max(...ys) - Math.min(...ys));
+    if (c?.latitude != null && c.longitude != null)
+      points.push({
+        id: r.id,
+        label: c.place || "Field report",
+        lat: c.latitude,
+        lon: c.longitude,
+        detail:
+          r.description + " · observed " + (r.observed_at ?? "time unknown"),
+      });
+  }
   return (
     <section>
       <h3>Observation locations</h3>
-      {coords.length > 0 ? (
-        <svg
-          viewBox="0 0 500 200"
-          role="img"
-          aria-label="Incident location overview. Each reported location is also listed below."
-          style={{ maxWidth: 650, width: "100%", background: "#eff4f7" }}
-        >
-          {regional &&
-            region.pack.edges.map((e) => (
-              <line
-                key={e.id}
-                x1={x(roadNodes[e.start][0])}
-                x2={x(roadNodes[e.end][0])}
-                y1={y(roadNodes[e.start][1])}
-                y2={y(roadNodes[e.end][1])}
-                stroke="#456"
-                strokeWidth={2}
-              />
-            ))}
-          {regional &&
-            entrances.features.map((f) => (
-              <rect
-                key={f.properties.role}
-                x={x(f.geometry.coordinates[0]) - 4}
-                y={y(f.geometry.coordinates[1]) - 4}
-                width={8}
-                height={8}
-                fill="#294f95"
-              >
-                <title>{f.properties.role}</title>
-              </rect>
-            ))}
-          {points.map((p, i) => (
-            <circle
-              key={i}
-              cx={x(p.xy[0])}
-              cy={y(p.xy[1])}
-              r={5}
-              fill="#a63606"
-            >
-              <title>{p.label}</title>
-            </circle>
-          ))}
-        </svg>
-      ) : (
-        <p>No mapped locations available for this incident.</p>
-      )}
+      <RoutePlate
+        points={points}
+        legs={regional ? region.pack.edges.map((e) => [e.start, e.end]) : []}
+        caption="Incident location overview"
+      />
       {regional && (
         <p>
-          Lines show mapped roads. Squares show exercise locations for{" "}
+          Lines show mapped roads. Numbered points identify observations and
+          exercise locations for{" "}
           {entrances.features.map((f) => f.properties.role).join(", ")}. ©
           OpenStreetMap contributors, ODbL, retrieved 2026-11-29. The diagram
           does not establish road access.

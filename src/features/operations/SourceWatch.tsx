@@ -166,9 +166,9 @@ export default function SourceWatch({
             viewBox="0 0 360 180"
             role="img"
             aria-label="Global discovery locations"
-            style={{ width: "100%", background: "#183733" }}
+            style={{ width: "100%", background: "#e3eade" }}
           >
-            <path d={land} fill="#52716c" />
+            <path d={land} fill="#829985" />
             {items
               .filter((i) => i.geometry?.type === "Point")
               .map((i) => (
@@ -177,7 +177,7 @@ export default function SourceWatch({
                   cx={180 + i.geometry!.coordinates[0]}
                   cy={90 - i.geometry!.coordinates[1]}
                   r={2}
-                  fill="#ffd17c"
+                  fill="#873c15"
                 >
                   <title>{i.title}</title>
                 </circle>

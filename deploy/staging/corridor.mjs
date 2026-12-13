@@ -10,6 +10,18 @@ try {
     JSON.stringify(
       await corridorWorkflow({
         browser,
+        captureAssignment: env.SETU_FIELD_SCREENSHOT
+          ? async (page) => {
+              await page
+                .locator("#incident-field article")
+                .first()
+                .evaluate((el) => el.scrollIntoView({ block: "start" }));
+              await page.screenshot({
+                path: env.SETU_FIELD_SCREENSHOT,
+                animations: "disabled",
+              });
+            }
+          : undefined,
         origin,
         api: env.VITE_SUPABASE_URL,
         key: env.VITE_SUPABASE_PUBLISHABLE_KEY,

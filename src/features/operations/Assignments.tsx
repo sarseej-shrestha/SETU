@@ -13,6 +13,8 @@ type Command = {
   action: string;
   start_s: number;
   finish_s: number;
+  load_ml?: number;
+  target_node?: string;
 };
 type Assignment = {
   decision?: import("./Compare").Decision;
@@ -90,6 +92,7 @@ export default function Assignments({
     };
   }, [db, scope, refresh]);
   async function transition(a: Assignment, target: string) {
+    setFocus(a.id);
     setSaving(true);
     try {
       await enqueue(scope, "update_assignment", {
@@ -106,9 +109,16 @@ export default function Assignments({
       setSaving(false);
     }
   }
+  const [focusId, setFocus] = useState("");
+  const assigned = items.filter((a) => a.assignee === scope.user);
+  const active = assigned.filter(
+    (a) => !["completed", "cancelled"].includes(a.state),
+  );
+  const focus =
+    items.find((a) => a.id === focusId) ?? active[0] ?? assigned[0] ?? items[0];
   return (
     <section>
-      <h3>Assignments</h3>
+      <h2>Assignments</h2>
       <p>
         {coordinator
           ? "Choose field personnel on the reserved assignment, then delegate. Refresh assignments to see the field operator’s acknowledgment."
@@ -123,11 +133,42 @@ export default function Assignments({
         Refresh assignments
       </button>
       <p role="status">{message}</p>
-      {items.map((a) => (
-        <article key={a.id}>
+      {!coordinator && items.length > 1 && (
+        <label>
+          Assignment to inspect
+          <select
+            value={focus?.id ?? ""}
+            onChange={(e) => setFocus(e.target.value)}
+          >
+            {items.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.commands.crew} · {a.state}
+                {a.assignee === scope.user ? " · yours" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {(coordinator ? items : focus ? [focus] : []).map((a) => (
+        <article className="assignment-sheet" key={a.id}>
+          <span className="atlas-label">
+            {a.assignee === scope.user ? "Assigned to you" : "Crew assignment"}
+          </span>
           <strong>
             {a.commands.crew} · {a.state}
           </strong>
+          {(a.assignee === scope.user || coordinator) &&
+            ["reserved", "acknowledged", "underway"].includes(a.state) && (
+              <p className="assignment-next">
+                {a.state === "reserved"
+                  ? coordinator
+                    ? "Delegate or acknowledge this assignment."
+                    : "Acknowledge to confirm receipt."
+                  : a.state === "acknowledged"
+                    ? "Start when the crew begins work."
+                    : "Report progress or a blocker, then record actual water used."}
+              </p>
+            )}
           {a.decision && (
             <details>
               <summary>
@@ -135,7 +176,8 @@ export default function Assignments({
                 revision {a.decision.input_revision}
               </summary>
               <p>
-                Run {a.decision.run_id} · policy {a.decision.policy_hash}
+                Planning clock {a.commands.planning_clock} · Run{" "}
+                {a.decision.run_id} · policy {a.decision.policy_hash}
               </p>
               <p>
                 Engine {a.decision.engine_revision} · snapshot{" "}
@@ -143,12 +185,13 @@ export default function Assignments({
               </p>
             </details>
           )}
-          <p>Planning clock {a.commands.planning_clock}</p>
+
           {a.commands.initial
             .filter((c) => c.crew === a.commands.crew)
             .map((c) => (
               <p key={c.action}>
-                {c.action} · {c.start_s}–{c.finish_s} s
+                {c.action} → {c.target_node ?? "destination unrecorded"} ·{" "}
+                {c.load_ml ?? 0} mL · {c.start_s}–{c.finish_s} s
               </p>
             ))}
           {a.commands.branches.map(([o, cs]) => (
@@ -156,7 +199,15 @@ export default function Assignments({
               {o} ·{" "}
               {cs
                 .filter((c) => c.crew === a.commands.crew)
-                .map((c) => c.action)
+                .map(
+                  (c) =>
+                    c.action +
+                    " → " +
+                    (c.target_node ?? "destination unrecorded") +
+                    " · " +
+                    (c.load_ml ?? 0) +
+                    " mL",
+                )
                 .join(", ") || "Wait or continue current work"}
             </p>
           ))}
@@ -250,7 +301,10 @@ export default function Assignments({
                               kind,
                               note: notes[a.id],
                             });
-                            setNotes((current) => ({ ...current, [a.id]: "" }));
+                            setNotes((current) => ({
+                              ...current,
+                              [a.id]: "",
+                            }));
                             onQueued();
                           } finally {
                             setSaving(false);

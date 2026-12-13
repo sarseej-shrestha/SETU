@@ -1,3 +1,4 @@
+import { PackFit, CorridorPlate, type CorridorSetup } from "./Atlas";
 import { useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -86,6 +87,7 @@ export default function CorridorImport({
     }
   }
   const site = preview?.services[0];
+  const setup: CorridorSetup | null = preview ? JSON.parse(raw) : null;
   return (
     <details>
       <summary>
@@ -104,7 +106,7 @@ export default function CorridorImport({
       </a>
       <fieldset disabled={busy}>
         <label>
-          Exercise JSON file
+          1 · Exercise JSON file
           <input
             type="file"
             accept=".json,application/json"
@@ -130,9 +132,34 @@ export default function CorridorImport({
         <button disabled={!raw.trim()} onClick={() => void submit(false)}>
           Preview corridor
         </button>
-        {preview && site && (
+        {message && (
+          <p role="status" className="form-feedback">
+            {message}
+          </p>
+        )}
+        {preview && site && setup && (
           <>
-            <h4>Review exercise assumptions</h4>
+            <h4>2 · Validated route</h4>
+            <CorridorPlate setup={setup} />
+            <p>
+              <strong>Geography · {setup.sources.geography.status}</strong>{" "}
+              {setup.sources.geography.basis}
+            </p>
+            <h4>3 · Review operational assumptions</h4>
+            <dl className="source-ledger">
+              {Object.entries(setup.sources)
+                .filter(([k]) => k !== "geography")
+                .map(([name, source]) => (
+                  <div key={name}>
+                    <dt>
+                      {name} · {source.status}
+                    </dt>
+                    <dd>
+                      {source.basis} <small>{source.as_of}</small>
+                    </dd>
+                  </div>
+                ))}
+            </dl>
             <p>
               {site.people} people × {site.rate_ml_h} mL per person-hour over{" "}
               {preview.horizon_s} seconds requires{" "}
@@ -156,6 +183,7 @@ export default function CorridorImport({
               observer needs {preview.actions[1].duration_s} seconds after
               arrival. Deadline: second {preview.deadline_s}.
             </p>
+            <PackFit setup={setup} />
             {preview.worlds.map((w) => (
               <p key={w.id}>
                 {w.id}:{" "}
@@ -208,7 +236,7 @@ export default function CorridorImport({
           </>
         )}
       </fieldset>
-      <p role="status">{busy ? "Waiting for server…" : message}</p>
+      <p role="status">{busy ? "Waiting for server…" : ""}</p>
     </details>
   );
 }

@@ -210,28 +210,31 @@ export function RegionalComparison({ result }: { result: Analysis }) {
   return (
     <section>
       <h4>Objectives on this solve snapshot</h4>
-      <p>
-        When worst-case service ties, v1 prefers lower operating cost. Leximax
-        first improves losses in the remaining modeled worlds, which can justify
-        paying for inspection. For example, if a closed crossing prevents all
-        service, inspecting can still help when the crossing proves open.
-        Exercise coordinators can request a ranked solve under either objective
-        before approval.
-      </p>
-      {Object.entries(result.nominal).map(([id, r]) => (
-        <article key={id}>
-          <strong>{id}</strong>
-          <p>
-            {describe(r)} · {r.status}
-          </p>
-          {r.worlds?.map((w, i) => (
-            <p key={i}>
-              {w.world}: {w.loss} unmet people-hours · {w.coverage} deadline
-              coverage · cost {w.cost}
+      <details>
+        <summary>Compare both priorities on these inputs</summary>
+        <p>
+          When worst-case service ties, v1 prefers lower operating cost. Leximax
+          first improves losses in the remaining modeled worlds, which can
+          justify paying for inspection. For example, if a closed crossing
+          prevents all service, inspecting can still help when the crossing
+          proves open. Exercise coordinators can request a ranked solve under
+          either objective before approval.
+        </p>
+        {Object.entries(result.nominal).map(([id, r]) => (
+          <article key={id}>
+            <strong>{id}</strong>
+            <p>
+              {describe(r)} · {r.status}
             </p>
-          ))}
-        </article>
-      ))}
+            {r.worlds?.map((w, i) => (
+              <p key={i}>
+                {w.world}: {w.loss} unmet people-hours · {w.coverage} deadline
+                coverage · cost {w.cost}
+              </p>
+            ))}
+          </article>
+        ))}
+      </details>
       <h4>
         One-input sensitivity · {objective === "water.v1" ? "v1" : "leximax v2"}
       </h4>
@@ -240,20 +243,23 @@ export function RegionalComparison({ result }: { result: Analysis }) {
         Compare crew actions and observed branches. Timing can move even when
         the actions stay stable. No probabilities assigned.
       </p>
-      <ul>
-        {result.variations.map((r) => (
-          <li key={r.dimension + r.percent}>
-            {r.dimension} {r.percent}% ·{" "}
-            {r.status === "complete_within_declared_space" &&
-            base.status === r.status
-              ? describe(r) === describe(base)
-                ? "same actions"
-                : "changed actions"
-              : "incomplete comparison"}{" "}
-            · {describe(r)}
-          </li>
-        ))}
-      </ul>
+      <details>
+        <summary>Inspect changes in travel, time, demand and capacity</summary>
+        <ul>
+          {result.variations.map((r) => (
+            <li key={r.dimension + r.percent}>
+              {r.dimension} {r.percent}% ·{" "}
+              {r.status === "complete_within_declared_space" &&
+              base.status === r.status
+                ? describe(r) === describe(base)
+                  ? "same actions"
+                  : "changed actions"
+                : "incomplete comparison"}{" "}
+              · {describe(r)}
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

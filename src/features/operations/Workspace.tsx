@@ -1,3 +1,4 @@
+import { BridgeMark, DeskIndex, ConnectionState } from "./Atlas";
 import CorridorImport from "./CorridorImport";
 import { csv, readCsv } from "./regionalInputs";
 import Recovery from "./Recovery";
@@ -151,80 +152,28 @@ function IncidentList({
   }
   return (
     <>
-      <h2>Incidents</h2>
-      {role === "coordinator" && (
-        <CorridorImport
-          key={org}
-          db={db}
-          org={org}
-          onSaved={(id) => {
-            setSelected(id);
-            setRefresh((n) => n + 1);
-          }}
-        />
-      )}
-      {role === "coordinator" && (
-        <details>
-          <summary>Start a fresh regional exercise</summary>
-          <p>
-            Create a new Robert exercise incident with the frozen setup.
-            Previous assignments and study records remain available.
-          </p>
+      <div className="incident-picker" id="case-index">
+        {rows.length > 0 && (
           <label>
-            Matched exercise variant
+            Active incident
             <select
-              value={variant}
-              onChange={(e) => {
-                setVariant(e.target.value);
-                setResetId(crypto.randomUUID());
-              }}
+              aria-label="Active incident"
+              value={chosen?.id ?? ""}
+              onChange={(e) => setSelected(e.target.value)}
             >
-              <option>A</option>
-              <option>B</option>
+              {!chosen && (
+                <option value="">Select an available incident</option>
+              )}
+              {rows.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.title} · {r.id.slice(0, 8)} {r.closed_at ? "· closed" : ""}
+                </option>
+              ))}
             </select>
           </label>
-          <button
-            disabled={saving || !navigator.onLine}
-            onClick={() => void resetRegional()}
-          >
-            Create fresh Robert exercise
-          </button>
-        </details>
-      )}
+        )}
+      </div>
       <p role="status">{message}</p>
-      {rows.length <= 8 && (
-        <ul>
-          {rows.map((r) => (
-            <li key={r.id}>
-              <strong>{r.title}</strong> · {r.mode} · {r.timezone} · revision{" "}
-              {r.revision}
-            </li>
-          ))}
-        </ul>
-      )}
-      {rows.length > 8 && (
-        <p>
-          {rows.length} incidents in this organization. Select the incident by
-          title and short ID.
-        </p>
-      )}
-      {rows.length > 0 && (
-        <label>
-          Active incident
-          <select
-            aria-label="Active incident"
-            value={chosen?.id ?? ""}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            {!chosen && <option value="">Select an available incident</option>}
-            {rows.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.title} · {r.id.slice(0, 8)} {r.closed_at ? "· closed" : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
       {selected && !chosen && rows.length > 0 && (
         <p role="status">
           The selected incident is unavailable in this organization.
@@ -232,11 +181,22 @@ function IncidentList({
       )}
       {chosen && scope && (
         <>
-          <a
-            href={`?incident=${chosen.id}${new URLSearchParams(location.search).get("planner") === "local" ? "&planner=local" : ""}`}
-          >
-            Link to active incident
-          </a>
+          <header className="case-title">
+            <span className="atlas-label">{chosen.mode} / incident record</span>
+            <h1>{chosen.title}</h1>
+            <div className="case-meta">
+              <span>{chosen.timezone}</span>
+              <span>{chosen.closed_at ? "Closed" : "Open incident"}</span>
+              <a
+                href={`?incident=${chosen.id}${new URLSearchParams(location.search).get("planner") === "local" ? "&planner=local" : ""}`}
+              >
+                Link to active incident
+              </a>
+            </div>
+          </header>
+          {!chosen.closed_at && role === "field" && (
+            <Field coordinator={false} key={chosen.id} db={db} scope={scope} />
+          )}
           {chosen.closed_at ? (
             <Recovery
               key={chosen.id}
@@ -254,7 +214,7 @@ function IncidentList({
               coordinator={role === "coordinator"}
             />
           )}
-          {!chosen.closed_at && role !== "viewer" && (
+          {!chosen.closed_at && role === "coordinator" && (
             <Field
               coordinator={role === "coordinator"}
               key={chosen.id}
@@ -264,60 +224,105 @@ function IncidentList({
           )}
         </>
       )}
-      {role === "coordinator" && (
-        <form onSubmit={save}>
-          <fieldset disabled={saving}>
-            <legend>Create incident</legend>
+      <section id="exercise-setup" hidden={role !== "coordinator"}>
+        <h2>Incident setup</h2>
+        {role === "coordinator" && (
+          <CorridorImport
+            key={org}
+            db={db}
+            org={org}
+            onSaved={(id) => {
+              setSelected(id);
+              setRefresh((n) => n + 1);
+            }}
+          />
+        )}
+        {role === "coordinator" && (
+          <details>
+            <summary>Start a fresh regional exercise</summary>
+            <p>
+              Create a new Robert exercise incident with the frozen setup.
+              Previous assignments and study records remain available.
+            </p>
             <label>
-              Title
-              <input
-                required
-                maxLength={200}
-                value={draft.title}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    title: e.target.value,
-                    request: crypto.randomUUID(),
-                  })
-                }
-              />
-            </label>
-            <label>
-              Incident timezone
-              <input
-                required
-                value={draft.timezone}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    timezone: e.target.value,
-                    request: crypto.randomUUID(),
-                  })
-                }
-              />
-            </label>
-            <label>
-              Data mode
+              Matched exercise variant
               <select
-                value={draft.mode}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    mode: e.target.value,
-                    request: crypto.randomUUID(),
-                  })
-                }
+                value={variant}
+                onChange={(e) => {
+                  setVariant(e.target.value);
+                  setResetId(crypto.randomUUID());
+                }}
               >
-                {["live", "historical", "exercise"].map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
+                <option>A</option>
+                <option>B</option>
               </select>
             </label>
-            <button>Create incident</button>
-          </fieldset>
-        </form>
-      )}
+            <button
+              disabled={saving || !navigator.onLine}
+              onClick={() => void resetRegional()}
+            >
+              Create fresh Robert exercise
+            </button>
+          </details>
+        )}
+        {role === "coordinator" && (
+          <details>
+            <summary>Create incident</summary>
+            <form onSubmit={save}>
+              <fieldset disabled={saving}>
+                <legend>Create incident</legend>
+                <label>
+                  Title
+                  <input
+                    required
+                    maxLength={200}
+                    value={draft.title}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        title: e.target.value,
+                        request: crypto.randomUUID(),
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Incident timezone
+                  <input
+                    required
+                    value={draft.timezone}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        timezone: e.target.value,
+                        request: crypto.randomUUID(),
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Data mode
+                  <select
+                    value={draft.mode}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        mode: e.target.value,
+                        request: crypto.randomUUID(),
+                      })
+                    }
+                  >
+                    {["live", "historical", "exercise"].map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </label>
+                <button>Create incident</button>
+              </fieldset>
+            </form>
+          </details>
+        )}
+      </section>
     </>
   );
 }
@@ -372,42 +377,54 @@ function Organizations({ db, user }: { db: SupabaseClient; user: string }) {
   return (
     <>
       {message && <p role="status">{message}</p>}
-      {memberships.length > 0 && (
-        <label>
-          Organization
-          <select
-            aria-label="Organization"
-            value={selected}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            {memberships.map((m) => (
-              <option key={m.organization_id} value={m.organization_id}>
-                {m.organizations.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {selected && (
-        <SourceWatch
-          coordinator={
-            memberships.find((m) => m.organization_id === selected)?.role ===
-            "coordinator"
-          }
-          key={"watch-" + selected}
-          db={db}
-          org={selected}
-        />
-      )}
-      {selected && (
-        <IncidentList
-          key={selected}
-          user={user}
-          db={db}
-          org={selected}
-          role={memberships.find((m) => m.organization_id === selected)!.role}
-        />
-      )}
+      <div className="desk-grid">
+        <aside className="desk-index">
+          {memberships.length > 0 && (
+            <label>
+              Organization
+              <select
+                aria-label="Organization"
+                value={selected}
+                onChange={(e) => setSelected(e.target.value)}
+              >
+                {memberships.map((m) => (
+                  <option key={m.organization_id} value={m.organization_id}>
+                    {m.organizations.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <DeskIndex />
+        </aside>
+        <div className="desk-content">
+          {selected && (
+            <IncidentList
+              key={selected}
+              user={user}
+              db={db}
+              org={selected}
+              role={
+                memberships.find((m) => m.organization_id === selected)!.role
+              }
+            />
+          )}
+          <div id="source-watch">
+            {" "}
+            {selected && (
+              <SourceWatch
+                coordinator={
+                  memberships.find((m) => m.organization_id === selected)
+                    ?.role === "coordinator"
+                }
+                key={"watch-" + selected}
+                db={db}
+                org={selected}
+              />
+            )}
+          </div>
+        </div>
+      </div>
     </>
   );
 }
@@ -435,8 +452,27 @@ export default function Workspace() {
   return (
     <QueryClientProvider client={queryClient}>
       <main className="operations-workspace">
-        <a href="/">Exercise dashboard</a>
-        <h1>Incident workspace</h1>
+        <header className="atlas-mast">
+          <div className="mast-brand">
+            <BridgeMark />
+            <b>SETU</b>
+            <span>Operations desk</span>
+          </div>
+          <div className="mast-links">
+            {session && <ConnectionState />}
+            <a href="/">Exercise dashboard</a>
+            {session && (
+              <button
+                onClick={async () => {
+                  const { error } = await client!.auth.signOut();
+                  if (error) setMessage(error.message);
+                }}
+              >
+                Sign out
+              </button>
+            )}
+          </div>
+        </header>
         {!client ? (
           <p role="status">
             Incident storage is unavailable. Configure the Supabase URL and
@@ -444,14 +480,6 @@ export default function Workspace() {
           </p>
         ) : session ? (
           <>
-            <button
-              onClick={async () => {
-                const { error } = await client.auth.signOut();
-                if (error) setMessage(error.message);
-              }}
-            >
-              Sign out
-            </button>
             <Organizations
               key={session.user.id}
               db={client}
@@ -459,7 +487,9 @@ export default function Workspace() {
             />
           </>
         ) : (
-          <form onSubmit={login}>
+          <form className="atlas-login" onSubmit={login}>
+            <span className="atlas-label">Account access</span>
+            <h1>Open your operations desk</h1>
             <label>
               Email
               <input
@@ -482,6 +512,9 @@ export default function Workspace() {
           </form>
         )}
         {message && <p role="alert">{message}</p>}
+        <footer className="atlas-footer">
+          SETU · Sarseej Shrestha and Raman · Southeastern Louisiana University
+        </footer>
       </main>
     </QueryClientProvider>
   );

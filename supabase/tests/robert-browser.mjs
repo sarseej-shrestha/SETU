@@ -115,6 +115,9 @@ export async function checkRegional(page, coordinator, field, env, python) {
     env,
   });
   await page.getByText("Objectives on this solve snapshot").waitFor();
+  await page
+    .getByText("Compare both priorities on these inputs", { exact: true })
+    .click();
   await page.getByText("water.leximax.v2", { exact: true }).waitFor();
   assert.equal(
     await page

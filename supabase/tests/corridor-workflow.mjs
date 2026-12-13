@@ -12,6 +12,7 @@ export async function corridorWorkflow({
   commander,
   field,
   onQueued,
+  captureAssignment,
 }) {
   const document = JSON.parse(
     readFileSync(
@@ -101,6 +102,25 @@ export async function corridorWorkflow({
         ).pathname,
       );
     await click(a, "Preview corridor");
+    const imported = a
+      .locator("details")
+      .filter({
+        has: a
+          .locator("summary")
+          .filter({ hasText: /^Import a water corridor exercise$/ }),
+      })
+      .first();
+    await imported.getByRole("button", { name: "3 · Water entrance" }).click();
+    await imported.getByText("Service destination in this exercise.").waitFor();
+    for (const [pack, limit] of [
+      ["10 L pack", "Exceeds limit"],
+      ["5 L pack", "Fits carrier"],
+    ])
+      await imported
+        .locator(".pack-row")
+        .filter({ hasText: pack })
+        .getByText(limit)
+        .waitFor();
     await a.getByLabel("I reviewed the source dates").check();
     const receipt = a.waitForResponse(
       (r) =>
@@ -167,6 +187,10 @@ export async function corridorWorkflow({
     await article.getByLabel("Field personnel").selectOption(f.id);
     await click(article, "Delegate assignment");
     await login(b, field, incident);
+    await b
+      .getByRole("button", { name: "Acknowledge assignment", exact: true })
+      .waitFor();
+    if (captureAssignment) await captureAssignment(b);
     await click(b, "Acknowledge assignment");
     await click(b, "Start assignment");
     const work = b
@@ -186,6 +210,17 @@ export async function corridorWorkflow({
       f.id,
     );
     await click(a, "Refresh operational state");
+    for (const [label, value] of [
+      ["Physically on hand", "8,500 mL"],
+      ["Reserved", "0 mL"],
+      ["Available to assign", "8,500 mL"],
+      ["Consumed", "1,500 mL"],
+    ])
+      await a
+        .locator(".ledger dl > div")
+        .filter({ has: a.getByText(label, { exact: true }) })
+        .getByText(value, { exact: true })
+        .waitFor();
     await click(a, "Capture handover revision " + final.revision);
     const link = a.getByRole("link", {
       name: "Download resource-request worksheet",

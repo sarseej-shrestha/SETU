@@ -148,20 +148,27 @@ try {
     }
     await login(a);
     await page
-      .locator("li strong")
-      .getByText("District exercise", { exact: true })
-      .waitFor();
+      .getByLabel("Active incident")
+      .locator("option")
+      .filter({ hasText: "District exercise" })
+      .waitFor({ state: "attached" });
+    await page
+      .locator("summary")
+      .filter({ hasText: /^Create incident$/ })
+      .click();
     await page.getByLabel("Title").fill("Browser incident");
     await page.getByRole("button", { name: "Create incident" }).click();
     await page
-      .locator("li strong")
-      .getByText("Browser incident", { exact: true })
-      .waitFor();
+      .getByLabel("Active incident")
+      .locator("option")
+      .filter({ hasText: "Browser incident" })
+      .waitFor({ state: "attached" });
     await page.reload();
     await page
-      .locator("li strong")
-      .getByText("Browser incident", { exact: true })
-      .waitFor();
+      .getByLabel("Active incident")
+      .locator("option")
+      .filter({ hasText: "Browser incident" })
+      .waitFor({ state: "attached" });
     const enginePython =
       process.env.SETU_PYTHON || "services/engine/.venv/bin/python";
     const engineEnv = {
@@ -298,7 +305,11 @@ try {
     await page
       .getByRole("button", { name: "Approve policy 1", exact: true })
       .click();
-    await page.getByText(/reserved 60 mL/).waitFor();
+    await page
+      .locator(".ledger dl > div")
+      .filter({ has: page.getByText("Reserved", { exact: true }) })
+      .getByText("60 mL", { exact: true })
+      .waitFor();
     await page
       .getByLabel("Observation evidence")
       .fill("Inspected eastern approach");
@@ -365,6 +376,7 @@ try {
       .fill("Crew confirmed work complete");
     await underway.getByRole("button", { name: "Record completion" }).click();
     await page
+      .locator("#incident-field article")
       .getByText(/· completed/)
       .first()
       .waitFor();
