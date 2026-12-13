@@ -1,3 +1,4 @@
+import CorridorImport from "./CorridorImport";
 import Recovery from "./Recovery";
 import IncidentMap from "./IncidentMap";
 import StudyTask from "./StudyTask";
@@ -65,7 +66,12 @@ export type State = {
     crews: { id: string; available_s: number }[];
     assumptions: string[];
     access_groups: string[][];
-    services: { origin: string; people: number; throughput_ml_h: number }[];
+    services: {
+      origin: string;
+      people: number;
+      rate_ml_h: number;
+      throughput_ml_h: number;
+    }[];
   };
   job: null | {
     id: string;
@@ -108,6 +114,10 @@ export type State = {
   }[];
   stock: { lot: string; physical_ml: number; reserved_ml: number }[];
 };
+function quantity(value: string, scale = 1) {
+  const [a, b = "1"] = String(value).split("/");
+  return ((Number(a) / Number(b)) * scale).toFixed(2);
+}
 const commands = (cs: Cmd[]) =>
   cs
     .map(
@@ -201,7 +211,8 @@ export default function Compare({
     plannerUrl &&
     !localFallback &&
     d?.mode === "exercise" &&
-    d.input?.district === "robert-exercise.v1",
+    (d.input?.district === "robert-exercise.v1" ||
+      d.input?.district === "imported-corridor.v1"),
   );
   async function wake(job: string) {
     setMsg(
@@ -418,7 +429,30 @@ export default function Compare({
           }
         />
       )}
+      {packageQuery.data === "corridor.v1" &&
+        coordinator &&
+        !d.assignments.length && (
+          <CorridorImport
+            db={db}
+            org={scope.org}
+            current={{ id: scope.incident, revision: d.revision }}
+            onSaved={() => void query.refetch()}
+          />
+        )}
       <h3 id="incident-planning">Compare policies</h3>
+      {input?.services.map((site) => (
+        <p key={site.origin}>
+          {site.people} people at the {site.origin} point. At the exercise rate
+          of {site.rate_ml_h} mL/person/hour, full service for {input.horizon_s}{" "}
+          seconds would use{" "}
+          {((site.people * site.rate_ml_h * input.horizon_s) / 3600000).toFixed(
+            2,
+          )}{" "}
+          L. The dispatch lot has {input.stock_ml / 1000} L in this snapshot.
+          Staffed capacity {site.throughput_ml_h / 1000} L/h. Actual
+          distribution is recorded separately.
+        </p>
+      ))}
       {coordinator && d.mode === "exercise" && regional && (
         <details>
           <summary>Reassess Robert exercise conditions</summary>
@@ -517,10 +551,13 @@ export default function Compare({
             value={objective}
             onChange={(e) => setObjective(e.target.value)}
           >
-            <option value="water.v1">Water v1 · worst loss then cost</option>
+            <option value="water.v1">
+              Protect worst-case service, then conserve cost (water.v1)
+            </option>
             {d.mode === "exercise" && (
               <option value="water.leximax.v2">
-                Water leximax v2 · remaining world losses before cost
+                Protect worst-case service, then improve other outcomes
+                (water.leximax.v2)
               </option>
             )}
           </select>
@@ -684,6 +721,64 @@ export default function Compare({
             Unmet people-hours measure how many people lack modeled water
             service and for how long. Read each outcome before committing crews.
           </p>
+          {run.result.alternatives.length > 0 && (
+            <details open>
+              <summary>What does inspecting change?</summary>
+              <p>
+                These are feasible alternatives on the stored inputs. Inspection
+                occupies the named crew until its result arrives. Compare
+                remaining service and cost under the same world.
+              </p>
+              {run.result.alternatives
+                .filter(
+                  (p, i, all) =>
+                    all.findIndex(
+                      (other) =>
+                        other.initial.some((c) => c.action === "inspect") ===
+                        p.initial.some((c) => c.action === "inspect"),
+                    ) === i,
+                )
+                .map((p) => {
+                  const inspection = p.initial.find(
+                    (c) => c.action === "inspect",
+                  );
+                  return (
+                    <section key={p.policy_hash}>
+                      <h4>
+                        {inspection
+                          ? "Send an observer"
+                          : p.initial.length ||
+                              p.branches.some(([, cmds]) => cmds.length > 0)
+                            ? "Act without inspection"
+                            : "Wait or continue existing work"}
+                      </h4>
+                      <p>
+                        {inspection
+                          ? inspection.crew +
+                            " spends " +
+                            (inspection.finish_s - inspection.start_s) +
+                            " seconds travelling and observing; result at second " +
+                            inspection.finish_s +
+                            "."
+                          : "No crew time spent inspecting."}{" "}
+                        Initial commands: {commands(p.initial)}
+                      </p>
+                      {p.metrics.map(([world, outcome, m]) => (
+                        <p key={world + outcome}>
+                          {world} · {outcome}:{" "}
+                          {commands(
+                            p.branches.find(([o]) => o === outcome)?.[1] ?? [],
+                          )}
+                          . {quantity(m.loss_people_hours)} unmet people-hours;{" "}
+                          {quantity(m.coverage, 100)}% deadline coverage; cost{" "}
+                          {m.cost} exercise units.
+                        </p>
+                      ))}
+                    </section>
+                  );
+                })}
+            </details>
+          )}
           {run.result.alternatives.map((p, i) => (
             <article key={p.policy_hash}>
               <h4>Policy {i + 1}</h4>

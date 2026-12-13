@@ -68,6 +68,48 @@ export default function Handover({
       {error && <p role="alert">{error}</p>}
       {doc && (
         <>
+          <a
+            download={
+              "exercise-resource-worksheet-" +
+              scope.incident +
+              "-r" +
+              doc.revision +
+              ".json"
+            }
+            href={
+              "data:application/json;charset=utf-8," +
+              encodeURIComponent(
+                JSON.stringify(
+                  {
+                    format: "setu.resource-worksheet.v1",
+                    purpose:
+                      "Proposed manual resource-request worksheet for review. No transmission or agency acceptance.",
+                    incident_id: scope.incident,
+                    captured_revision: doc.revision,
+                    mode: doc.mode,
+                    local_completion_required: [
+                      "Parish or municipal emergency declaration reference, if required",
+                      "Requesting official; knowledgeable point of contact, telephone and email",
+                      "Verified delivery location and contact",
+                      "Required-by time",
+                      "Quantity and unit requested from outside the organization",
+                      "Authorization and official request identifier",
+                    ],
+                    reported_needs: doc.reports,
+                    modeled_unmet_by_world: doc.approved?.metrics ?? null,
+                    stock_ml: doc.stock,
+                    assignments: doc.assignments,
+                    evidence: doc.evidence,
+                    source_handover: doc,
+                  },
+                  null,
+                  2,
+                ),
+              )
+            }
+          >
+            Download resource-request worksheet
+          </a>
           <button onClick={() => window.print()}>
             Print captured handover
           </button>

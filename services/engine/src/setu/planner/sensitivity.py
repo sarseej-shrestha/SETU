@@ -54,7 +54,10 @@ def recommendation(result):
     p = result.alternatives[0]
 
     def commands(cs):
-        return [f"{c.crew} {c.action}" for c in cs]
+        return [
+            f"{c.crew} {c.action}" + (f" ({c.load_ml} mL)" if c.load_ml else "")
+            for c in cs
+        ]
 
     return {
         "status": result.status,
@@ -75,21 +78,22 @@ def recommendation(result):
     }
 
 
-def compare(case, default):
+def compare(case, default, objective="water.v1"):
     def bounded(c, obj):
         return recommendation(solve(c, objective=obj, max_policies=250, timeout_s=0.2))
 
     nominal = recommendation(default)
     return {
+        "objective": objective,
         "nominal": {
-            "water.v1": nominal,
-            "water.leximax.v2": bounded(case, "water.leximax.v2"),
+            key: nominal if key == objective else bounded(case, key)
+            for key in ("water.v1", "water.leximax.v2")
         },
         "variations": [
             {
                 "dimension": d,
                 "percent": pct,
-                **bounded(perturbed(case, d, pct), "water.v1"),
+                **bounded(perturbed(case, d, pct), objective),
             }
             for d in DIMENSIONS
             for pct in (75, 125)

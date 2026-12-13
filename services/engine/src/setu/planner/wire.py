@@ -84,10 +84,19 @@ def run(payload: str, **limits):
         spec = PlannerInput.model_validate_json(payload)
         case = spec.case()
         result = solve(case, **limits)
-        if spec.district == "robert-exercise.v1" and result.alternatives and not limits:
+        if (
+            spec.district in ("robert-exercise.v1", "imported-corridor.v1")
+            and result.alternatives
+            and not (limits.keys() - {"objective"})
+        ):
             from .sensitivity import compare
 
-            return {**asdict(result), "exercise_comparison": compare(case, result)}
+            return {
+                **asdict(result),
+                "exercise_comparison": compare(
+                    case, result, limits.get("objective", "water.v1")
+                ),
+            }
     except ValueError as exc:
         result = Result("invalid_input", (), 0, str(exc))
     return asdict(result)

@@ -190,6 +190,7 @@ export type Recommendation = {
   worlds?: { world: string; coverage: string; loss: string; cost: number }[];
 };
 export type Analysis = {
+  objective?: string;
   nominal: Record<string, Recommendation>;
   variations: (Recommendation & { dimension: string; percent: number })[];
 };
@@ -204,7 +205,8 @@ function describe(r: Recommendation) {
   );
 }
 export function RegionalComparison({ result }: { result: Analysis }) {
-  const base = result.nominal["water.v1"];
+  const objective = result.objective ?? "water.v1";
+  const base = result.nominal[objective];
   return (
     <section>
       <h4>Objectives on this solve snapshot</h4>
@@ -230,7 +232,9 @@ export function RegionalComparison({ result }: { result: Analysis }) {
           ))}
         </article>
       ))}
-      <h4>One-input sensitivity · v1</h4>
+      <h4>
+        One-input sensitivity · {objective === "water.v1" ? "v1" : "leximax v2"}
+      </h4>
       <p>
         Exercise bounds of 75% and 125% of the submitted values, rounded up.
         Compare crew actions and observed branches. Timing can move even when

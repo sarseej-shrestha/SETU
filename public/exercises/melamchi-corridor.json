@@ -1,0 +1,105 @@
+{
+  "version": "corridor.v1",
+  "title": "Melamchi mobile water exercise",
+  "timezone": "Asia/Kathmandu",
+  "locations": [
+    {
+      "id": "2214345267",
+      "lon": 85.5759959,
+      "lat": 27.8295705
+    },
+    {
+      "id": "2214345262",
+      "lon": 85.5753807,
+      "lat": 27.82913
+    },
+    {
+      "id": "3477664461",
+      "lon": 85.5750819,
+      "lat": 27.8289912
+    }
+  ],
+  "legs": [
+    {
+      "from": "2214345267",
+      "to": "2214345262",
+      "travel_s": 38
+    },
+    {
+      "from": "2214345262",
+      "to": "3477664461",
+      "travel_s": 40
+    }
+  ],
+  "crews": [
+    {
+      "id": "carrier",
+      "start": "2214345267",
+      "payload_ml": 6000,
+      "available_s": 0,
+      "duty": "deliver"
+    },
+    {
+      "id": "scout",
+      "start": "2214345267",
+      "payload_ml": 0,
+      "available_s": 0,
+      "duty": "observe"
+    }
+  ],
+  "stock_ml": 10000,
+  "pack_ml": 10000,
+  "small_pack_ml": 5000,
+  "people": 35,
+  "demand_ml_person_h": 500,
+  "staffed_ml_h": 20000,
+  "horizon_s": 600,
+  "deadline_s": 300,
+  "coverage_bp": 10000,
+  "possible_closure_s": 600,
+  "observation": "accurate",
+  "inspection_s": 60,
+  "setup_s": 20,
+  "sources": {
+    "geography": {
+      "status": "sourced estimate",
+      "basis": "OpenStreetMap contributors ODbL 1.0, 61478675/0/2214345267 and 61478675/1/2214345262; https://api.openstreetmap.org/api/0.6/map?bbox=85.568,27.827,85.578,27.837",
+      "as_of": "2026-11-29T00:00:00Z"
+    },
+    "travel": {
+      "status": "exercise assumption",
+      "basis": "Scripted motor travel times; safe waiting assumed at all three nodes.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "stock": {
+      "status": "exercise assumption",
+      "basis": "Tabletop lot; two explicitly permitted sealed loads.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "demand": {
+      "status": "exercise assumption",
+      "basis": "Exercise reception group and rate; no surveyed needs.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "staffing": {
+      "status": "exercise assumption",
+      "basis": "Assumed point capacity and operating interval.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "crews": {
+      "status": "exercise assumption",
+      "basis": "Exercise roster: departure nodes, payloads and availability confirmed only in script.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "restriction": {
+      "status": "exercise assumption",
+      "basis": "Possible closure on second directed segment for the exercise horizon.",
+      "as_of": "2026-12-12T00:00:00Z"
+    },
+    "observation": {
+      "status": "exercise assumption",
+      "basis": "Scripted observer distinguishes clear and blocked; no field validation.",
+      "as_of": "2026-12-12T00:00:00Z"
+    }
+  }
+}

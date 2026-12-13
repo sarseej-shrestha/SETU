@@ -1,0 +1,822 @@
+{
+  "uncertain": {
+    "comparison": {
+      "objective": "water.leximax.v2",
+      "nominal": {
+        "water.v1": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        "water.leximax.v2": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "343/180",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        }
+      },
+      "variations": [
+        {
+          "dimension": "travel",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "49/30",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "travel",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "791/360",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "1267/720",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "1477/720",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "9/2",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "147/100",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "22/3",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "128/45",
+              "coverage": "10/11",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "37/15",
+              "coverage": "6/7",
+              "cost": 4
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [
+              "scout inspect"
+            ],
+            "branches": {
+              "blocked": [],
+              "clear": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "blocked",
+              "observation": "blocked",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 1
+            },
+            {
+              "world": "clear",
+              "observation": "clear",
+              "loss": "343/180",
+              "coverage": "1",
+              "cost": 4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "known clear": {
+    "comparison": {
+      "objective": "water.leximax.v2",
+      "nominal": {
+        "water.v1": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "343/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        "water.leximax.v2": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "343/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        }
+      },
+      "variations": [
+        {
+          "dimension": "travel",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "553/720",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "travel",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "413/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "343/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "343/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "147/200",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "79/45",
+              "coverage": "10/11",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "33/20",
+              "coverage": "6/7",
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": [
+                "carrier water (5000 mL)"
+              ]
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "343/360",
+              "coverage": "1",
+              "cost": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "comparison": {
+      "objective": "water.leximax.v2",
+      "nominal": {
+        "water.v1": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        "water.leximax.v2": {
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "variations": [
+        {
+          "dimension": "travel",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "travel",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "inspection",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "9/2",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "9/2",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "demand",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "22/3",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "22/3",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 75,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        },
+        {
+          "dimension": "capacity",
+          "percent": 125,
+          "status": "complete_within_declared_space",
+          "policy": {
+            "initial": [],
+            "branches": {
+              "unconditional": []
+            }
+          },
+          "worlds": [
+            {
+              "world": "clear",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            },
+            {
+              "world": "blocked",
+              "observation": "unconditional",
+              "loss": "35/6",
+              "coverage": "0",
+              "cost": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

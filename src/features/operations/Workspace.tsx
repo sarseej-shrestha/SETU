@@ -1,3 +1,4 @@
+import CorridorImport from "./CorridorImport";
 import { csv, readCsv } from "./regionalInputs";
 import Recovery from "./Recovery";
 import Compare from "./Compare";
@@ -151,6 +152,17 @@ function IncidentList({
   return (
     <>
       <h2>Incidents</h2>
+      {role === "coordinator" && (
+        <CorridorImport
+          key={org}
+          db={db}
+          org={org}
+          onSaved={(id) => {
+            setSelected(id);
+            setRefresh((n) => n + 1);
+          }}
+        />
+      )}
       {role === "coordinator" && (
         <details>
           <summary>Start a fresh regional exercise</summary>

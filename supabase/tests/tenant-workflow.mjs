@@ -187,20 +187,18 @@ try {
       const pilotCommander = await account("coordinator"),
         pilotField = await account("field");
       ok(
-        await admin
-          .from("memberships")
-          .insert({
-            organization_id: pilotCommander.org,
-            user_id: pilotField.id,
-            role: "field",
-          }),
+        await admin.from("memberships").insert({
+          organization_id: pilotCommander.org,
+          user_id: pilotField.id,
+          role: "field",
+        }),
       );
       execFileSync(
         enginePython,
         ["regions/robert-v1/package.py", "--install"],
         { env: engineEnv },
       );
-      const result = await verifyPilot({
+      const pilotOptions = {
         browser,
         origin: server.resolvedUrls.local[0].replace(/\/$/, ""),
         api: config.API_URL,
@@ -217,7 +215,15 @@ try {
             ["supabase/tests/process_one.py", pilotCommander.org],
             { env: engineEnv },
           ),
-      });
+      };
+      if (process.argv.includes("--corridor")) {
+        const { corridorWorkflow } = await import("./corridor-workflow.mjs");
+        console.log(
+          "Corridor receipt",
+          JSON.stringify(await corridorWorkflow(pilotOptions)),
+        );
+      }
+      const result = await verifyPilot(pilotOptions);
       console.log("Pilot lifecycle receipt", JSON.stringify(result));
     }
     if (process.argv.includes("--staging-smoke")) {
@@ -417,7 +423,7 @@ try {
     await page.reload();
     await page.waitForFunction(
       () =>
-        document.querySelector("textarea")?.value ===
+        document.querySelector("#incident-field textarea[required]")?.value ===
         "Draft before disconnection",
     );
     await page
