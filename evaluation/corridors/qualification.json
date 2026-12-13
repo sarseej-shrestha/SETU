@@ -116,7 +116,7 @@
     }
   },
   "local_checks": [
-    "47 pytest evaluation tests",
+    "47 pre-deploy evaluation tests; 48 after adding the historical command and loss regression",
     "53 Vitest tests",
     "TypeScript production build, format check, Ruff, mypy and vault validator",
     "production offline upgrade and tenant integration",
