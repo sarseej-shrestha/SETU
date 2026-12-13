@@ -523,8 +523,11 @@ export default function Compare({
         <p>
           Against the strongest adaptive comparator, leximax reduced aggregate
           modeled unmet service by 1.45% on synthetic confirmation and 5.49% in
-          the Robert road-network exercise. Both missed the 15% target. Robert
-          used mapped geography and assumed demand, capacity, travel times and
+          the Robert road-network exercise. In a later 48-request synthetic
+          corridor comparison, the strongest adaptive rule left 9.28 unmet
+          people-hours in aggregate, compared with 9.41 under leximax and 11.22
+          under v1. Lower is better. The 15% target remains unmet. Robert used
+          mapped geography and assumed demand, capacity, travel times and
           closures. Eight one-input checks per script do not measure
           combinations of changes. Field effectiveness and practitioner handover
           time remain unmeasured.
