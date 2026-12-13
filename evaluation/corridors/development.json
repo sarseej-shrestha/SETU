@@ -1,0 +1,483 @@
+{
+  "split": "development",
+  "baseline": "broad_inspection",
+  "totals": {
+    "immediate_robust": 3.943086419753086,
+    "time_aware_greedy": 3.2772222222222225,
+    "broad_inspection": 3.2772222222222225,
+    "targeted_inspection": 3.2772222222222225,
+    "wholewater.v1": 3.943086419753086,
+    "packswater.v1": 3.943086419753086,
+    "wholewater.leximax.v2": 3.6948148148148148,
+    "packswater.leximax.v2": 3.314320987654321
+  },
+  "summary": {
+    "water.v1": {
+      "whole": {
+        "net_saved_people_hours": 0.0,
+        "median": 0.0,
+        "wins": 0,
+        "ties": 16,
+        "losses": 0,
+        "worst": 0.0
+      },
+      "adaptive": {
+        "net_saved_people_hours": -0.6658641975308641,
+        "median": -0.01916666666666668,
+        "wins": 0,
+        "ties": 8,
+        "losses": 8,
+        "worst": -0.11358024691358021
+      },
+      "families": {
+        "clear": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "long closure": {
+          "net_saved_people_hours": -0.19024691358024687,
+          "median": -0.09512345679012343,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "worst": -0.11358024691358021
+        },
+        "temporary": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "slow report": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "no result": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "conflicting reports": {
+          "net_saved_people_hours": -0.09512345679012343,
+          "median": -0.04756172839506172,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "worst": -0.056790123456790076
+        },
+        "small vehicle": {
+          "net_saved_people_hours": -0.19024691358024687,
+          "median": -0.09512345679012343,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "worst": -0.11358024691358021
+        },
+        "short supply": {
+          "net_saved_people_hours": -0.19024691358024687,
+          "median": -0.09512345679012343,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "worst": -0.11358024691358021
+        }
+      },
+      "mean_delta_by_seed": {
+        "3": -0.04969135802469134,
+        "7": -0.03354166666666667
+      }
+    },
+    "water.leximax.v2": {
+      "whole": {
+        "net_saved_people_hours": 0.38049382716049374,
+        "median": 0.0,
+        "wins": 4,
+        "ties": 12,
+        "losses": 0,
+        "worst": 0.0
+      },
+      "adaptive": {
+        "net_saved_people_hours": -0.037098765432098724,
+        "median": 0.0,
+        "wins": 2,
+        "ties": 12,
+        "losses": 2,
+        "worst": -0.056790123456790076
+      },
+      "families": {
+        "clear": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "long closure": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "temporary": {
+          "net_saved_people_hours": 0.05802469135802471,
+          "median": 0.029012345679012355,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "worst": 0.027160493827160515
+        },
+        "slow report": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "no result": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "conflicting reports": {
+          "net_saved_people_hours": -0.09512345679012343,
+          "median": -0.04756172839506172,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "worst": -0.056790123456790076
+        },
+        "small vehicle": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        },
+        "short supply": {
+          "net_saved_people_hours": 0.0,
+          "median": 0.0,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "worst": 0.0
+        }
+      },
+      "mean_delta_by_seed": {
+        "3": -0.003703703703703695,
+        "7": -0.0009336419753086453
+      }
+    }
+  },
+  "rows": [
+    {
+      "family": "clear",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.12469135802469136,
+        "time_aware_greedy": 0.12469135802469136,
+        "broad_inspection": 0.12469135802469136,
+        "targeted_inspection": 0.12469135802469136,
+        "wholewater.v1": 0.12469135802469136,
+        "packswater.v1": 0.12469135802469136,
+        "wholewater.leximax.v2": 0.12469135802469136,
+        "packswater.leximax.v2": 0.12469135802469136
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "clear",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.023333333333333334,
+        "time_aware_greedy": 0.023333333333333334,
+        "broad_inspection": 0.023333333333333334,
+        "targeted_inspection": 0.023333333333333334,
+        "wholewater.v1": 0.023333333333333334,
+        "packswater.v1": 0.023333333333333334,
+        "wholewater.leximax.v2": 0.023333333333333334,
+        "packswater.leximax.v2": 0.023333333333333334
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "long closure",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.36666666666666664,
+        "time_aware_greedy": 0.25308641975308643,
+        "broad_inspection": 0.25308641975308643,
+        "targeted_inspection": 0.25308641975308643,
+        "wholewater.v1": 0.36666666666666664,
+        "packswater.v1": 0.36666666666666664,
+        "wholewater.leximax.v2": 0.25308641975308643,
+        "packswater.leximax.v2": 0.25308641975308643
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "long closure",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.12333333333333334,
+        "broad_inspection": 0.12333333333333334,
+        "targeted_inspection": 0.12333333333333334,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.12333333333333334,
+        "packswater.leximax.v2": 0.12333333333333334
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "temporary",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.19382716049382717,
+        "time_aware_greedy": 0.19382716049382717,
+        "broad_inspection": 0.19382716049382717,
+        "targeted_inspection": 0.19382716049382717,
+        "wholewater.v1": 0.19382716049382717,
+        "packswater.v1": 0.19382716049382717,
+        "wholewater.leximax.v2": 0.16666666666666666,
+        "packswater.leximax.v2": 0.16666666666666666
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "temporary",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2345679012345679,
+        "time_aware_greedy": 0.2345679012345679,
+        "broad_inspection": 0.2345679012345679,
+        "targeted_inspection": 0.2345679012345679,
+        "wholewater.v1": 0.2345679012345679,
+        "packswater.v1": 0.2345679012345679,
+        "wholewater.leximax.v2": 0.2037037037037037,
+        "packswater.leximax.v2": 0.2037037037037037
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "slow report",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.3333333333333333,
+        "time_aware_greedy": 0.3333333333333333,
+        "broad_inspection": 0.3333333333333333,
+        "targeted_inspection": 0.3333333333333333,
+        "wholewater.v1": 0.3333333333333333,
+        "packswater.v1": 0.3333333333333333,
+        "wholewater.leximax.v2": 0.3333333333333333,
+        "packswater.leximax.v2": 0.3333333333333333
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "slow report",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.2,
+        "broad_inspection": 0.2,
+        "targeted_inspection": 0.2,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.2,
+        "packswater.leximax.v2": 0.2
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "no result",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.36666666666666664,
+        "time_aware_greedy": 0.36666666666666664,
+        "broad_inspection": 0.36666666666666664,
+        "targeted_inspection": 0.36666666666666664,
+        "wholewater.v1": 0.36666666666666664,
+        "packswater.v1": 0.36666666666666664,
+        "wholewater.leximax.v2": 0.36666666666666664,
+        "packswater.leximax.v2": 0.36666666666666664
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "no result",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.2,
+        "broad_inspection": 0.2,
+        "targeted_inspection": 0.2,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.2,
+        "packswater.leximax.v2": 0.2
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "conflicting reports",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.36666666666666664,
+        "time_aware_greedy": 0.30987654320987656,
+        "broad_inspection": 0.30987654320987656,
+        "targeted_inspection": 0.30987654320987656,
+        "wholewater.v1": 0.36666666666666664,
+        "packswater.v1": 0.36666666666666664,
+        "wholewater.leximax.v2": 0.36666666666666664,
+        "packswater.leximax.v2": 0.36666666666666664
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "conflicting reports",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.16166666666666665,
+        "broad_inspection": 0.16166666666666665,
+        "targeted_inspection": 0.16166666666666665,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.2,
+        "packswater.leximax.v2": 0.2
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "small vehicle",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.36666666666666664,
+        "time_aware_greedy": 0.25308641975308643,
+        "broad_inspection": 0.25308641975308643,
+        "targeted_inspection": 0.25308641975308643,
+        "wholewater.v1": 0.36666666666666664,
+        "packswater.v1": 0.36666666666666664,
+        "wholewater.leximax.v2": 0.36666666666666664,
+        "packswater.leximax.v2": 0.25308641975308643
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "small vehicle",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.12333333333333334,
+        "broad_inspection": 0.12333333333333334,
+        "targeted_inspection": 0.12333333333333334,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.2,
+        "packswater.leximax.v2": 0.12333333333333334
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "short supply",
+      "seed": 3,
+      "loss_people_hours": {
+        "immediate_robust": 0.36666666666666664,
+        "time_aware_greedy": 0.25308641975308643,
+        "broad_inspection": 0.25308641975308643,
+        "targeted_inspection": 0.25308641975308643,
+        "wholewater.v1": 0.36666666666666664,
+        "packswater.v1": 0.36666666666666664,
+        "wholewater.leximax.v2": 0.36666666666666664,
+        "packswater.leximax.v2": 0.25308641975308643
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    },
+    {
+      "family": "short supply",
+      "seed": 7,
+      "loss_people_hours": {
+        "immediate_robust": 0.2,
+        "time_aware_greedy": 0.12333333333333334,
+        "broad_inspection": 0.12333333333333334,
+        "targeted_inspection": 0.12333333333333334,
+        "wholewater.v1": 0.2,
+        "packswater.v1": 0.2,
+        "wholewater.leximax.v2": 0.2,
+        "packswater.leximax.v2": 0.12333333333333334
+      },
+      "exact_rank_mismatch": {
+        "water.v1": false,
+        "water.leximax.v2": false
+      }
+    }
+  ],
+  "checked_violations": 0
+}

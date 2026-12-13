@@ -109,9 +109,9 @@ def exact(case, objective):
 
 def measure(family, seed):
     data = scenario(family, seed)
-    old = b.PlannerInput.model_validate(data).case()
+    old = b.PlannerInput.model_validate_json(json.dumps(data)).case()
     data["actions"][0]["alternate_loads_ml"] = [450]
-    case = b.PlannerInput.model_validate(data).case()
+    case = b.PlannerInput.model_validate_json(json.dumps(data)).case()
     policies = {k: b.baseline(case, k) for k in b.BASELINES}
     scores = {}
     gaps = {}
