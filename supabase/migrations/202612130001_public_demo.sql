@@ -25,7 +25,7 @@ revoke all on function setu_private.cleanup_public_demos() from public,anon,auth
 
 create function public.public_demo(token uuid,command text,args jsonb default '{}') returns jsonb
 language plpgsql security definer set search_path='' as $$
-declare d setu_private.public_demos; result jsonb; p record; pairs text; doc jsonb; fresh boolean:=false;
+declare d setu_private.public_demos; result jsonb; proc record; pairs text; doc jsonb; fresh boolean:=false;
 begin
  if token is null or octet_length(args::text)>12000 then raise exception 'Invalid demo request';end if;
  perform pg_advisory_xact_lock(13495244);
@@ -63,6 +63,9 @@ begin
    update public.memberships set role=args->>'role' where organization_id=d.org and user_id=d.actor;
    return jsonb_build_object('role',args->>'role');
  end if;
+ if command='get_recovery' then
+ return (select jsonb_build_object('revision',i.revision,'after_action',i.after_action,'tasks',coalesce((select jsonb_agg(to_jsonb(t)) from public.recovery_tasks t where (t.organization_id,t.incident_id)=(d.org,d.incident)),'[]')) from public.incidents i where (i.organization_id,i.id)=(d.org,d.incident));
+ end if;
  if command not in ('get_operational_state','submit_observation','review_evidence','compare_objective','issue_demo_wake','approve_objective','record_observation','set_assignment_owner','update_assignment','report_assignment_progress','get_recovery','recovery_command','get_handover') then raise exception 'Demo operation unavailable';end if;
  if d.writes>=100 or (command='compare_objective' and d.solves>=6) then raise exception 'Demo request limit reached';end if;
  if command not in ('get_operational_state','get_recovery','get_handover') then
@@ -71,11 +74,20 @@ begin
  args:=args||jsonb_build_object('org',d.org,'incident',d.incident,'request',gen_random_uuid());
  if command='set_assignment_owner' then args:=args||jsonb_build_object('field_user',d.actor);end if;
  if command='recovery_command' then args:=args||jsonb_build_object('owner_id',d.actor);end if;
+ if command='compare_objective' then
+ perform setu_private.authorize(d.org,array['coordinator']);
+ insert into public.planning_inputs(organization_id,incident_id,input_revision,snapshot)
+ select d.org,d.incident,i.revision,p.snapshot||jsonb_build_object('input_revision',i.revision)
+ from public.incidents i cross join lateral(select snapshot from public.planning_inputs p where (p.organization_id,p.incident_id)=(d.org,d.incident) order by input_revision desc limit 1)p
+ where (i.organization_id,i.id)=(d.org,d.incident) and i.revision=(args->>'expected')::bigint
+ and not exists(select from public.assignments a where (a.organization_id,a.incident_id)=(d.org,d.incident))
+ on conflict do nothing;
+ end if;
  if command='compare_objective' and (args->>'objective'<>'water.leximax.v2' or (args->>'deadline')::int>600) then raise exception 'Unsupported demo solve';end if;
- select pr.oid,pr.proargnames,pr.proargtypes into strict p from pg_proc pr join pg_namespace ns on ns.oid=pr.pronamespace where ns.nspname='public' and pr.proname=command;
+ select pr.oid,pr.proargnames,pr.proargtypes into strict proc from pg_proc pr join pg_namespace ns on ns.oid=pr.pronamespace where ns.nspname='public' and pr.proname=command;
  select string_agg(case when typ::regtype::text='text[]' then format('%I := ARRAY(select jsonb_array_elements_text(%L::jsonb))',name,(args->name)::text) else format('%I := %L::%s',name,case when typ::regtype::text='jsonb' then (args->name)::text else args->>name end,typ::regtype) end,',')
- into pairs from unnest(p.proargnames,p.proargtypes::oid[]) as a(name,typ) where args?name;
- execute format('select public.%I(%s)',command,pairs) into result;
+ into pairs from unnest(proc.proargnames,proc.proargtypes::oid[]) as a(name,typ) where args?name;
+ execute format('select to_jsonb(public.%I(%s))',command,pairs) into result;
  return result;
 end $$;
 create table setu_private.public_demo_template(document jsonb not null);

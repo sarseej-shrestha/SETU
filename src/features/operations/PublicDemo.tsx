@@ -2,7 +2,6 @@ import { useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { BridgeMark } from "./Atlas";
 import type { State } from "./Compare";
-import scenario from "../../../public/exercises/melamchi-corridor.json";
 import "./workspace.css";
 const db = createClient(
   import.meta.env.VITE_SUPABASE_URL,
@@ -331,6 +330,21 @@ export default function PublicDemo() {
                       )
                       .join(" / ")}
                   </p>
+                  {role === "field" && a.state === "underway" && (
+                    <button
+                      onClick={() =>
+                        void action(async () => {
+                          await rpc("report_assignment_progress", {
+                            assignment: a.id,
+                            kind: "progress",
+                            note,
+                          });
+                        })
+                      }
+                    >
+                      Report progress
+                    </button>
+                  )}
                   {role === "field" && (
                     <>
                       {["reserved", "acknowledged", "underway"].includes(
@@ -528,7 +542,7 @@ export default function PublicDemo() {
       </div>
       <footer className="atlas-footer">
         Sarseej Shrestha and Raman · Southeastern Louisiana University ·
-        Exercise use only
+        Exercise use only · Demo edition 2
       </footer>
     </main>
   );
