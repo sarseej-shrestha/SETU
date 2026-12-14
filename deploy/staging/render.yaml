@@ -15,12 +15,18 @@ services:
         sync: false
     routes:
       - type: rewrite
+        source: /demo
+        destination: /index.html
+      - type: rewrite
         source: /operations
         destination: /index.html
       - type: rewrite
         source: /operations/*
         destination: /index.html
     headers:
+      - path: /demo
+        name: Cache-Control
+        value: no-cache
       - path: /
         name: Cache-Control
         value: no-cache
