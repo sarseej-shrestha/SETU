@@ -704,6 +704,54 @@ main.operations-workspace {
 .satellite-view img {
   max-width: 100%;
   height: auto;
+  display: block;
+}
+.imagery-compare {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #1a2420;
+}
+.imagery-compare > img {
+  width: 100%;
+}
+.imagery-before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--swipe, 55%)) 0 0);
+}
+.imagery-before::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--swipe, 55%);
+  width: 2px;
+  background: #fffef9;
+}
+.imagery-before img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imagery-tag {
+  position: absolute;
+  bottom: 8px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  background: rgba(25, 47, 38, 0.82);
+  color: #fffef9;
+  pointer-events: none;
+}
+.imagery-tag.before {
+  left: 8px;
+}
+.imagery-tag.after {
+  right: 8px;
+}
+.satellite-view input[type="range"] {
+  width: 100%;
+  margin-top: 8px;
 }
 .exposure-map {
   display: block;

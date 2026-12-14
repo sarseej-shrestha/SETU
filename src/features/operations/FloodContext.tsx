@@ -166,6 +166,7 @@ export function Satellite({
   setSelected: (s: string) => void;
 }) {
   const [date, setDate] = useState("2021-06-24");
+  const [swipe, setSwipe] = useState(55);
   const extent = data.extent;
   const xy = (p: number[]) => [
     ((p[0] - extent[0]) / (extent[2] - extent[0])) * 500,
@@ -188,22 +189,49 @@ export function Satellite({
     <>
       <h3>Historical satellite observations</h3>
       <label>
-        Regional image date
+        Focus date for extent overlay
         <select value={date} onChange={(e) => setDate(e.target.value)}>
           <option>2021-06-14</option>
           <option>2021-06-24</option>
         </select>
       </label>
       <figure className="satellite-view">
-        <img
-          src={"/melamchi/" + date + ".jpg"}
-          width="360"
-          height="336"
-          alt={"Terra MODIS true color over the Melamchi region on " + date}
-        />
+        <div
+          className="imagery-compare"
+          style={{ ["--swipe" as string]: swipe + "%" }}
+        >
+          <img
+            src="/melamchi/2021-06-24.jpg"
+            width="360"
+            height="336"
+            alt="Terra MODIS true color over Melamchi on 2021-06-24"
+          />
+          <div className="imagery-before" aria-hidden="true">
+            <img
+              src="/melamchi/2021-06-14.jpg"
+              width="360"
+              height="336"
+              alt=""
+            />
+          </div>
+          <span className="imagery-tag before">14 Jun</span>
+          <span className="imagery-tag after">24 Jun</span>
+        </div>
+        <label>
+          Before / after imagery position
+          <input
+            type="range"
+            min="8"
+            max="92"
+            value={swipe}
+            onChange={(e) => setSwipe(Number(e.target.value))}
+            aria-valuetext={`${swipe}% before image visible`}
+          />
+        </label>
         <figcaption>
-          NASA GIBS Terra MODIS true color, 250 m source layer. Both dates use
-          the same WGS84 bounds. Cloud and coarse resolution limit road
+          NASA GIBS Terra MODIS true color, 250 m source layer, shared WGS84
+          bounds 85.50–85.65 E, 27.77–27.91 N. Visual comparison only — not
+          change detection. Cloud and coarse resolution limit road
           interpretation. Acquisition time within each daily composite is
           unavailable.
         </figcaption>
