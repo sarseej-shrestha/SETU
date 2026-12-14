@@ -690,3 +690,26 @@ main.operations-workspace {
   background: #192f26;
   min-height: 180px;
 }
+.lifecycle-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.satellite-view {
+  max-width: 400px;
+}
+.satellite-view img {
+  max-width: 100%;
+  height: auto;
+}
+.exposure-map {
+  display: block;
+  width: min(100%, 420px);
+  background: var(--wash);
+}
+.public-demo h2 {
+  scroll-margin-top: 110px;
+}

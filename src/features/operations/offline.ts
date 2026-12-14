@@ -90,6 +90,22 @@ export async function synchronize(
     throw new Error(
       "Organization membership could not be verified. Queued work is saved.",
     );
+  return synchronizeOutbox(s, force, (item) =>
+    db.rpc(item.command, item.payload),
+  );
+}
+export async function synchronizeOutbox(
+  s: Scope,
+  force: boolean,
+  send: (
+    item: Entry,
+  ) => PromiseLike<{
+    data: unknown;
+    error: { message: string } | null;
+    status: number;
+  }>,
+) {
+  if (!navigator.onLine) return;
   const store = await storage;
   for (const item of await entries(s)) {
     if (
@@ -107,7 +123,7 @@ export async function synchronize(
     item.attempts = latest.attempts + 1;
     await claim.store.put(item);
     await claim.done;
-    const response = await db.rpc(item.command, item.payload);
+    const response = await send(item);
     if (!response.error) {
       item.state = "accepted";
       item.detail = "Accepted by server";
