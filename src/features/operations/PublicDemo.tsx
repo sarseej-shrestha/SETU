@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { createClient } from "@supabase/supabase-js";
-import { BridgeMark } from "./Atlas";
+import { BridgeMark, CorridorPlate, PackFit } from "./Atlas";
 import type { State } from "./Compare";
+import scenario from "../../../public/exercises/melamchi-corridor.json";
 import "./workspace.css";
+function decimal(value: string) {
+  const [a, b = "1"] = String(value).split("/");
+  return (Number(a) / Number(b)).toFixed(2);
+}
 const db = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
@@ -129,6 +134,22 @@ export default function PublicDemo() {
                 Restart exercise
               </button>
             </div>
+            <p className="next-action">
+              <strong>Next action</strong>
+              {state.reports.some((r) => r.review === "pending")
+                ? "Review both disputed reports."
+                : !run
+                  ? "Request a live policy comparison."
+                  : !assignments.length
+                    ? "Review the outcomes and approve policy 1 to try conditional delivery."
+                    : assignments.some(
+                          (a) => !["completed", "cancelled"].includes(a.state),
+                        )
+                      ? role === "coordinator"
+                        ? "Record the inspection outcome, then switch to the field role."
+                        : "Acknowledge, start and complete each crew assignment. Enter actual carrier consumption."
+                      : "Switch to commander, resolve the recovery follow-up and close the exercise."}
+            </p>
             <nav aria-label="Demo steps">
               {["Evidence", "Decisions", "Execution", "Recovery"].map(
                 (x, i) => (
@@ -190,6 +211,14 @@ export default function PublicDemo() {
                 </article>
               ))}
               <h2 id="demo-1">2 · Compare response policies</h2>
+              <CorridorPlate setup={scenario} />
+              <PackFit setup={scenario} />
+              <p>
+                The possible full-horizon closure makes immediate delivery
+                infeasible across both modeled states. Compare safe waiting with
+                inspection and conditional delivery. A clear report releases the
+                carrier; a blocked report keeps it at the depot.
+              </p>
               <p>
                 35 people at an illustrative 500 mL per person-hour. The 10 L
                 pack exceeds the carrier’s 6 L limit; the 5 L pack fits.
