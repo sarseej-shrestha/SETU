@@ -22,6 +22,7 @@ type Assignment = {
   revision: number;
   state: string;
   assignee: string | null;
+  observed?: string;
   commands: {
     crew: string;
     initial: Command[];
@@ -29,6 +30,56 @@ type Assignment = {
     planning_clock: string;
   };
 };
+function FieldOrder({ assignment: a }: { assignment: Assignment }) {
+  const branch = a.observed ?? "unconditional";
+  const visible = [
+    ...a.commands.initial,
+    ...(a.commands.branches.find(([label]) => label === branch)?.[1] ?? []),
+  ].filter((c) => c.crew === a.commands.crew);
+  const conditional = a.commands.branches.some(
+    ([label]) => label !== "unconditional",
+  );
+  return (
+    <div className="field-order">
+      <span className="atlas-label">
+        {a.observed
+          ? "Recorded inspection · " + a.observed
+          : conditional
+            ? "Initial orders · outcome unavailable in this snapshot"
+            : "Issued orders"}
+      </span>
+      {visible.length ? (
+        visible.map((c) => (
+          <p key={c.action + "-" + c.start_s}>
+            <b>
+              {c.action === "water"
+                ? "Deliver water"
+                : c.action === "inspect"
+                  ? "Inspect access"
+                  : c.action}
+            </b>{" "}
+            · node {c.target_node ?? "unrecorded"}
+            <br />
+            {c.load_ml === undefined
+              ? "Load unrecorded"
+              : c.load_ml === 0
+                ? "No water load"
+                : (c.load_ml / 1000).toLocaleString("en-US", {
+                    maximumFractionDigits: 3,
+                  }) + " L water load"}{" "}
+            · seconds {c.start_s}–{c.finish_s}
+          </p>
+        ))
+      ) : (
+        <p>
+          {conditional && !a.observed
+            ? "No departure order for this crew ahead of the observation."
+            : "Wait or continue existing work."}
+        </p>
+      )}
+    </div>
+  );
+}
 export default function Assignments({
   db,
   scope,
@@ -64,17 +115,31 @@ export default function Assignments({
         }
         return;
       }
-      const { data, error } = await db
-        .from("assignments")
-        .select("id,revision,state,assignee,commands,decision")
-        .eq("organization_id", scope.org)
-        .eq("incident_id", scope.incident)
-        .order("id");
+      // Read the assignment and its recorded branch at the same incident revision.
+      const { data: state, error } = await db.rpc("get_operational_state", {
+        org: scope.org,
+        incident: scope.incident,
+      });
       if (!active) return;
       if (error) {
         setMessage(error.message);
         return;
       }
+      const observations: import("./Compare").State["observations"] =
+        state.observations;
+      const data = state.assignments.map(
+        (a: Assignment & { run_id: string; policy_hash: string }) => ({
+          id: a.id,
+          revision: a.revision,
+          state: a.state,
+          assignee: a.assignee,
+          commands: a.commands,
+          decision: a.decision,
+          observed: observations.find(
+            (o) => o.run_id === a.run_id && o.policy_hash === a.policy_hash,
+          )?.outcome,
+        }),
+      );
       await cacheSnapshot(key, data);
       if (active) {
         setItems(data);
@@ -157,6 +222,7 @@ export default function Assignments({
           <strong>
             {a.commands.crew} · {a.state}
           </strong>
+          <FieldOrder assignment={a} />
           {(a.assignee === scope.user || coordinator) &&
             ["reserved", "acknowledged", "underway"].includes(a.state) && (
               <p className="assignment-next">
@@ -186,31 +252,34 @@ export default function Assignments({
             </details>
           )}
 
-          {a.commands.initial
-            .filter((c) => c.crew === a.commands.crew)
-            .map((c) => (
-              <p key={c.action}>
-                {c.action} → {c.target_node ?? "destination unrecorded"} ·{" "}
-                {c.load_ml ?? 0} mL · {c.start_s}–{c.finish_s} s
+          <details>
+            <summary>All planned branches</summary>
+            {a.commands.initial
+              .filter((c) => c.crew === a.commands.crew)
+              .map((c) => (
+                <p key={c.action}>
+                  {c.action} → {c.target_node ?? "destination unrecorded"} ·{" "}
+                  {c.load_ml ?? 0} mL · {c.start_s}–{c.finish_s} s
+                </p>
+              ))}
+            {a.commands.branches.map(([o, cs]) => (
+              <p key={o}>
+                {o} ·{" "}
+                {cs
+                  .filter((c) => c.crew === a.commands.crew)
+                  .map(
+                    (c) =>
+                      c.action +
+                      " → " +
+                      (c.target_node ?? "destination unrecorded") +
+                      " · " +
+                      (c.load_ml ?? 0) +
+                      " mL",
+                  )
+                  .join(", ") || "Wait or continue current work"}
               </p>
             ))}
-          {a.commands.branches.map(([o, cs]) => (
-            <p key={o}>
-              {o} ·{" "}
-              {cs
-                .filter((c) => c.crew === a.commands.crew)
-                .map(
-                  (c) =>
-                    c.action +
-                    " → " +
-                    (c.target_node ?? "destination unrecorded") +
-                    " · " +
-                    (c.load_ml ?? 0) +
-                    " mL",
-                )
-                .join(", ") || "Wait or continue current work"}
-            </p>
-          ))}
+          </details>
           {(coordinator || a.assignee === scope.user) && (
             <>
               {coordinator && a.state === "reserved" && (

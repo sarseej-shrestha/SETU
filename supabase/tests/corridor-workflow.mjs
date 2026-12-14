@@ -190,6 +190,14 @@ export async function corridorWorkflow({
     await b
       .getByRole("button", { name: "Acknowledge assignment", exact: true })
       .waitFor();
+    await b
+      .locator(".field-order")
+      .getByText("Recorded inspection · clear")
+      .waitFor();
+    await b
+      .locator(".field-order")
+      .getByText(/5 L water load/)
+      .waitFor();
     if (captureAssignment) await captureAssignment(b);
     await click(b, "Acknowledge assignment");
     await click(b, "Start assignment");

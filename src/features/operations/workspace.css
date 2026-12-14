@@ -655,3 +655,17 @@ main.operations-workspace {
     margin-left: 0 !important;
   }
 }
+.field-order {
+  background: var(--wash);
+  border-top: 1px solid var(--rule);
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.field-order b {
+  font-size: 1.1rem;
+}
+@media (max-width: 520px) {
+  .operations-workspace .point-list button {
+    min-height: 44px;
+  }
+}
