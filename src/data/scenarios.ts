@@ -57,17 +57,20 @@ const links: [number, number, number, number, boolean?][] = [
   [6, 9, 140, 85, true],
   [5, 6, 200, 100, true],
 ];
+const valleyPopulations = [
+  950, 1350, 2400, 860, 1560, 2850, 1220, 740, 1140, 1830, 0, 0, 0, 0,
+];
 function create(id: string, nepal = false): Scenario {
   const nodes: Place[] = positions.map((xy, i) => ({
     id: `n${i}`,
     name: nepal
       ? [
-          "West ridge",
-          "Upper valley",
+          "Helambu ridge",
+          "Timbu terrace",
           "Riverside east",
           "Eastern terrace",
           "Lower ridge",
-          "Valley center",
+          "Melamchi bazaar",
           "East bank",
           "Lowland community",
           "Southern terrace",
@@ -79,44 +82,49 @@ function create(id: string, nepal = false): Scenario {
         ][i]
       : names[i],
     kind: i < 10 ? "community" : i < 12 ? "hospital" : "shelter",
-    population: populations[i],
+    population: (nepal ? valleyPopulations : populations)[i],
     xy,
     coordinates: nepal
-      ? [85.28 + xy[0] / 10000, 27.72 - xy[1] / 10000]
+      ? [85.52 + xy[0] / 10000, 27.87 - xy[1] / 10000]
       : [-90.51 + xy[0] / 10000, 30.56 - xy[1] / 10000],
   }));
-  const roads: Road[] = links.map(([a, b, cost, damage, bridge], i) => ({
-    id: `r${i}`,
-    name: bridge
-      ? [
-          "West canal bridge",
-          "South crossing",
-          "North river bridge",
-          "Lower river bridge",
-          "Central river bridge",
-        ][[4, 11, 12, 19, 20].indexOf(i)]
-      : `${nodes[a].name.split(" ")[0]}–${nodes[b].name.split(" ")[0]} link`,
-    from: `n${a}`,
-    to: `n${b}`,
-    bridge: !!bridge,
-    cost,
-    damage,
-    minutes: Math.round(
-      Math.hypot(
-        positions[a][0] - positions[b][0],
-        positions[a][1] - positions[b][1],
-      ) / 35,
-    ),
-  }));
+  const roads: Road[] = links.map(([a, endpoint, cost, damage, bridge], i) => {
+    const b = nepal && i === 18 ? 2 : endpoint;
+    return {
+      id: `r${i}`,
+      name: bridge
+        ? [
+            "West canal bridge",
+            "South crossing",
+            "North river bridge",
+            "Lower river bridge",
+            "Central river bridge",
+          ][[4, 11, 12, 19, 20].indexOf(i)]
+        : `${nodes[a].name}–${nodes[b].name} link`,
+      from: `n${a}`,
+      to: `n${b}`,
+      bridge: !!bridge,
+      cost: nepal ? Math.round(cost * 0.7) : cost,
+      damage,
+      minutes: Math.round(
+        Math.hypot(
+          positions[a][0] - positions[b][0],
+          positions[a][1] - positions[b][1],
+        ) / 35,
+      ),
+    };
+  });
   return {
     id,
-    name: nepal ? "Nepal · Valley resilience" : "Louisiana · Tangipahoa Parish",
+    name: nepal ? "Nepal · Melamchi Valley" : "Louisiana · Tangipahoa Parish",
     subtitle: nepal
-      ? "Illustrative monsoon scenario"
+      ? "Illustrative monsoon scenario · Melamchi Valley"
       : "Hammond regional planning area",
     nodes,
     roads,
-    disruptions: ["r12", "r11", "r20", "r17", "r15", "r19"],
+    disruptions: nepal
+      ? ["r11", "r12", "r20", "r14", "r15"]
+      : ["r12", "r11", "r20", "r17", "r15", "r19"],
     river: [
       [540, 0],
       [510, 120],

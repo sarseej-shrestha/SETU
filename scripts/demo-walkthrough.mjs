@@ -146,7 +146,9 @@ export async function walkthrough(
     "02-anticipate.png",
   );
   await at(25);
-  await click(nav("Apply simulated impact"));
+  await click(nav("Run Disaster Simulation"));
+  await click(nav("Step 3: Disaster impact"));
+  await click(nav("Close guided demo"));
   await visibleMetric("Essential-service access", `${impact.coverage}%`);
   await caption(
     "RESPOND — Analyze disrupted access",

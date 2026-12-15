@@ -99,7 +99,7 @@ describe("Rendered application consistency", () => {
     expect(container.textContent).toContain(
       `${p.evaluated} affordable subsets evaluated`,
     );
-    await click("Next step");
+    await click("Apply recommended plan");
     expect(metric("Essential-service access")).toBe(
       `${p.best.metrics.coverage}%`,
     );
@@ -119,12 +119,10 @@ describe("Rendered application consistency", () => {
     await click("Apply recommended plan");
     expect(metric("Essential-service access")).toBe("100%");
     expect((container.querySelector("#budget") as HTMLInputElement).value).toBe(
-      String(
-        300 -
-          optimize(scenarios[0], stepState(scenarios[0], 2).statuses, 300).best
-            .cost,
-      ),
+      "300",
     );
+    expect(container.textContent).toContain("$60k unspent");
+    expect(container.textContent).not.toContain("Restore 0 communities");
   });
   it("changes status, excludes uncertainty, and calculates a route", async () => {
     await click("Run Disaster Simulation");
@@ -162,7 +160,11 @@ describe("Rendered application consistency", () => {
   });
   it("previous guided step reconstructs disruption after recovery", async () => {
     await click("Run Disaster Simulation");
-    await click("Step 7: Recovery");
+    expect((button("Step 7: Recovery") as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+    await click("Step 6: Restoration optimization");
+    await click("Apply recommended plan");
     expect(metric("Essential-service access")).toBe("100%");
     await click("Previous");
     expect(metric("Infrastructure disruptions")).toBe("6");

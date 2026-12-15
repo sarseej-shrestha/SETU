@@ -8,7 +8,7 @@
   --surface-raised: #20372a;
   --text-primary: #e4eee8;
   --text-secondary: #b9cdc0;
-  --text-muted: #abc1b2;
+  --text-muted: #c7dacf;
   --border: #779584;
   --border-subtle: #3e5749;
   --accent: #91dfb9;
@@ -1356,7 +1356,9 @@ tbody tr:hover {
     display: none;
   }
   .nav {
-    font-size: 0;
+    font-size: 11px;
+    flex-direction: column;
+    gap: 4px;
     justify-content: center;
     padding: 15px 0;
   }
@@ -1426,6 +1428,8 @@ tbody tr:hover {
     justify-content: space-between;
   }
   .top-actions select {
+    min-width: 0;
+    flex: 1;
     max-width: 225px;
   }
   .simulation-status {
@@ -1670,3 +1674,4 @@ input[type="range"]::-webkit-slider-runnable-track {
 input[type="range"]::-webkit-slider-thumb {
   margin-top: -5px;
 }
+.page-heading .stakes { border-left: 3px solid currentColor; padding-left: .75rem; font-weight: 600; }

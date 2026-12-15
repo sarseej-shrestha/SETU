@@ -52,6 +52,7 @@ try {
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   assert.equal(await metric("Infrastructure disruptions"), "6");
   assert.equal(await metric("Communities connected"), "5 / 10");
+  assert.equal(await metric("Essential-service access"), "58%");
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.screenshot({
     path: "demo-assets/.qa/03-respond.png",
@@ -60,11 +61,17 @@ try {
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.getByRole("heading", { name: "Restore 5 communities" }).waitFor();
+  const comparison = await page.locator(".comparison").innerText();
+  assert.ok(comparison.includes("$240k · 2 repairs · 100% access"));
+  assert.ok(comparison.includes("$285k · 2 repairs"));
+  console.log(comparison);
   await page.screenshot({
     path: "demo-assets/.qa/04-recover.png",
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Next step", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Apply recommended plan", exact: true })
+    .click();
   assert.equal(await metric("Essential-service access"), "100%");
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.getByRole("button", { name: "Finish & reset" }).click();
@@ -79,7 +86,7 @@ try {
   assert.equal(await metric("Essential-service access"), "100%");
   assert.equal(
     await page.getByLabel("Available restoration budget ($1,000)").inputValue(),
-    "60",
+    "300",
   );
   await page
     .getByRole("button", { name: "Reset scenario", exact: true })
@@ -96,7 +103,12 @@ try {
   await context.setOffline(true); // All code/data is already loaded; run complete lifecycle offline.
   await page.getByRole("button", { name: "Run Disaster Simulation" }).click();
   for (let i = 0; i < 7; i++)
-    await page.getByRole("button", { name: "Next step", exact: true }).click();
+    await page
+      .getByRole("button", {
+        name: i === 5 ? "Apply recommended plan" : "Next step",
+        exact: true,
+      })
+      .click();
   assert.equal(await metric("Essential-service access"), "100%");
   assert.deepEqual(unexpected, []);
   assert.deepEqual(errors, []);
