@@ -246,6 +246,7 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
                     <div
                       className={`hist-bar ${i ? "hist-gray" : "hist-blue"}`}
                       style={{ height: `${height}px` }}
+                      data-empty={n === 0 ? "" : undefined}
                     ></div>
                     <span className="hist-count">{n}</span>
                     <span className="hist-interval">

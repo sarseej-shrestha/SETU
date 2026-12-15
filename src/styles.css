@@ -2525,7 +2525,7 @@ h3 {
   background: transparent;
   border: 1px dashed var(--severity-first);
 }
-.hist-bar[style*="0px"] {
+.hist-bar[data-empty] {
   border: 0;
 }
 .hist-interval {
@@ -2573,4 +2573,37 @@ h3 {
 .app-shell button:disabled,
 .app-shell .budget-presets button:disabled {
   color: var(--text-secondary);
+}
+.map-section .map-frame {
+  flex: none;
+  min-height: 0;
+  height: clamp(320px, 56dvh, 680px);
+}
+.view-overview .map-frame {
+  height: clamp(320px, 72dvh, 780px);
+}
+.map-section .network-map {
+  height: 100%;
+  max-height: none;
+}
+.app-shell .step-dots button {
+  min-height: 16px;
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 850px) {
+  .map-section .map-frame {
+    height: clamp(240px, 60vw, 390px);
+  }
+  .map-controls,
+  .map-legend {
+    position: absolute;
+  }
+  .map-controls {
+    flex-direction: column;
+  }
+  .map-controls button {
+    min-width: 28px;
+    min-height: 28px;
+  }
 }
