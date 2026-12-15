@@ -32,7 +32,14 @@ try {
   );
   await click("Run simulation");
   assert.equal(await metric("Essential-service access"), "100%");
-  for (let i = 0; i < 5; i++) await click("Next step");
+  await click("Next step");
+  await click("Next step");
+  assert.equal(await page.locator(".incident-timeline li").count(), 6);
+  assert.match(
+    await page.locator(".incident-timeline").innerText(),
+    /SIMULATED · Exercise replay/,
+  );
+  for (let i = 0; i < 3; i++) await click("Next step");
   assert.equal(await metric("Essential-service access"), "58%");
   assert.equal(await metric("Communities connected"), "5/10");
   assert.equal(await button("Next step").count(), 0);
@@ -43,6 +50,16 @@ try {
   assert.match(work, /East Hammond–Southeast community link\s+\$120k/);
   assert.match(work, /Unspent\s+\$60k/);
   assert.match(await page.locator(".proof").innerText(), /Seed 2026/);
+  assert.match(await page.locator(".proof").innerText(), /86\.2%/);
+  assert.match(
+    await page.locator(".optimization-result").innerText(),
+    /Restore 5 communities\s+\+8,300/,
+  );
+  assert.equal(await metric("Infrastructure disruptions"), "6");
+  assert.match(
+    await page.locator(".status-strip").innerText(),
+    /11,400\/19,700/,
+  );
   assert.match(
     comparison,
     /Severity-first\s+\+3 communities\s+\$285k · 2 repairs · 85% access/,

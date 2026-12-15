@@ -36,11 +36,10 @@ export default function Appendix() {
   }
   return (
     <section className="evidence">
-      <h2>Measure the exact solver</h2>
+      <h2>Solver benchmark</h2>
       <p>
-        Generated chains of 100, 1,000 and 5,000 nodes. Three equally priced
-        closures, all affordable. One timed optimizer call per size in a worker,
-        excluding graph generation. Timings vary by device.
+        Synthetic chains · 100 / 1,000 / 5,000 nodes · three affordable
+        closures. Worker timing excludes graph generation.
       </p>
       <button
         className="secondary"
@@ -73,42 +72,33 @@ export default function Appendix() {
         </div>
       ) : null}
       <p>
-        With k closures the worst case is 2ᵏ subsets. The frontier stops at{" "}
-        {limit} candidates. The optimizer itself has no hard cutoff and prunes
-        over-budget branches only. These runs measure node growth, not large
-        candidate sets.
-      </p>
-      <p>
-        Proposed scaling path · prune provably irrelevant candidates, then use
-        branch-and-bound or integer programming. If time expires, compare a
-        feasible greedy score to a valid upper bound and disclose the remaining
-        gap. These fallbacks are not implemented.
+        Worst case · 2ᵏ subsets for k closures. Frontier display limit · {limit}{" "}
+        candidates.
       </p>
       <h2>Evidence pack · {version.slice(0, 10)}</h2>
-      <p>
-        Graph tests cover reachability and exact search. Scenario tests cover
-        budget and approval. Analysis tests check dominance, uncertainty and
-        gauge validation. Browser checks exercise the public flow and offline
-        reload.
-      </p>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Coverage</th>
+            <td>Reachability · exact search · budget · approval</td>
+          </tr>
+          <tr>
+            <th scope="row">Analysis</th>
+            <td>Dominance · uncertainty · gauge validation</td>
+          </tr>
+          <tr>
+            <th scope="row">Browser</th>
+            <td>Guided scenarios · offline reload · export</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
         <a
-          href={
-            repo +
-            "/actions/workflows/verify.yml?branch=release%2Fdecember-2026"
-          }
+          href={repo + "/actions/workflows/verify.yml"}
           target="_blank"
           rel="noreferrer"
         >
           Release verification logs
-        </a>{" "}
-        ·{" "}
-        <a
-          href={repo + "/commit/ba357ef705bc127b03bfd92c89469ed88c637825"}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Rollback ba357ef
         </a>
       </p>
       <div className="audit-scroll">
@@ -125,7 +115,7 @@ export default function Appendix() {
             <tr>
               <td>Stage / flow</td>
               <td>USGS · real</td>
-              <td>On Anticipate open or refresh</td>
+              <td>Five-minute polling · on refresh</td>
               <td>Site, units, time, stale flag</td>
             </tr>
             <tr>
@@ -150,10 +140,8 @@ export default function Appendix() {
         </table>
       </div>
       <p>
-        JSON exports include exercise actor, revision, UTC timestamp, synthetic
-        inputs and a SHA-256 checksum of the compact JSON without the checksum
-        field. This checks integrity only. Live gauges are excluded from
-        decisions.
+        Export provenance · actor, Git revision, UTC time, exercise inputs and
+        SHA-256. Live observations are separate from the exercise network.
       </p>
     </section>
   );

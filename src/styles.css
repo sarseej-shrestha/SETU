@@ -2788,3 +2788,232 @@ h3 {
     padding: 0;
   }
 }
+
+.console-shell .view-anticipate {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+}
+.monitor-panel {
+  margin-bottom: 12px;
+}
+.monitor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+.monitor-heading h3 {
+  font-size: 14px;
+  font-weight: 590;
+}
+.monitor-heading a {
+  font-weight: 590;
+}
+.monitor-heading a:hover {
+  text-decoration: underline;
+}
+.monitor-state {
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 8px 0;
+}
+.nws-banner {
+  display: grid;
+  gap: 4px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px;
+  margin-top: 8px;
+}
+.nws-banner strong {
+  font: 510 11px var(--mono);
+  color: var(--text-secondary);
+}
+.nws-banner p {
+  font-size: 12px;
+}
+.gauge-station {
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+}
+.gauge-value {
+  font-size: 20px;
+  font-weight: 510;
+  white-space: nowrap;
+}
+.gauge-provenance {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.spark-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.spark-row svg {
+  width: 100%;
+  height: 30px;
+  overflow: hidden;
+}
+.spark-row path {
+  stroke: rgba(255, 255, 255, 0.06);
+  fill: none;
+}
+.spark-row polyline {
+  stroke: var(--text-secondary);
+  stroke-width: 1.5px;
+  fill: none;
+}
+.stage-thresholds {
+  margin: 10px 0 2px;
+  padding: 0 4px;
+}
+.stage-track {
+  position: relative;
+  height: 5px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+.stage-track i,
+.stage-track b {
+  position: absolute;
+  width: 1px;
+  height: 9px;
+  top: -3px;
+  background: var(--text-secondary);
+}
+.stage-track b {
+  width: 3px;
+  background: var(--accent);
+}
+.stage-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 6px 0 2px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.stage-thresholds a {
+  font-size: 11px;
+  text-decoration: underline;
+}
+.scenario-overlay {
+  border: 1px solid var(--border);
+  border-left-color: var(--at-risk);
+  padding: 8px;
+}
+.scenario-overlay .gauge-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    rgba(232, 161, 58, 0.16) 4px 5px
+  );
+  pointer-events: none;
+}
+
+.feed-clock {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 6px 0;
+}
+.incident-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 272px;
+  overflow: auto;
+}
+.incident-timeline li {
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.incident-timeline li > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.incident-timeline time {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.incident-timeline strong {
+  font: 510 11px var(--mono);
+  text-transform: uppercase;
+}
+.incident-timeline .meta {
+  font-size: 11px;
+}
+.override-panel {
+  border: 1px solid var(--border);
+  padding: 0 8px;
+  margin: 8px 0;
+}
+.override-panel summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--text-secondary);
+}
+.override-panel[open] {
+  padding-bottom: 8px;
+}
+.override-panel summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.console-shell .view-overview,
+.console-shell .view-recover {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+}
+
+.sidebar-scrim {
+  display: none;
+}
+.console-shell .methodology-title {
+  font-size: 20px;
+  font-weight: 590;
+  margin-bottom: 12px;
+}
+.pilot-table {
+  margin-bottom: 8px;
+}
+.pilot-table th {
+  text-align: left;
+}
+@media (min-width: 851px) and (max-width: 1200px) {
+  .console-shell .view-respond {
+    grid-template-rows: minmax(250px, 1fr) minmax(180px, 1fr);
+  }
+  .console-shell .view-respond .map-section {
+    grid-area: 1 / 1;
+  }
+  .console-shell .view-respond .respond-data {
+    grid-area: 2 / 1;
+  }
+  .console-shell .view-respond .insights-panel {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+@media (max-width: 720px) {
+  .sidebar-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.45);
+  }
+}

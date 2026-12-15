@@ -7,6 +7,7 @@ import {
   limit,
   seed,
   runs,
+  failures,
   type Plan,
 } from "../lib/audit";
 type Props = {
@@ -21,6 +22,13 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
   const sim = useMemo(
     () => stress(s, status, budget, plan),
     [s, status, budget, plan],
+  );
+  const critical = useMemo(
+    () =>
+      failures(s, status)
+        .filter((item) => item.lost > 0)
+        .slice(0, 5),
+    [s, status],
   );
   const { best, baseline, base } = plan;
   const curve = frontier(points);
@@ -223,9 +231,8 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
       )}
       <h3>Paired Monte Carlo · synthetic stress test</h3>
       <p>
-        Seed {seed} · {runs} trials. Uniform draw among currently open links and
-        “none” for one extra closure. Independent uniform ±30% costs. Both fixed
-        plans face each draw and skip unaffordable repairs in listed order.
+        Seed {seed} · {runs} paired trials · one possible extra closure · ±30%
+        costs.
       </p>
       <p className="mono">
         SETU serves more residents in {winPct.toFixed(1)}% of trials ({sim.wins}
@@ -259,11 +266,28 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
           </article>
         ))}
       </div>
-      <h3>Who regains access? · smallest first</h3>
-      <p>
-        Each fully served community earns the same bonus regardless of size.
-        This does not guarantee universal access.
-      </p>
+      <h3>Criticality · single-link loss</h3>
+      {critical.length ? (
+        <table>
+          <thead>
+            <tr>
+              <th>Connection</th>
+              <th>Residents losing dual access</th>
+            </tr>
+          </thead>
+          <tbody>
+            {critical.map((item) => (
+              <tr key={item.id}>
+                <td>{item.name}</td>
+                <td className="mono">{item.lost.toLocaleString()}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p>No additional dual-access loss in single-link trials.</p>
+      )}
+      <h3>Equity · access by community</h3>
       <div className="audit-scroll">
         <table>
           <thead>

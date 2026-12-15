@@ -159,6 +159,7 @@ export async function walkthrough(
   await click(page.getByLabel("Select infrastructure"));
   await page.getByLabel("Select infrastructure").selectOption("r12");
   await page.getByLabel("Select infrastructure").press("Escape");
+  await page.getByText("Override connection", { exact: true }).click();
   await at(31);
   await click(nav("operational"));
   const reopened = app.analyze(s, { ...damaged, r12: "operational" });
@@ -197,6 +198,7 @@ export async function walkthrough(
     "03-respond.png",
   );
   await at(47);
+  await page.getByText("Record field report", { exact: true }).click();
   await pointTo(page, page.locator("#incident"), record);
   await page
     .locator("#incident")

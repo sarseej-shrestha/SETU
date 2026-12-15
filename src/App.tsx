@@ -37,7 +37,7 @@ import {
 } from "./features/respond/simulation";
 import { Analysis } from "./components/Analysis";
 import Appendix, { version } from "./components/Appendix";
-import Gauges, { centralTime, observations } from "./components/Gauges";
+import Gauges, { centralTime, useWaterMonitoring } from "./components/Gauges";
 import { failures, seed, runs } from "./lib/audit";
 import Bridge from "./components/Bridge";
 import NetworkMap from "./components/NetworkMap";
@@ -57,6 +57,13 @@ const stepCopy = [
   "Review restored access.",
 ];
 type Repair = { before: Statuses; ids: string[]; budget: number };
+type NetworkEvent = {
+  road: string;
+  status: Status;
+  time: number;
+  source:
+    "Exercise replay" | "Scenario overlay" | "Operator override" | "Work order";
+};
 type Session = {
   scenarioId: string;
   page: string;
@@ -64,6 +71,7 @@ type Session = {
   severity: number;
   budget: number;
   incidents: Incident[];
+  networkEvents: NetworkEvent[];
   demo: number | null;
   optimized: boolean;
   repair: Repair | null;
@@ -98,7 +106,7 @@ function restore() {
     viewParam === "pilot" || viewParam === "about"
       ? "Methodology"
       : (pages.find((p) => p.toLowerCase().split(" ")[0] === viewParam) ??
-        saved.page);
+        (saved.page === "About SETU" ? "Methodology" : saved.page));
   return {
     ...saved,
     scenarioId,
@@ -123,6 +131,15 @@ export default function App() {
       // Storage can be disabled.
     }
   }, [rail]);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const narrow = window.matchMedia("(max-width: 720px)");
+    const fit = () => {
+      if (narrow.matches) setRail(true);
+    };
+    narrow.addEventListener("change", fit);
+    return () => narrow.removeEventListener("change", fit);
+  }, []);
   const [saved] = useState(restore);
   const [repair, setRepair] = useState<Repair | null>(saved.repair ?? null);
   const [scenarioId, setScenarioId] = useState(saved.scenarioId),
@@ -135,6 +152,9 @@ export default function App() {
     [destination, setDestination] = useState("n11"),
     [routeOn, setRouteOn] = useState(false),
     [incidents, setIncidents] = useState<Incident[]>(saved.incidents ?? []),
+    [networkEvents, setNetworkEvents] = useState<NetworkEvent[]>(
+      saved.networkEvents ?? [],
+    ),
     [note, setNote] = useState(""),
     [evidence, setEvidence] = useState(""),
     [verification, setVerification] = useState<"unverified" | "corroborated">(
@@ -156,6 +176,7 @@ export default function App() {
       severity,
       budget,
       incidents,
+      networkEvents,
       demo,
       optimized,
       repair,
@@ -179,6 +200,7 @@ export default function App() {
     severity,
     budget,
     incidents,
+    networkEvents,
     demo,
     optimized,
     repair,
@@ -201,11 +223,14 @@ export default function App() {
     closed = s.roads.filter((r) => statuses[r.id] === "closed"),
     uncertain = s.roads.filter((r) => statuses[r.id] === "uncertain");
   const path = shortestPath(s, statuses, node, destination);
-  const impact = stepState(s, 2).statuses;
+  const impact = useMemo(() => stepState(s, 2).statuses, [s]);
   const impactMetrics = analyze(s, repair?.before ?? impact);
   const [invalid, setInvalid] = useState<string | null>(null);
   const guidedBudget = demo === null ? 300 : (repair?.budget ?? budget);
-  const demoPlan = optimize(s, impact, guidedBudget);
+  const demoPlan = useMemo(
+    () => optimize(s, impact, guidedBudget),
+    [s, impact, guidedBudget],
+  );
 
   const ranking = useMemo(() => failures(s, statuses), [s, statuses]);
   const intact = useMemo(() => failures(s, {}), [s]);
@@ -217,6 +242,24 @@ export default function App() {
   const guidedRepairNames = demoPlan.best.ids
     .map((id) => s.roads.find((r) => r.id === id)!.name)
     .join(" + ");
+  function applyNetwork(
+    next: Statuses,
+    source: NetworkEvent["source"],
+    clearHistory = false,
+  ) {
+    const time = Date.now();
+    const events = s.roads.flatMap((r): NetworkEvent[] => {
+      const status = next[r.id] ?? "operational";
+      const before = clearHistory
+        ? "operational"
+        : (statuses[r.id] ?? "operational");
+      return before === status ? [] : [{ road: r.id, status, source, time }];
+    });
+    setStatuses(next);
+    setNetworkEvents((current) =>
+      clearHistory ? events : [...events, ...current],
+    );
+  }
   function reset() {
     setInvalid(null);
     setNote("");
@@ -228,6 +271,7 @@ export default function App() {
     setSeverity(v.severity);
     setBudget(v.budget);
     setIncidents([]);
+    setNetworkEvents([]);
     setDemo(null);
     setOptimized(false);
     setNotice("Scenario reset");
@@ -250,7 +294,11 @@ export default function App() {
         : null,
     );
     const v = stepState(s, step, demoPlan.best.ids);
-    setStatuses(v.statuses);
+    applyNetwork(
+      v.statuses,
+      step >= 6 ? "Work order" : "Exercise replay",
+      step < 2,
+    );
     setSeverity(v.severity);
     setBudget(guidedBudget - (step >= 6 ? demoPlan.best.cost : 0));
     setDemo(step);
@@ -275,7 +323,7 @@ export default function App() {
     setInvalid(null);
     setDemo(null);
     setRepair(null);
-    setStatuses({ ...statuses, [selected]: state });
+    applyNetwork({ ...statuses, [selected]: state }, "Operator override");
     setOptimized(false);
     setNotice(`${road.name}: ${state}`);
   }
@@ -305,11 +353,13 @@ export default function App() {
     if (cost > budget) return;
     setDemo(null);
     setRepair({ before: statuses, ids, budget });
-    setStatuses((current) => {
-      const next = { ...current };
-      ids.forEach((id) => (next[id] = "operational"));
-      return next;
-    });
+    applyNetwork(
+      {
+        ...statuses,
+        ...Object.fromEntries(ids.map((id) => [id, "operational" as const])),
+      },
+      "Work order",
+    );
     setBudget((remaining) => remaining - cost);
     setOptimized(false);
     setNotice(
@@ -317,24 +367,10 @@ export default function App() {
     );
   }
   const [printed, setPrinted] = useState("");
-  const [clock, setClock] = useState(() =>
-    new Date().toLocaleTimeString("en-US", {
-      timeZone: "America/Chicago",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    }),
-  );
-  const [usgsFresh, setUsgsFresh] = useState<string | undefined>(() => {
-    try {
-      return observations(
-        JSON.parse(localStorage.getItem("setu-usgs-v1") || "null"),
-      )[0]?.time;
-    } catch {
-      return undefined;
-    }
-  });
+  const [now, setNow] = useState(Date.now);
+  const monitoring = useWaterMonitoring(!nepal);
+  const usgsFresh = monitoring.snapshot?.data[0]?.time;
+  const clock = centralTime.format(now);
   useEffect(() => {
     function prepare() {
       setPrinted(new Date().toLocaleString());
@@ -343,18 +379,7 @@ export default function App() {
     return () => window.removeEventListener("beforeprint", prepare);
   }, []);
   useEffect(() => {
-    const tick = () =>
-      setClock(
-        new Date().toLocaleTimeString("en-US", {
-          timeZone: "America/Chicago",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }),
-      );
-    tick();
-    const id = window.setInterval(tick, 1000);
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
   useEffect(() => {
@@ -392,6 +417,7 @@ export default function App() {
         if (next) {
           setNotice("");
           setPage(next);
+          if (window.innerWidth <= 720) setRail(true);
         }
       } else if (e.key === "r" || e.key === "R") {
         e.preventDefault();
@@ -438,6 +464,7 @@ export default function App() {
       statuses,
       metrics,
       incidents,
+      networkEvents,
       budget,
       generatedAt: new Date().toISOString(),
       severity,
@@ -535,6 +562,7 @@ export default function App() {
                 onClick={() => {
                   setNotice("");
                   setPage(p);
+                  if (window.innerWidth <= 720) setRail(true);
                 }}
               >
                 <Icon size={17} aria-hidden="true" />
@@ -548,6 +576,13 @@ export default function App() {
           })}
         </nav>
       </aside>
+      {!rail && (
+        <button
+          className="sidebar-scrim"
+          aria-label="Dismiss navigation"
+          onClick={() => setRail(true)}
+        />
+      )}
       <div className="main-shell">
         <header className="topbar">
           <a
@@ -588,7 +623,7 @@ export default function App() {
               {nepal
                 ? "—"
                 : usgsFresh
-                  ? `updated ${centralTime.format(new Date(usgsFresh))} CT${Date.now() - Date.parse(usgsFresh) > 7200000 ? " · stale" : ""}`
+                  ? `updated ${centralTime.format(new Date(usgsFresh))} CT${now - Date.parse(usgsFresh) > 7200000 || monitoring.status === "reconnecting" ? " · stale" : ""}`
                   : "—"}
             </span>
             <button className="text-button" onClick={exportReport}>
@@ -774,21 +809,29 @@ export default function App() {
           )}
           {page === "Methodology" ? (
             <section className="about-panel about-column">
+              <h2 className="methodology-title">Methodology</h2>
               <article id="pilot" tabIndex={-1}>
                 <h2>Request pilot</h2>
-                <p>
-                  Parish road/bridge inventory, USGS/NOAA gauges, census
-                  populations, FEMA flood maps. Staff verify closures and costs
-                  before comparing plans.
-                </p>
-                <p>
-                  Scope · one parish, one flood season. Buyer · parish
-                  administration. Users · emergency planners and public works.
-                </p>
-                <p>
-                  Pricing hypotheses · $12k–$20k / 90-day pilot, then $30k–$60k
-                  per parish per year.
-                </p>
+                <table className="pilot-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Scope</th>
+                      <td>One parish · one flood season</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Inputs</th>
+                      <td>
+                        Road and bridge inventory · USGS/NOAA · Census · FEMA
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pricing hypothesis</th>
+                      <td className="mono">
+                        $12k–$20k / 90-day pilot · $30k–$60k / year
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
                 <a
                   href="https://github.com/sarseej-shrestha/SETU"
                   target="_blank"
@@ -904,9 +947,6 @@ export default function App() {
                       <span className="live-dot" />
                     </span>
                   </div>
-                  {page === "Anticipate" && !nepal && (
-                    <Gauges onObservation={setUsgsFresh} />
-                  )}
                   {page === "Recover" && optimized && (
                     <div className="verification-panel">
                       <h2>Verification</h2>
@@ -1096,8 +1136,7 @@ export default function App() {
                         <div>
                           <h2>Community access matrix</h2>
                           <span>
-                            Confirmed service reachability from the current
-                            graph
+                            Exercise network · recalculated on status changes
                           </span>
                         </div>
                       </div>
@@ -1216,74 +1255,86 @@ export default function App() {
                   )}
                   {page === "Anticipate" && (
                     <>
-                      <PanelTitle
-                        icon={<Waves size={17} />}
-                        title="Flood severity"
-                        tag="SIMULATED"
-                      />
-                      <div className="control-label">
-                        <label htmlFor="severity">Stage</label>
-                        <strong className="mono">{severity}%</strong>
-                      </div>
-                      <div className="gauge-track">
-                        <input
-                          id="severity"
-                          type="range"
-                          min="0"
-                          max="100"
-                          value={severity}
-                          disabled={demo !== null}
-                          onChange={(e) => setSeverity(Number(e.target.value))}
+                      {!nepal ? (
+                        <Gauges monitoring={monitoring} now={now} />
+                      ) : (
+                        <div className="empty-state">
+                          Melamchi monitoring · no connected stations
+                        </div>
+                      )}
+                      <section className="scenario-overlay">
+                        <PanelTitle
+                          icon={<Waves size={17} />}
+                          title="Scenario overlay"
+                          tag="SIMULATED"
                         />
-                        <div className="gauge-ticks" aria-hidden>
-                          <span style={{ left: "0%" }}>0</span>
-                          <span style={{ left: "65%" }}>65 · guided</span>
-                          <span style={{ left: "100%" }}>100</span>
+                        <div className="control-label">
+                          <label htmlFor="severity">Stage</label>
+                          <strong className="mono">{severity}%</strong>
                         </div>
-                      </div>
-                      <div className="mini-stats">
-                        <div>
-                          <strong className="mono">{exposed.length}</strong>
-                          <span>Exposed links</span>
-                        </div>
-                        <div>
-                          <strong className="mono">
-                            {
-                              exposed.filter(
-                                (id) =>
-                                  s.roads.find((r) => r.id === id)?.bridge,
-                              ).length
+                        <div className="gauge-track">
+                          <input
+                            id="severity"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value={severity}
+                            disabled={demo !== null}
+                            onChange={(e) =>
+                              setSeverity(Number(e.target.value))
                             }
-                          </strong>
-                          <span>Exposed bridges</span>
+                          />
+                          <div className="gauge-ticks" aria-hidden>
+                            <span style={{ left: "0%" }}>0</span>
+                            <span style={{ left: "65%" }}>65 · guided</span>
+                            <span style={{ left: "100%" }}>100</span>
+                          </div>
                         </div>
-                      </div>
-                      <p className="panel-note mono muted">
-                        Manual closes {exposed.length} exposed links at{" "}
-                        {severity}% · guided uses {s.disruptions.length} fixed
-                        disruptions · totals may differ.
-                      </p>
-                      <button
-                        className="secondary full"
-                        disabled={demo !== null}
-                        title={
-                          demo !== null
-                            ? "Close guided simulation to apply custom severity."
-                            : undefined
-                        }
-                        onClick={() => {
-                          setStatuses(
-                            Object.fromEntries(
-                              exposed.map((id) => [id, "closed" as const]),
-                            ),
-                          );
-                          setRepair(null);
-                          setPage("Respond");
-                          setOptimized(false);
-                        }}
-                      >
-                        Apply simulated impact
-                      </button>
+                        <div className="mini-stats">
+                          <div>
+                            <strong className="mono">{exposed.length}</strong>
+                            <span>Exposed links</span>
+                          </div>
+                          <div>
+                            <strong className="mono">
+                              {
+                                exposed.filter(
+                                  (id) =>
+                                    s.roads.find((r) => r.id === id)?.bridge,
+                                ).length
+                              }
+                            </strong>
+                            <span>Exposed bridges</span>
+                          </div>
+                        </div>
+                        <p className="panel-note mono muted">
+                          Manual closes {exposed.length} exposed links at{" "}
+                          {severity}% · guided uses {s.disruptions.length} fixed
+                          disruptions · totals may differ.
+                        </p>
+                        <button
+                          className="secondary full"
+                          disabled={demo !== null}
+                          title={
+                            demo !== null
+                              ? "Close guided simulation to apply custom severity."
+                              : undefined
+                          }
+                          onClick={() => {
+                            applyNetwork(
+                              Object.fromEntries(
+                                exposed.map((id) => [id, "closed" as const]),
+                              ),
+                              "Scenario overlay",
+                            );
+                            setRepair(null);
+                            setPage("Respond");
+                            setOptimized(false);
+                          }}
+                        >
+                          Apply simulated impact
+                        </button>
+                      </section>
                       <div className="divider" />
                       <PanelTitle
                         icon={<Activity size={17} />}
@@ -1305,6 +1356,62 @@ export default function App() {
                   )}
                   {page === "Respond" && (
                     <>
+                      <section
+                        className="incident-feed"
+                        aria-label="Incident feed"
+                      >
+                        <PanelTitle
+                          icon={<Radio size={17} />}
+                          title="Incident feed"
+                          tag="SIMULATED"
+                        />
+                        <div className="feed-clock mono">
+                          <time>{clock} CT</time>
+                          <span>{networkEvents.length} updates</span>
+                        </div>
+                        {networkEvents.length ? (
+                          <ul className="incident-timeline">
+                            {networkEvents.map((event, index) => (
+                              <li key={`${event.road}/${event.time}/${index}`}>
+                                <button onClick={() => setSelected(event.road)}>
+                                  <time
+                                    dateTime={new Date(
+                                      event.time,
+                                    ).toISOString()}
+                                    className="mono"
+                                  >
+                                    {centralTime.format(event.time)}
+                                  </time>
+                                  <span>
+                                    {s.roads.find((r) => r.id === event.road)
+                                      ?.name ?? event.road}
+                                  </span>
+                                  <strong
+                                    className={
+                                      event.status === "closed"
+                                        ? "coral-text"
+                                        : event.status === "uncertain"
+                                          ? "amber-text"
+                                          : "mint-text"
+                                    }
+                                  >
+                                    {event.status}
+                                  </strong>
+                                </button>
+                                <div className="mono meta">
+                                  SIMULATED · {event.source} ·{" "}
+                                  {event.status === "uncertain"
+                                    ? "Uncertain"
+                                    : "Confirmed in exercise"}
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="empty-state">No exercise updates</div>
+                        )}
+                      </section>
+                      <div className="divider" />
                       <PanelTitle
                         icon={<Bridge size={17} />}
                         title="Inspector"
@@ -1326,26 +1433,29 @@ export default function App() {
                           </option>
                         ))}
                       </select>
-                      <div className="status-options">
-                        {(
-                          ["operational", "uncertain", "closed"] as Status[]
-                        ).map((state) => (
-                          <button
-                            key={state}
-                            aria-pressed={
-                              (statuses[selected] ?? "operational") === state
-                            }
-                            className={
-                              (statuses[selected] ?? "operational") === state
-                                ? `selected ${state}`
-                                : ""
-                            }
-                            onClick={() => updateStatus(state)}
-                          >
-                            {state}
-                          </button>
-                        ))}
-                      </div>
+                      <details className="override-panel">
+                        <summary>Override connection</summary>
+                        <div className="status-options">
+                          {(
+                            ["operational", "uncertain", "closed"] as Status[]
+                          ).map((state) => (
+                            <button
+                              key={state}
+                              aria-pressed={
+                                (statuses[selected] ?? "operational") === state
+                              }
+                              className={
+                                (statuses[selected] ?? "operational") === state
+                                  ? `selected ${state}`
+                                  : ""
+                              }
+                              onClick={() => updateStatus(state)}
+                            >
+                              {state}
+                            </button>
+                          ))}
+                        </div>
+                      </details>
                       <Stat
                         label="Estimated repair cost"
                         value={money(road.cost)}
@@ -1421,51 +1531,57 @@ export default function App() {
                         </p>
                       )}
                       <div className="divider" />
-                      <PanelTitle
-                        icon={<Radio size={17} />}
-                        title="Simulated incident log"
-                      />
-                      <label className="field-label" htmlFor="incident">
-                        Incident description
-                      </label>
-                      <textarea
-                        id="incident"
-                        value={note}
-                        onChange={(e) => setNote(e.target.value)}
-                        placeholder="e.g. Simulated deck inundation"
-                      />
-                      <label className="field-label" htmlFor="evidence">
-                        Evidence / source note
-                      </label>
-                      <input
-                        id="evidence"
-                        className="text-input"
-                        value={evidence}
-                        onChange={(e) => setEvidence(e.target.value)}
-                        placeholder="Exercise observer note or reference"
-                      />
-                      <select
-                        aria-label="Verification status"
-                        className="full select-field"
-                        value={verification}
-                        onChange={(e) =>
-                          setVerification(e.target.value as typeof verification)
-                        }
-                      >
-                        <option value="unverified">
-                          Unverified exercise report
-                        </option>
-                        <option value="corroborated">
-                          Corroborated in exercise
-                        </option>
-                      </select>
-                      <button
-                        className="secondary full"
-                        disabled={!note.trim()}
-                        onClick={saveIncident}
-                      >
-                        Record incident
-                      </button>
+                      <details className="override-panel">
+                        <summary>Record field report</summary>
+                        <PanelTitle
+                          icon={<Radio size={17} />}
+                          title="Field report"
+                          tag="SIMULATED"
+                        />
+                        <label className="field-label" htmlFor="incident">
+                          Incident description
+                        </label>
+                        <textarea
+                          id="incident"
+                          value={note}
+                          onChange={(e) => setNote(e.target.value)}
+                          placeholder="e.g. Simulated deck inundation"
+                        />
+                        <label className="field-label" htmlFor="evidence">
+                          Evidence / source note
+                        </label>
+                        <input
+                          id="evidence"
+                          className="text-input"
+                          value={evidence}
+                          onChange={(e) => setEvidence(e.target.value)}
+                          placeholder="Exercise observer note or reference"
+                        />
+                        <select
+                          aria-label="Verification status"
+                          className="full select-field"
+                          value={verification}
+                          onChange={(e) =>
+                            setVerification(
+                              e.target.value as typeof verification,
+                            )
+                          }
+                        >
+                          <option value="unverified">
+                            Unverified exercise report
+                          </option>
+                          <option value="corroborated">
+                            Corroborated in exercise
+                          </option>
+                        </select>
+                        <button
+                          className="secondary full"
+                          disabled={!note.trim()}
+                          onClick={saveIncident}
+                        >
+                          Record incident
+                        </button>
+                      </details>
                       {incidents.map((i) => (
                         <article className="incident" key={i.id}>
                           <strong>
@@ -1474,9 +1590,9 @@ export default function App() {
                           <p>{i.note}</p>
                           <small>
                             <time dateTime={new Date(i.id).toISOString()}>
-                              {new Date(i.id).toLocaleString()}
+                              {centralTime.format(i.id)} CT
                             </time>{" "}
-                            · {i.actor}
+                            · SIMULATED · {i.actor}
                             <br />
                             {i.verification} · {i.status}
                             <br />

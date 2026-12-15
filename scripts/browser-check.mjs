@@ -25,7 +25,9 @@ try {
     if (new URL(route.request().url()).origin === new URL(target).origin)
       return route.fallback();
     if (
-      new URL(route.request().url()).origin === "https://api.waterdata.usgs.gov"
+      ["https://api.waterdata.usgs.gov", "https://api.weather.gov"].includes(
+        new URL(route.request().url()).origin,
+      )
     )
       return route.abort();
     unexpected.push(route.request().url());
