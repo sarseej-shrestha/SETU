@@ -2607,3 +2607,184 @@ h3 {
     min-height: 28px;
   }
 }
+
+/* Public simulator shell */
+.console-shell {
+  --sidebar-width: 220px;
+  display: flex;
+  flex-direction: row;
+}
+.console-shell[data-sidebar="rail"] {
+  --sidebar-width: 56px;
+}
+.console-shell .main-shell {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.console-sidebar {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
+  min-height: 0;
+  background: #0d1116;
+  border-right: 1px solid var(--border);
+  transition:
+    width 180ms ease-out,
+    flex-basis 180ms ease-out;
+}
+.console-sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 28px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.console-views {
+  display: grid;
+  gap: 1px;
+  padding: 8px;
+}
+.console-view {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 10px;
+  height: 36px;
+  text-align: left;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+}
+.console-view svg {
+  flex-shrink: 0;
+}
+.console-view[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-left-color: var(--accent);
+}
+.sidebar-label {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sidebar-indicator {
+  margin-left: auto;
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+.console-view[aria-current="page"] .sidebar-indicator {
+  background: var(--accent);
+}
+.rail-tooltip {
+  display: none;
+}
+[data-sidebar="rail"] :is(.sidebar-label, .sidebar-indicator) {
+  display: none;
+}
+[data-sidebar="rail"] .console-view {
+  justify-content: center;
+  padding-inline: 0;
+}
+[data-sidebar="rail"] .console-view:is(:hover, :focus-visible) .rail-tooltip {
+  display: block;
+  position: absolute;
+  left: calc(100% + 8px);
+  padding: 4px 8px;
+  z-index: 5;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.console-shell .topbar {
+  height: 48px;
+  min-height: 48px;
+  flex-wrap: nowrap;
+  padding: 0 12px;
+}
+.console-shell .top-actions {
+  min-width: 0;
+}
+.console-shell .top-actions .console-clock {
+  display: inline;
+}
+.console-shell .view-respond {
+  grid-template-columns: minmax(0, 1.4fr) minmax(265px, 1fr) minmax(
+      260px,
+      0.85fr
+    );
+}
+.console-shell .top-actions .text-button {
+  padding: 0 6px;
+}
+@media (max-width: 1200px) {
+  .console-shell .view-respond {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr);
+  }
+}
+@media (max-width: 850px) {
+  .console-shell .top-actions .meta:nth-child(2) {
+    display: none;
+  }
+  .console-shell .topbar {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .console-shell {
+    padding-left: 56px;
+  }
+  .console-sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+  .console-shell .region-seg button {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .console-shell .topbar .brand {
+    font-size: 13px;
+    padding: 0;
+  }
+  .console-shell .top-actions .console-clock {
+    font-size: 10px;
+  }
+  .console-shell .top-actions {
+    gap: 2px !important;
+  }
+  .console-shell .top-actions .text-button {
+    padding-inline: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console-sidebar {
+    transition: none;
+  }
+}
+@media print {
+  .console-shell {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}

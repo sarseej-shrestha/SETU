@@ -5,6 +5,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  LayoutDashboard,
+  BookOpen,
+  PanelLeft,
   MapPinned,
   Play,
   Radio,
@@ -39,7 +42,9 @@ import { failures, seed, runs } from "./lib/audit";
 import Bridge from "./components/Bridge";
 import NetworkMap from "./components/NetworkMap";
 import type { Incident, Status, Statuses } from "./types";
-const pages = ["Overview", "Anticipate", "Respond", "Recover", "About SETU"];
+const pages = ["Overview", "Anticipate", "Respond", "Recover", "Methodology"];
+const viewIcons = [LayoutDashboard, Waves, Radio, Wrench, BookOpen];
+const sidebarKey = "setu-console-sidebar";
 
 const stepCopy = [
   "All communities have access.",
@@ -90,8 +95,8 @@ function restore() {
   if (saved.scenarioId !== scenarioId) saved = {};
   const viewParam = params.get("view");
   const page =
-    viewParam === "pilot"
-      ? "About SETU"
+    viewParam === "pilot" || viewParam === "about"
+      ? "Methodology"
       : (pages.find((p) => p.toLowerCase().split(" ")[0] === viewParam) ??
         saved.page);
   return {
@@ -101,6 +106,23 @@ function restore() {
   };
 }
 export default function App() {
+  const [rail, setRail] = useState(() => {
+    try {
+      return (
+        (localStorage.getItem(sidebarKey) ??
+          (window.innerWidth <= 720 ? "rail" : "expanded")) === "rail"
+      );
+    } catch {
+      return window.innerWidth <= 720;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(sidebarKey, rail ? "rail" : "expanded");
+    } catch {
+      // Storage can be disabled.
+    }
+  }, [rail]);
   const [saved] = useState(restore);
   const [repair, setRepair] = useState<Repair | null>(saved.repair ?? null);
   const [scenarioId, setScenarioId] = useState(saved.scenarioId),
@@ -300,6 +322,7 @@ export default function App() {
       timeZone: "America/Chicago",
       hour: "2-digit",
       minute: "2-digit",
+      second: "2-digit",
       hour12: false,
     }),
   );
@@ -326,16 +349,34 @@ export default function App() {
           timeZone: "America/Chicago",
           hour: "2-digit",
           minute: "2-digit",
+          second: "2-digit",
           hour12: false,
         }),
       );
     tick();
-    const id = window.setInterval(tick, 30000);
+    const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, []);
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement)?.tagName;
+      const target = e.target as HTMLElement | null;
+      if (
+        e.defaultPrevented ||
+        e.repeat ||
+        target?.closest?.("input, textarea, select, [contenteditable=true]")
+      )
+        return;
+      if (
+        !e.altKey &&
+        !e.ctrlKey &&
+        ((!e.metaKey && e.key === "[") ||
+          (e.metaKey && e.key.toLowerCase() === "b"))
+      ) {
+        e.preventDefault();
+        setRail((value) => !value);
+        return;
+      }
+      const tag = target?.tagName;
       if (
         e.defaultPrevented ||
         e.altKey ||
@@ -427,7 +468,10 @@ export default function App() {
     setNotice("Report download started · JSON export complete");
   }
   return (
-    <div className="app-shell">
+    <div
+      className="app-shell console-shell"
+      data-sidebar={rail ? "rail" : "expanded"}
+    >
       <article className="print-report">
         <h1>SETU · {s.name}</h1>
         <p>Exercise report · {printed || new Date().toLocaleString()}</p>
@@ -465,6 +509,45 @@ export default function App() {
           </p>
         ))}
       </article>
+      <aside className="console-sidebar">
+        <div className="console-sidebar-head">
+          <button
+            className="sidebar-toggle"
+            aria-label={rail ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!rail}
+            aria-controls="console-views"
+            title={rail ? "Expand sidebar ([)" : "Collapse sidebar ([)"}
+            onClick={() => setRail((value) => !value)}
+          >
+            <PanelLeft size={17} />
+          </button>
+          <span className="sidebar-label mono">WORKSPACE</span>
+        </div>
+        <nav id="console-views" className="console-views" aria-label="Views">
+          {pages.map((p, index) => {
+            const Icon = viewIcons[index];
+            return (
+              <button
+                key={p}
+                className="console-view"
+                aria-label={p}
+                aria-current={page === p ? "page" : undefined}
+                onClick={() => {
+                  setNotice("");
+                  setPage(p);
+                }}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span className="sidebar-label">{p}</span>
+                <span className="sidebar-indicator" aria-hidden="true" />
+                <span className="rail-tooltip" aria-hidden="true">
+                  {p}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
       <div className="main-shell">
         <header className="topbar">
           <a
@@ -498,33 +581,14 @@ export default function App() {
               </button>
             ))}
           </div>
-          <nav className="top-tabs" aria-label="Views">
-            {pages.map((p) => {
-              const label = p === "About SETU" ? "About" : p;
-              return (
-                <button
-                  key={p}
-                  aria-label={p}
-                  aria-current={page === p ? "page" : undefined}
-                  className={page === p ? "tab active" : "tab"}
-                  onClick={() => {
-                    setNotice("");
-                    setPage(p);
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </nav>
           <div className="top-actions">
-            <span className="mono meta">{clock} CT</span>
+            <time className="mono meta console-clock">{clock} CT</time>
             <span className="mono meta">
               USGS{" "}
               {nepal
                 ? "—"
                 : usgsFresh
-                  ? `${centralTime.format(new Date(usgsFresh))} CT${Date.now() - Date.parse(usgsFresh) > 7200000 ? " · stale" : ""}`
+                  ? `updated ${centralTime.format(new Date(usgsFresh))} CT${Date.now() - Date.parse(usgsFresh) > 7200000 ? " · stale" : ""}`
                   : "—"}
             </span>
             <button className="text-button" onClick={exportReport}>
@@ -611,21 +675,9 @@ export default function App() {
           >
             <RotateCcw size={14} /> Reset
           </button>
-          <button
-            className="secondary compact"
-            onClick={() => {
-              setNotice("");
-              setPage("About SETU");
-              requestAnimationFrame(() =>
-                document.getElementById("pilot")?.focus(),
-              );
-            }}
-          >
-            Request pilot
-          </button>
         </div>
         <main
-          className={page === "About SETU" ? "scroll-main" : "ops-main"}
+          className={page === "Methodology" ? "scroll-main" : "ops-main"}
           onChangeCapture={() => setNotice("")}
           onClickCapture={() => setNotice("")}
         >
@@ -720,7 +772,7 @@ export default function App() {
               </button>
             </div>
           )}
-          {page === "About SETU" ? (
+          {page === "Methodology" ? (
             <section className="about-panel about-column">
               <article id="pilot" tabIndex={-1}>
                 <h2>Request pilot</h2>
@@ -738,16 +790,13 @@ export default function App() {
                   per parish per year.
                 </p>
                 <a
-                  href="https://github.com/sarseej-shrestha/SETU/issues/new?title=SETU%20parish%20pilot&amp;body=Parish%3A%20%0AExercise%20goals%3A%20"
+                  href="https://github.com/sarseej-shrestha/SETU"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Open pilot request
+                  SETU repository
                 </a>
-                <span className="mono muted">
-                  {" "}
-                  · GitHub sign-in · omit sensitive details
-                </span>
+                <span className="mono muted"> · GitHub</span>
               </article>
               <Appendix />
               <p>
@@ -1682,7 +1731,7 @@ export default function App() {
               </div>
             </>
           )}
-          {page === "About SETU" && (
+          {page === "Methodology" && (
             <footer className="app-footer">
               <span>SETU</span>
               <span>

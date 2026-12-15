@@ -80,7 +80,11 @@ export async function walkthrough(
   async function checkpoint(step, filename) {
     if (record) {
       // Rest over the active navigation icon while viewers read the result.
-      await pointTo(page, page.locator('.tab[aria-current="page"]'), true);
+      await pointTo(
+        page,
+        page.locator('.console-view[aria-current="page"]'),
+        true,
+      );
       await page.waitForTimeout(650);
       const cursor = await page.evaluate(() => {
         const el = document.querySelector("#demo-cursor"),

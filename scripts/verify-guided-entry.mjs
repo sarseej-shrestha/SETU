@@ -65,7 +65,7 @@ try {
   JSON.parse(await readFile(await file.path(), "utf8"));
   await page.getByText(/Report download started/).waitFor();
   await page.locator(".notice").waitFor({ state: "hidden" });
-  await click("Request pilot");
+  await click("Methodology");
   const about = await page.locator("#pilot").innerText();
   for (const term of ["Request pilot", "FEMA", "90-day pilot"])
     assert.ok(about.includes(term), term);
@@ -77,7 +77,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok(
     await page
-      .locator(".top-tabs .tab")
+      .locator(".console-view")
       .first()
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) > 0),
   );
@@ -102,7 +102,7 @@ try {
   await page.goto(new URL("?view=pilot", url).href);
   await page
     .locator("#pilot")
-    .getByRole("link", { name: "Open pilot request" })
+    .getByRole("link", { name: "SETU repository" })
     .waitFor();
   console.log("Guided entry verified", url);
 } finally {

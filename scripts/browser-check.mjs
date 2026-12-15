@@ -137,7 +137,7 @@ try {
         "Anticipate",
         "Respond",
         "Recover",
-        "About SETU",
+        "Methodology",
       ]) {
         await auditPage.getByRole("button", { name, exact: true }).click();
         if (name === "Anticipate") {
