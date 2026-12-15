@@ -2574,3 +2574,8 @@ h3 {
 .app-shell .proof text[fill="var(--severity-first)"] {
   fill: var(--severity-first);
 }
+.status-strip .sep,
+.app-shell button:disabled,
+.app-shell .budget-presets button:disabled {
+  color: var(--text-secondary);
+}

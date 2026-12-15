@@ -181,6 +181,7 @@ export default function NetworkMap({
                   textAnchor="middle"
                   fill="var(--disrupted)"
                   className="closure-mark"
+                  aria-hidden="true"
                   fontSize="13"
                   fontFamily="var(--mono)"
                   fontWeight="590"

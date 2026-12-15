@@ -39,8 +39,8 @@ try {
   const comparison = await page.locator(".comparison").innerText();
   assert.ok(comparison.includes("$240k · 2 repairs · 100% access"));
   const work = await page.locator(".work-order-table").innerText();
-  assert.match(work, /South crossing\s+\$155k/);
-  assert.match(work, /Central river bridge\s+\$85k/);
+  assert.match(work, /South crossing\s+\$120k/);
+  assert.match(work, /East Hammond–Southeast community link\s+\$120k/);
   assert.match(work, /Unspent\s+\$60k/);
   assert.match(await page.locator(".proof").innerText(), /Seed 2026/);
   assert.match(
