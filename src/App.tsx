@@ -267,7 +267,7 @@ export default function App() {
             University
           </div>
           <div className="prototype">
-            <a href="/operations">Incident workspace</a> · EXERCISE
+            <a href="/demo?public-demo=1">Operations sandbox</a> · EXERCISE
           </div>
         </div>
       </aside>
@@ -477,6 +477,10 @@ export default function App() {
                   Sarseej Shrestha and Raman about testing a local network.
                 </p>
               </article>
+              <p>
+                <a href="/demo?public-demo=1">Open operations sandbox</a> ·{" "}
+                <a href="/operations">Private operations</a>
+              </p>
               <div className="about-grid">
                 {[
                   [
