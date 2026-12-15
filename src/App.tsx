@@ -1,21 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
-  ArrowRight,
-  ArrowUpRight,
   Check,
   ChevronLeft,
   ChevronRight,
-  CircleHelp,
   Download,
-  Globe2,
-  LayoutDashboard,
   MapPinned,
   Play,
   Radio,
   RotateCcw,
   Shield,
-  Sparkles,
   Waves,
   Wrench,
   X,
@@ -40,23 +34,22 @@ import {
 } from "./features/respond/simulation";
 import { Analysis } from "./components/Analysis";
 import Appendix, { version } from "./components/Appendix";
-import Gauges from "./components/Gauges";
+import Gauges, { centralTime, observations } from "./components/Gauges";
 import { failures, seed, runs } from "./lib/audit";
 import Bridge from "./components/Bridge";
 import NetworkMap from "./components/NetworkMap";
 import type { Incident, Status, Statuses } from "./types";
 const pages = ["Overview", "Anticipate", "Respond", "Recover", "About SETU"];
-const icons = [LayoutDashboard, Waves, Radio, Wrench, CircleHelp];
 
 const stepCopy = [
-  "Every community has confirmed access to medical care and shelter. Explore the connected network.",
-  "Raise the simulated flood corridor. Exposure is calculated from road and corridor geometry.",
-  "Six simulated disruptions remove usable connections from the shared infrastructure graph.",
-  "Communities on the east bank lose essential-service access. Uncertain links are excluded from confirmed access.",
-  "Repair costs and populations are illustrative.",
-  "Exact search evaluates affordable combinations and compares their accessibility gains with a severity-first baseline.",
-  "The recommended plan is applied to the network. Accessibility is recalculated from operational roads.",
-  "Compare normal conditions, disaster impact and restored service access. All values come from the graph engine.",
+  "All communities have access.",
+  "Exposed links appear in amber.",
+  "Six links closed.",
+  "Review the access matrix.",
+  "Review the budget.",
+  "Compare plans.",
+  "Plan applied.",
+  "Review restored access.",
 ];
 type Repair = { before: Statuses; ids: string[]; budget: number };
 type Session = {
@@ -95,9 +88,12 @@ function restore() {
     saved.scenarioId ??
     "louisiana";
   if (saved.scenarioId !== scenarioId) saved = {};
+  const viewParam = params.get("view");
   const page =
-    pages.find((p) => p.toLowerCase().split(" ")[0] === params.get("view")) ??
-    saved.page;
+    viewParam === "pilot"
+      ? "About SETU"
+      : (pages.find((p) => p.toLowerCase().split(" ")[0] === viewParam) ??
+        saved.page);
   return {
     ...saved,
     scenarioId,
@@ -196,6 +192,9 @@ export default function App() {
     .filter((n) => !n.hospital || !n.shelter)
     .sort((a, b) => a.population - b.population)[0];
   const recovered = demo !== null && demo >= 6;
+  const guidedRepairNames = demoPlan.best.ids
+    .map((id) => s.roads.find((r) => r.id === id)!.name)
+    .join(" + ");
   function reset() {
     setInvalid(null);
     setNote("");
@@ -209,8 +208,9 @@ export default function App() {
     setIncidents([]);
     setDemo(null);
     setOptimized(false);
-    setNotice("Scenario reset to normal conditions");
+    setNotice("Scenario reset");
     setRouteOn(false);
+    setPage("Overview");
   }
   function goStep(step: number) {
     if (step === 0) {
@@ -243,7 +243,11 @@ export default function App() {
             ? "Respond"
             : "Recover",
     );
-    setNotice("");
+    setNotice(
+      step === 6
+        ? `Plan applied · ${demoPlan.best.ids.length} repairs · ${money(demoPlan.best.cost)}`
+        : "",
+    );
   }
   function updateStatus(state: Status) {
     setInvalid(null);
@@ -279,18 +283,35 @@ export default function App() {
     if (cost > budget) return;
     setDemo(null);
     setRepair({ before: statuses, ids, budget });
-    setBudget((b) => b - cost);
     setStatuses((current) => {
       const next = { ...current };
       ids.forEach((id) => (next[id] = "operational"));
       return next;
     });
+    setBudget((remaining) => remaining - cost);
     setOptimized(false);
     setNotice(
-      `Applied ${ids.length} planning repairs; service access recalculated`,
+      `Plan applied · ${ids.length} repair${ids.length === 1 ? "" : "s"} · ${money(cost)}`,
     );
   }
   const [printed, setPrinted] = useState("");
+  const [clock, setClock] = useState(() =>
+    new Date().toLocaleTimeString("en-US", {
+      timeZone: "America/Chicago",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }),
+  );
+  const [usgsFresh, setUsgsFresh] = useState<string | undefined>(() => {
+    try {
+      return observations(
+        JSON.parse(localStorage.getItem("setu-usgs-v1") || "null"),
+      )[0]?.time;
+    } catch {
+      return undefined;
+    }
+  });
   useEffect(() => {
     function prepare() {
       setPrinted(new Date().toLocaleString());
@@ -298,6 +319,59 @@ export default function App() {
     window.addEventListener("beforeprint", prepare);
     return () => window.removeEventListener("beforeprint", prepare);
   }, []);
+  useEffect(() => {
+    const tick = () =>
+      setClock(
+        new Date().toLocaleTimeString("en-US", {
+          timeZone: "America/Chicago",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }),
+      );
+    tick();
+    const id = window.setInterval(tick, 30000);
+    return () => window.clearInterval(id);
+  }, []);
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (
+        e.defaultPrevented ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT"
+      )
+        return;
+      if (e.key >= "1" && e.key <= "5") {
+        const next = pages[Number(e.key) - 1];
+        if (next) {
+          setNotice("");
+          setPage(next);
+        }
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        reset();
+      } else if (
+        e.key === " " &&
+        demo !== null &&
+        !(e.target as HTMLElement | null)?.closest?.(
+          "button, a, [role=button], [contenteditable=true]",
+        )
+      ) {
+        e.preventDefault();
+        if (invalid === null && !(demo === 5 && !demoPlan.best.ids.length)) {
+          if (demo === 7) reset();
+          else goStep(demo + 1);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   const result = useMemo(
     () => (repair ? optimize(s, repair.before, repair.budget) : plan),
     [s, repair, plan],
@@ -391,90 +465,74 @@ export default function App() {
           </p>
         ))}
       </article>
-      <aside className="sidebar">
-        <a
-          className="brand"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            setNotice("");
-            setPage("Overview");
-          }}
-        >
-          <div className="brand-symbol">
-            <Bridge size={27} />
-          </div>
-          <span>
-            SETU<span className="brand-nepali">सेतु</span>
-          </span>
-        </a>
-        <div className="workspace-label">RESILIENCE WORKSPACE</div>
-        <nav>
-          {pages.map((p, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                key={p}
-                aria-label={p}
-                aria-current={page === p ? "page" : undefined}
-                className={page === p ? "nav active" : "nav"}
-                onClick={() => {
-                  setNotice("");
-                  setPage(p);
-                }}
-              >
-                <Icon size={18} />
-                {p}
-                {i > 0 && i < 4 && <span className="nav-number">0{i}</span>}
-              </button>
-            );
-          })}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="regional">
-            <Globe2 size={18} />
-            <span>
-              Two regions.
-              <br />
-              <strong>One resilient future.</strong>
-            </span>
-          </div>
-          <div className="region-pills">
-            <span>Louisiana</span>
-            <span>Nepal</span>
-          </div>
-          <p>2026 NEXUS TECHNOLOGY CUP</p>
-          <div className="university">
-            Southeastern Louisiana
-            <br />
-            University
-          </div>
-          <div className="prototype">
-            <a href="/demo?sandbox=public">Operations sandbox</a> · EXERCISE
-          </div>
-        </div>
-      </aside>
       <div className="main-shell">
         <header className="topbar">
-          <div className="breadcrumb">
-            Workspace <ChevronRight size={13} />
-            <strong>{page}</strong>
+          <a
+            className="brand"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              setNotice("");
+              setPage("Overview");
+            }}
+          >
+            SETU
+          </a>
+          <div className="region-seg" role="group" aria-label="Region">
+            {scenarios.map((sc) => (
+              <button
+                key={sc.id}
+                type="button"
+                aria-pressed={scenarioId === sc.id}
+                className={scenarioId === sc.id ? "selected" : ""}
+                onClick={() => {
+                  setScenarioId(sc.id);
+                  setNode("n2");
+                  setDestination("n11");
+                  setSelected("r12");
+                  setPage("Overview");
+                  reset();
+                }}
+              >
+                {sc.id === "louisiana" ? "Tangipahoa" : "Melamchi"}
+              </button>
+            ))}
           </div>
+          <nav className="top-tabs" aria-label="Views">
+            {pages.map((p) => {
+              const label = p === "About SETU" ? "About" : p;
+              return (
+                <button
+                  key={p}
+                  aria-label={p}
+                  aria-current={page === p ? "page" : undefined}
+                  className={page === p ? "tab active" : "tab"}
+                  onClick={() => {
+                    setNotice("");
+                    setPage(p);
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
           <div className="top-actions">
-            <button
-              className="secondary"
-              onClick={() => {
-                setNotice("");
-                setPage("About SETU");
-                requestAnimationFrame(() =>
-                  document.getElementById("pilot")?.focus(),
-                );
-              }}
-            >
-              Pilot SETU
+            <span className="mono meta">{clock} CT</span>
+            <span className="mono meta">
+              USGS{" "}
+              {nepal
+                ? "—"
+                : usgsFresh
+                  ? `${centralTime.format(new Date(usgsFresh))} CT${Date.now() - Date.parse(usgsFresh) > 7200000 ? " · stale" : ""}`
+                  : "—"}
+            </span>
+            <button className="text-button" onClick={exportReport}>
+              Export
             </button>
             <select
               aria-label="Scenario"
+              className="sr-only-select"
               value={scenarioId}
               onChange={(e) => {
                 setScenarioId(e.target.value);
@@ -485,114 +543,92 @@ export default function App() {
                 reset();
               }}
             >
-              {scenarios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
+              {scenarios.map((sc) => (
+                <option key={sc.id} value={sc.id}>
+                  {sc.name}
                 </option>
               ))}
             </select>
-            <span className="simulation-status">
-              <i className="dot amber" /> SIMULATION
-            </span>
-            <button
-              className="icon-button"
-              aria-label="Reset scenario"
-              onClick={reset}
-            >
-              <RotateCcw size={17} />
-            </button>
           </div>
         </header>
+        <div className="status-strip" aria-live="polite">
+          <span>
+            ACCESS{" "}
+            <strong data-metric="Essential-service access">
+              {metrics.coverage}%
+            </strong>
+          </span>
+          <span className="sep">·</span>
+          <span className="mono">
+            {metrics.servedPopulation.toLocaleString()}/
+            {metrics.population.toLocaleString()}
+          </span>
+          <span className="sep">·</span>
+          <span>
+            <strong data-metric="Communities connected">
+              {metrics.served}/{metrics.communities.length}
+            </strong>{" "}
+            COMMUNITIES
+          </span>
+          <span className="sep">·</span>
+          <span>
+            <strong data-metric="Infrastructure disruptions">
+              {closed.length}
+            </strong>{" "}
+            DISRUPTIONS
+          </span>
+          <span className="sep">·</span>
+          <span>
+            BUDGET{" "}
+            <strong className="mono">
+              {nepal ? money(total).split(" (")[0] : `$${total}K`}
+            </strong>
+          </span>
+          <span className="sep">·</span>
+          <span>SYNTHETIC EXERCISE</span>
+          <span className="status-strip-hidden">
+            <span data-metric="Flood-exposed connections">
+              {exposed.length}
+            </span>
+          </span>
+        </div>
+        <div
+          className="scenario-toolbar"
+          role="group"
+          aria-label="Scenario controls"
+        >
+          <button
+            className="secondary compact"
+            hidden={page === "Overview"}
+            onClick={() => goStep(0)}
+          >
+            <Play size={14} fill="currentColor" /> Run simulation
+          </button>
+          <button
+            className="secondary compact"
+            aria-label="Reset scenario"
+            onClick={reset}
+          >
+            <RotateCcw size={14} /> Reset
+          </button>
+          <button
+            className="secondary compact"
+            onClick={() => {
+              setNotice("");
+              setPage("About SETU");
+              requestAnimationFrame(() =>
+                document.getElementById("pilot")?.focus(),
+              );
+            }}
+          >
+            Request pilot
+          </button>
+        </div>
         <main
+          className={page === "About SETU" ? "scroll-main" : "ops-main"}
           onChangeCapture={() => setNotice("")}
           onClickCapture={() => setNotice("")}
         >
-          <div className="page-heading">
-            <div>
-              <div className="eyebrow">
-                <span /> DISASTER INTELLIGENCE & INFRASTRUCTURE RESILIENCE
-              </div>
-              <h1>
-                {page === "Overview"
-                  ? "A clearer path to resilience."
-                  : page === "Anticipate"
-                    ? "See the risk. Before impact."
-                    : page === "Respond"
-                      ? "Understand every connection."
-                      : page === "Recover"
-                        ? "Restore what matters most."
-                        : "Building bridges to resilience."}
-              </h1>
-              <p>
-                {page === "Overview"
-                  ? nepal
-                    ? "SETU helps Melamchi Valley planners prioritize repairs that restore access to medical care and shelter during monsoon floods."
-                    : "SETU helps parish emergency planners decide which infrastructure repairs reconnect communities to medical care and shelter fastest when floods cut them off."
-                  : page === "Anticipate"
-                    ? "Explore simulated flood exposure across the shared infrastructure network."
-                    : page === "Respond"
-                      ? "Turn infrastructure status into calculated community and service access."
-                      : page === "Recover"
-                        ? "Compare repair strategies with exact, budget-constrained optimization."
-                        : "SETU · सेतु means “bridge” in Nepali. Predict. Protect. Recover."}
-              </p>
-              {nepal && (
-                <p>
-                  Monsoon flooding threatens valley crossings. Same decision
-                  engine, different network and hazard. Illustrative conversion:
-                  NPR 140 per USD.
-                </p>
-              )}
-              {page === "Overview" && s.id === "louisiana" && (
-                <p className="stakes">
-                  Simulated Tangipahoa flood: essential-service access falls to{" "}
-                  {demoPlan.base.coverage}% — SETU finds the{" "}
-                  {money(demoPlan.best.cost)} repair plan that restores{" "}
-                  {demoPlan.best.metrics.coverage}%.
-                </p>
-              )}
-              {page === "Overview" && (
-                <p className="stakes-history">
-                  {nepal ? (
-                    <>
-                      <a
-                        href="https://www.icimod.org/article/the-melamchi-flood-disaster/"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        ICIMOD · June 2021
-                      </a>{" "}
-                      — flooding cut road access to villages near Melamchi.
-                    </>
-                  ) : (
-                    <>
-                      <a
-                        href="https://pubs.usgs.gov/sir/2017/5005/sir20175005.pdf#page=25"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        USGS · August 2016
-                      </a>{" "}
-                      — the river at Robert reached 27.33 ft above gage datum.
-                    </>
-                  )}{" "}
-                  {affected && (
-                    <>
-                      In the synthetic exercise, a resident of {affected.name}{" "}
-                      loses access to{" "}
-                      {!affected.hospital ? "medical care" : "shelter"}. Which
-                      crossings should the planner reopen with{" "}
-                      {money(guidedBudget)}? SETU’s plan reconnects{" "}
-                      {demoPlan.best.reconnected} communities.
-                    </>
-                  )}
-                </p>
-              )}
-            </div>
-            <button className="primary demo-start" onClick={() => goStep(0)}>
-              <Play size={16} fill="currentColor" /> Run Disaster Simulation
-            </button>
-          </div>
           {demo !== null && (
             <section
               className="demo-panel"
@@ -603,9 +639,6 @@ export default function App() {
                 <span>/ 08</span>
               </div>
               <div className="demo-description">
-                <span className="eyebrow">
-                  GUIDED DISASTER LIFECYCLE · EXPLORE AT YOUR PACE
-                </span>
                 <h3>{stepNames[demo]}</h3>
                 <p>
                   {nepal && demo === 2
@@ -613,18 +646,21 @@ export default function App() {
                     : nepal && demo === 3
                       ? "Check which settlements can reach both services."
                       : demo === 4
-                        ? `The repair budget is ${money(guidedBudget)}. Costs and populations are illustrative.`
-                        : stepCopy[demo]}
+                        ? `Budget ${money(guidedBudget)}.`
+                        : demo === 5
+                          ? `Recommended: ${guidedRepairNames} · ${money(demoPlan.best.cost)}.`
+                          : demo === 6
+                            ? `Applied ${guidedRepairNames}.`
+                            : stepCopy[demo]}
                 </p>
                 {recovered && (
                   <p>
-                    {money(guidedBudget)} budget · {money(budget)} unspent.{" "}
+                    {money(guidedBudget)} budget ·{" "}
+                    {money(guidedBudget - demoPlan.best.cost)} unspent.{" "}
                     {closed.length} connections still closed
                     {metrics.served === 10
-                      ? ", but every community is reconnected to medical care and shelter."
-                      : ". " +
-                        (10 - metrics.served) +
-                        " communities still lack access to both services."}
+                      ? "; all communities reconnected."
+                      : `. ${10 - metrics.served} communities still lack dual-service access.`}
                   </p>
                 )}
                 <div className="step-dots">
@@ -652,21 +688,16 @@ export default function App() {
                   <ChevronLeft size={15} />
                   Previous
                 </button>
-                <button
-                  className="primary"
-                  disabled={
-                    invalid !== null ||
-                    (demo === 5 && !demoPlan.best.ids.length)
-                  }
-                  onClick={() => (demo === 7 ? reset() : goStep(demo + 1))}
-                >
-                  {demo === 5
-                    ? "Apply recommended plan"
-                    : demo === 7
-                      ? "Finish & reset"
-                      : "Next step"}
-                  <ChevronRight size={15} />
-                </button>
+                {demo !== 5 && (
+                  <button
+                    className="primary"
+                    disabled={invalid !== null}
+                    onClick={() => (demo === 7 ? reset() : goStep(demo + 1))}
+                  >
+                    {demo === 7 ? "Finish & reset" : "Next step"}
+                    <ChevronRight size={15} />
+                  </button>
+                )}
                 <button
                   className="icon-button"
                   aria-label="Close guided demo"
@@ -690,113 +721,75 @@ export default function App() {
             </div>
           )}
           {page === "About SETU" ? (
-            <section className="about-panel">
-              <div className="large-brand">
-                <Bridge size={60} />
-                <h2>Predict. Protect. Recover.</h2>
-              </div>
-              <p>
-                From Louisiana’s flood-prone communities to Nepal’s
-                monsoon-exposed valleys, SETU connects hazard scenarios with
-                infrastructure decisions.
-              </p>
+            <section className="about-panel about-column">
               <article id="pilot" tabIndex={-1}>
-                <h3>How SETU reaches real data</h3>
+                <h2>Request pilot</h2>
                 <p>
-                  SETU helps planners choose repairs using existing flood
-                  models. A pilot would combine parish road and bridge
-                  inventories, USGS and NOAA gauge readings, census populations
-                  and FEMA flood maps. Parish staff would verify closures and
-                  repair costs before comparing plans.
+                  Parish road/bridge inventory, USGS/NOAA gauges, census
+                  populations, FEMA flood maps. Staff verify closures and costs
+                  before comparing plans.
                 </p>
                 <p>
-                  Proposed pilot: one parish emergency management office.
-                  Proposed pricing: an annual subscription per parish. Ask
-                  Sarseej Shrestha and Raman about testing a local network.
-                </p>
-                <h3>One parish · one flood season</h3>
-                <p>
-                  Buyer · parish administration. Daily users · emergency
-                  planners and public works dispatchers. Champion · emergency
-                  management director. Replay a past closure exercise with
-                  staff, then compare time to an approved plan, verified
-                  residents reconnected per dollar and remaining service gaps
-                  against current practice.
+                  Scope · one parish, one flood season. Buyer · parish
+                  administration. Users · emergency planners and public works.
                 </p>
                 <p>
-                  Pricing hypotheses only · $12k–$20k paid 90-day pilot, then
-                  $30k–$60k per parish per year.
+                  Pricing hypotheses · $12k–$20k / 90-day pilot, then $30k–$60k
+                  per parish per year.
                 </p>
                 <a
                   href="https://github.com/sarseej-shrestha/SETU/issues/new?title=SETU%20parish%20pilot&amp;body=Parish%3A%20%0AExercise%20goals%3A%20"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Request a pilot via GitHub
-                </a>{" "}
-                · Public form, GitHub sign-in required. Omit sensitive details.
+                  Open pilot request
+                </a>
+                <span className="mono muted">
+                  {" "}
+                  · GitHub sign-in · omit sensitive details
+                </span>
               </article>
               <Appendix />
               <p>
-                <a href="/demo?sandbox=public">Open operations sandbox</a> ·{" "}
+                <a href="/demo?sandbox=public">Operations sandbox</a> ·{" "}
                 <a href="/operations">Private operations</a>
               </p>
-              <div className="about-grid">
-                {[
-                  [
-                    "Implemented today",
-                    "Spatial corridor intersection, graph connectivity, Dijkstra shortest paths, service reachability, cut-edge detection and exact restoration planning.",
-                  ],
-                  ["Data transparency", s.provenance],
-                  [
-                    "Planning boundaries",
-                    "This is a decision-support prototype. It is not an authorized emergency dispatch, operational navigation or bridge safety certification tool. No trained flood prediction model is included.",
-                  ],
-                  [
-                    "Future research",
-                    "Probabilistic disruption models, verified geographic networks, satellite damage assessment and human-reviewed operational integrations. These capabilities are planned, not implemented.",
-                  ],
-                ].map(([title, body]) => (
-                  <article key={title}>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
-                ))}
+              <div className="audit-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Capability</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        Spatial exposure, graph access, exact repair search
+                      </td>
+                      <td>Implemented</td>
+                    </tr>
+                    <tr>
+                      <td>Data provenance</td>
+                      <td>{s.provenance}</td>
+                    </tr>
+                    <tr>
+                      <td>Dispatch / navigation / safety certification</td>
+                      <td>Out of scope</td>
+                    </tr>
+                    <tr>
+                      <td>Trained flood prediction model</td>
+                      <td>Not included</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </section>
           ) : (
             <>
-              <div className="metric-grid">
-                <Metric
-                  icon={<Shield size={18} />}
-                  label="Essential-service access"
-                  value={`${metrics.coverage}%`}
-                  sub={`${metrics.servedPopulation.toLocaleString()} of ${metrics.population.toLocaleString()} residents`}
-                  tone="mint"
-                />
-                <Metric
-                  icon={<MapPinned size={18} />}
-                  label="Communities connected"
-                  value={`${metrics.served} / 10`}
-                  sub="Confirmed access to medical + shelter"
-                  tone="blue"
-                />
-                <Metric
-                  icon={<Bridge size={18} />}
-                  label="Infrastructure disruptions"
-                  value={String(closed.length)}
-                  sub={`${uncertain.length} uncertain · ${s.roads.length} total connections`}
-                  tone="coral"
-                />
-                <Metric
-                  icon={<Waves size={18} />}
-                  label="Flood-exposed connections"
-                  value={String(exposed.length)}
-                  sub={`${severity}% simulated flood severity`}
-                  tone="amber"
-                />
-              </div>
-              <div className="workspace-grid">
+              <div
+                className={`workspace-grid view-${page.toLowerCase()}${page === "Overview" ? " map-dominant" : ""}`}
+              >
                 <section className="map-section">
                   <div className="section-heading">
                     <div>
@@ -842,6 +835,12 @@ export default function App() {
                       setPage("Respond");
                     }}
                     route={routeOn ? path.roads : []}
+                    repairs={repair?.ids}
+                    candidates={
+                      page === "Recover" && optimized
+                        ? plan.best.ids
+                        : undefined
+                    }
                     critical={critical}
                     priority={ranking
                       .filter((r) => r.bridge && r.lost === topBridge?.lost)
@@ -856,21 +855,24 @@ export default function App() {
                       <span className="live-dot" />
                     </span>
                   </div>
-                  {page === "Anticipate" && !nepal && <Gauges />}
+                  {page === "Anticipate" && !nepal && (
+                    <Gauges onObservation={setUsgsFresh} />
+                  )}
                   {page === "Recover" && optimized && (
-                    <Analysis
-                      s={s}
-                      plan={plan}
-                      status={statuses}
-                      budget={budget}
-                      money={money}
-                    />
+                    <div className="verification-panel">
+                      <h2>Verification</h2>
+                      <Analysis
+                        s={s}
+                        plan={plan}
+                        status={statuses}
+                        budget={budget}
+                        money={money}
+                      />
+                    </div>
                   )}
                   {page === "Recover" && repair && !optimized && (
-                    <details className="evidence">
-                      <summary>
-                        Review the alternatives before these repairs
-                      </summary>
+                    <div className="verification-panel">
+                      <h2>Verification</h2>
                       <Analysis
                         s={s}
                         plan={result}
@@ -878,7 +880,7 @@ export default function App() {
                         budget={repair.budget}
                         money={money}
                       />
-                    </details>
+                    </div>
                   )}
                   {page === "Respond" && (
                     <section className="evidence failures">
@@ -923,36 +925,6 @@ export default function App() {
                       </details>
                     </section>
                   )}
-                  <div className="lifecycle-cards">
-                    {[
-                      ["Anticipate", "Explore flood exposure", "01", Waves],
-                      ["Respond", "Analyze disrupted access", "02", Radio],
-                      ["Recover", "Optimize restoration", "03", Wrench],
-                    ].map(([title, body, num, Icon]) => {
-                      const I = Icon as typeof Waves;
-                      return (
-                        <button
-                          key={String(title)}
-                          onClick={() => setPage(String(title))}
-                          className={
-                            page === title
-                              ? "phase-card selected"
-                              : "phase-card"
-                          }
-                        >
-                          <div>
-                            <I size={19} />
-                            <span>{String(num)}</span>
-                          </div>
-                          <h3>
-                            {String(title)}
-                            <ArrowUpRight size={15} />
-                          </h3>
-                          <p>{String(body)}</p>
-                        </button>
-                      );
-                    })}
-                  </div>
                   {repair && (page === "Overview" || page === "Recover") && (
                     <section className="chart-panel">
                       <div className="section-heading">
@@ -986,13 +958,14 @@ export default function App() {
                           >
                             <CartesianGrid
                               vertical={false}
-                              stroke="var(--border-subtle)"
+                              stroke="rgba(255, 255, 255, .06)"
                             />
                             <XAxis
                               dataKey="name"
                               tick={{
                                 fill: "var(--text-secondary)",
-                                fontSize: 12,
+                                fontSize: 11,
+                                fontFamily: "var(--mono)",
                               }}
                               axisLine={false}
                               tickLine={false}
@@ -1001,6 +974,7 @@ export default function App() {
                               tick={{
                                 fill: "var(--text-secondary)",
                                 fontSize: 11,
+                                fontFamily: "var(--mono)",
                               }}
                               axisLine={false}
                               tickLine={false}
@@ -1016,7 +990,8 @@ export default function App() {
                             <Bar
                               dataKey="residents"
                               fill="var(--accent)"
-                              radius={[4, 4, 0, 0]}
+                              radius={0}
+                              isAnimationActive={false}
                               maxBarSize={80}
                             />
                           </BarChart>
@@ -1024,8 +999,50 @@ export default function App() {
                       </div>
                     </section>
                   )}
-                  {page === "Respond" && (
-                    <section className="access-table">
+                </section>
+                {page === "Respond" && (
+                  <section
+                    className="respond-data"
+                    aria-label="Community access"
+                  >
+                    <PanelTitle
+                      icon={<MapPinned size={17} />}
+                      title="Isolated communities"
+                    />
+                    {metrics.communities.filter(
+                      (n) => !n.hospital || !n.shelter,
+                    ).length === 0 ? (
+                      <div className="empty-state">None isolated</div>
+                    ) : (
+                      <table className="compact-table">
+                        <tbody>
+                          {metrics.communities
+                            .filter((n) => !n.hospital || !n.shelter)
+                            .map((n) => (
+                              <tr
+                                key={n.id}
+                                onClick={() => {
+                                  setNode(n.id);
+                                  setRouteOn(true);
+                                }}
+                              >
+                                <td>{n.name}</td>
+                                <td className="mono">
+                                  {n.population.toLocaleString()}
+                                </td>
+                                <td>
+                                  {!n.hospital && !n.shelter
+                                    ? "Neither"
+                                    : !n.hospital
+                                      ? "No medical"
+                                      : "No shelter"}
+                                </td>
+                              </tr>
+                            ))}
+                        </tbody>
+                      </table>
+                    )}
+                    <div className="access-table">
                       <div className="section-heading">
                         <div>
                           <h2>Community access matrix</h2>
@@ -1035,7 +1052,7 @@ export default function App() {
                           </span>
                         </div>
                       </div>
-                      <table>
+                      <table className="access-matrix-table">
                         <thead>
                           <tr>
                             <th>Community</th>
@@ -1083,57 +1100,105 @@ export default function App() {
                           ))}
                         </tbody>
                       </table>
-                    </section>
-                  )}
-                </section>
+                    </div>
+                  </section>
+                )}
                 <aside className="insights-panel">
-                  {(page === "Overview" || page === "Anticipate") && (
+                  {page === "Overview" && (
+                    <>
+                      <PanelTitle
+                        icon={<Activity size={17} />}
+                        title="Scenario"
+                        tag="DEFINITION"
+                      />
+                      <dl className="scenario-list">
+                        <dt>Network</dt>
+                        <dd>{s.subtitle}</dd>
+                        <dt>Nodes / links</dt>
+                        <dd className="mono">
+                          {s.nodes.length} / {s.roads.length}
+                        </dd>
+                        <dt>Exercise closures</dt>
+                        <dd className="mono">{s.disruptions.length}</dd>
+                        <dt>Budget</dt>
+                        <dd className="mono">{money(total)}</dd>
+                        <dt>Source</dt>
+                        <dd>{s.provenance}</dd>
+                      </dl>
+                      <div className="divider" />
+                      <PanelTitle
+                        icon={<MapPinned size={17} />}
+                        title="Isolated"
+                      />
+                      {metrics.communities.filter(
+                        (n) => !n.hospital || !n.shelter,
+                      ).length === 0 ? (
+                        <div className="empty-state">None isolated</div>
+                      ) : (
+                        <table className="compact-table">
+                          <tbody>
+                            {metrics.communities
+                              .filter((n) => !n.hospital || !n.shelter)
+                              .map((n) => (
+                                <tr key={n.id}>
+                                  <td>{n.name}</td>
+                                  <td className="mono">
+                                    {n.population.toLocaleString()}
+                                  </td>
+                                  <td>
+                                    {!n.hospital && !n.shelter
+                                      ? "Neither"
+                                      : !n.hospital
+                                        ? "No medical"
+                                        : "No shelter"}
+                                  </td>
+                                </tr>
+                              ))}
+                          </tbody>
+                        </table>
+                      )}
+                      <button
+                        className="primary full"
+                        onClick={() => goStep(0)}
+                      >
+                        <Play size={14} fill="currentColor" /> Run simulation
+                      </button>
+                    </>
+                  )}
+                  {page === "Anticipate" && (
                     <>
                       <PanelTitle
                         icon={<Waves size={17} />}
-                        title="Hazard scenario"
+                        title="Flood severity"
                         tag="SIMULATED"
                       />
-                      <div className="hazard-card">
-                        <div className="hazard-icon">
-                          <Waves size={24} />
-                        </div>
-                        <div>
-                          <strong>
-                            {s.id === "nepal"
-                              ? "Monsoon flood"
-                              : "Regional flood"}
-                          </strong>
-                          <p>Illustrative corridor inundation</p>
-                        </div>
-                        <span className="amber-text">
-                          {severity === 0 ? "INACTIVE" : "ACTIVE"}
-                        </span>
-                      </div>
                       <div className="control-label">
-                        <label htmlFor="severity">Flood severity</label>
-                        <strong>{severity}%</strong>
+                        <label htmlFor="severity">Stage</label>
+                        <strong className="mono">{severity}%</strong>
                       </div>
-                      <input
-                        id="severity"
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={severity}
-                        disabled={demo !== null}
-                        onChange={(e) => setSeverity(Number(e.target.value))}
-                      />
-                      <div className="range-labels">
-                        <span>Normal</span>
-                        <span>Severe</span>
+                      <div className="gauge-track">
+                        <input
+                          id="severity"
+                          type="range"
+                          min="0"
+                          max="100"
+                          value={severity}
+                          disabled={demo !== null}
+                          onChange={(e) => setSeverity(Number(e.target.value))}
+                        />
+                        <div className="gauge-ticks" aria-hidden>
+                          <span style={{ left: "0%" }}>0</span>
+                          <span style={{ left: "65%" }}>65 · guided</span>
+                          <span style={{ left: "100%" }}>100</span>
+                        </div>
                       </div>
                       <div className="mini-stats">
                         <div>
-                          <strong>{exposed.length}</strong>
+                          <strong className="mono">{exposed.length}</strong>
                           <span>Exposed links</span>
                         </div>
                         <div>
-                          <strong>
+                          <strong className="mono">
                             {
                               exposed.filter(
                                 (id) =>
@@ -1144,17 +1209,17 @@ export default function App() {
                           <span>Exposed bridges</span>
                         </div>
                       </div>
-                      <p className="panel-note">
-                        Exposure means a road segment intersects the simulated
-                        river buffer. Manual Apply models all exposed links as
-                        closed. The guided scenario uses fixed disruptions.
+                      <p className="panel-note mono muted">
+                        Manual closes {exposed.length} exposed links at{" "}
+                        {severity}% · guided uses {s.disruptions.length} fixed
+                        disruptions · totals may differ.
                       </p>
                       <button
                         className="secondary full"
                         disabled={demo !== null}
                         title={
                           demo !== null
-                            ? "Close the guided simulation to apply a custom severity."
+                            ? "Close guided simulation to apply custom severity."
                             : undefined
                         }
                         onClick={() => {
@@ -1168,32 +1233,24 @@ export default function App() {
                           setOptimized(false);
                         }}
                       >
-                        Apply simulated impact <ArrowRight size={15} />
+                        Apply simulated impact
                       </button>
                       <div className="divider" />
                       <PanelTitle
                         icon={<Activity size={17} />}
-                        title="Network intelligence"
+                        title="Criticality"
                       />
-                      <Stat
-                        label="Connected components"
-                        value={metrics.groups.length}
-                      />
-                      <Stat
-                        label="Communities without either service"
-                        value={metrics.isolated}
-                      />
-                      <Stat
-                        label="Operational cut edges"
-                        value={critical.length}
-                      />
-                      <div className="insight-callout">
-                        <Sparkles size={17} />
-                        <p>
-                          {closed.length === 0
-                            ? "The network is connected. Run the lifecycle simulation to explore disruption and recovery."
-                            : `${metrics.population - metrics.servedPopulation} residents lack confirmed access to both services. Compare restoration plans to close the gap.`}
-                        </p>
+                      <div className="criticality-list">
+                        {ranking.slice(0, 8).map((r) => (
+                          <button
+                            key={r.id}
+                            className="loss"
+                            onClick={() => setSelected(r.id)}
+                          >
+                            {r.name}
+                            <span className="mono">{r.lost}</span>
+                          </button>
+                        ))}
                       </div>
                     </>
                   )}
@@ -1201,7 +1258,7 @@ export default function App() {
                     <>
                       <PanelTitle
                         icon={<Bridge size={17} />}
-                        title="Infrastructure inspector"
+                        title="Inspector"
                       />
                       <span className="small-badge">
                         {road.bridge ? "BRIDGE" : "ROAD CONNECTION"} ·{" "}
@@ -1388,11 +1445,12 @@ export default function App() {
                         tag="EXACT SEARCH"
                       />
                       <p className="panel-note">
-                        Allocate limited resources to restore essential-service
-                        access.
+                        {repair
+                          ? `${money(budget)} unspent · ${metrics.coverage}% access`
+                          : "Confirmed access and repair budgets"}
                       </p>
                       <label className="field-label" htmlFor="budget">
-                        Available restoration budget ($1,000)
+                        Planning budget ($1,000)
                       </label>
                       <div className="budget-input">
                         <span>$</span>
@@ -1403,7 +1461,7 @@ export default function App() {
                           max="10000"
                           required
                           aria-invalid={invalid !== null}
-                          value={invalid ?? (recovered ? guidedBudget : budget)}
+                          value={invalid ?? total}
                           readOnly={demo !== null && demo >= 5}
                           onChange={(e) => {
                             if (!e.target.validity.valid) {
@@ -1428,11 +1486,7 @@ export default function App() {
                         {[150, 300, 500].map((n) => (
                           <button
                             disabled={demo !== null && demo >= 5}
-                            className={
-                              (recovered ? guidedBudget : budget) === n
-                                ? "selected"
-                                : ""
-                            }
+                            className={total === n ? "selected" : ""}
                             key={n}
                             onClick={() => {
                               setInvalid(null);
@@ -1448,93 +1502,120 @@ export default function App() {
                       <button
                         className="primary full"
                         disabled={
-                          invalid !== null || recovered || !closed.length
+                          invalid !== null ||
+                          recovered ||
+                          !closed.length ||
+                          metrics.coverage === 100
                         }
                         onClick={() => setOptimized(true)}
                       >
-                        <Sparkles size={16} /> Optimize restoration
+                        Optimize restoration
                       </button>
-                      {!closed.length && (
-                        <p className="panel-note">
-                          No confirmed damage to repair. Apply simulated impact
-                          to create a recovery scenario.
-                        </p>
+                      {metrics.coverage === 100 && (
+                        <div className="empty-state">
+                          Full access · optimization idle
+                        </div>
+                      )}
+                      {repair && !optimized && (
+                        <section className="optimization-result work-order">
+                          <div className="result-header">
+                            WORK ORDER · APPLIED
+                          </div>
+                          <table className="work-order-table">
+                            <tbody>
+                              {repairs.map((r) => (
+                                <tr key={r.id}>
+                                  <td>{r.name}</td>
+                                  <td className="mono cost">{money(r.cost)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                            <tfoot>
+                              <tr>
+                                <td>Total</td>
+                                <td className="mono cost">{money(cost)}</td>
+                              </tr>
+                              <tr>
+                                <td>Unspent</td>
+                                <td className="mono cost">{money(budget)}</td>
+                              </tr>
+                            </tfoot>
+                          </table>
+                        </section>
                       )}
                       {optimized && (
-                        <div className="optimization-result">
-                          <div className="result-header">
-                            <span className="live-dot" /> RECOMMENDED PLAN
-                          </div>
+                        <div className="optimization-result work-order">
+                          <div className="result-header">WORK ORDER</div>
                           <h3>Restore {plan.best.reconnected} communities</h3>
-                          <p>
+                          <p className="mono meta">
                             +
                             {(
                               plan.best.metrics.servedPopulation -
                               plan.base.servedPopulation
                             ).toLocaleString()}{" "}
-                            residents with both services
+                            residents · marginal gain
                           </p>
-                          <div className="mini-stats">
-                            <div>
-                              <strong>{money(plan.best.cost)}</strong>
-                              <span>Plan cost</span>
-                            </div>
-                            <div>
-                              <strong>{money(budget - plan.best.cost)}</strong>
-                              <span>Budget remaining</span>
-                            </div>
-                          </div>
                           {plan.best.ids.length === 0 ? (
-                            <p>
-                              No affordable repair improves access. Choose a
-                              larger budget in Resource constraints.
-                            </p>
+                            <div className="empty-state">
+                              No affordable repair improves access.
+                            </div>
                           ) : (
-                            plan.best.ids.map((id, i) => (
-                              <div className="repair-row" key={id}>
-                                <span>{i + 1}</span>
-                                <div>
-                                  <strong>
-                                    {s.roads.find((r) => r.id === id)!.name}
-                                  </strong>
-                                  <small>
-                                    {money(
-                                      s.roads.find((r) => r.id === id)!.cost,
-                                    )}{" "}
-                                    estimated repair
-                                  </small>
-                                </div>
-                              </div>
-                            ))
+                            <table className="work-order-table">
+                              <tbody>
+                                {plan.best.ids.map((id, i) => {
+                                  const r = s.roads.find((x) => x.id === id)!;
+                                  return (
+                                    <tr className="repair-row" key={id}>
+                                      <td>
+                                        <span className="mono muted">
+                                          {i + 1}
+                                        </span>{" "}
+                                        <strong>{r.name}</strong>
+                                      </td>
+                                      <td className="mono cost">
+                                        {money(r.cost)}
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                              <tfoot>
+                                <tr>
+                                  <td>Total</td>
+                                  <td className="mono cost">
+                                    {money(plan.best.cost)}
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td>Unspent</td>
+                                  <td className="mono cost">
+                                    {money(budget - plan.best.cost)}
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            </table>
                           )}
-                          {demo !== 5 && (
+                          {
                             <button
                               className="primary full"
-                              disabled={!plan.best.ids.length}
-                              onClick={() => apply(plan.best.ids)}
+                              disabled={
+                                invalid !== null || !plan.best.ids.length
+                              }
+                              onClick={() =>
+                                demo === 5 ? goStep(6) : apply(plan.best.ids)
+                              }
                             >
-                              Apply recommended plan <Check size={15} />
+                              Apply recommended plan
                             </button>
-                          )}
+                          }
                           <p className="panel-note">
                             {plan.evaluated} affordable subsets evaluated.
-                            Planning scenario; requires engineering review.
                           </p>
-                          <button
-                            className="text-button"
-                            onClick={() =>
-                              document
-                                .querySelector(".proof")
-                                ?.scrollIntoView({ block: "start" })
-                            }
-                          >
-                            See proof, frontier and equity ↓
-                          </button>
                           <div className="comparison">
-                            <h4>Optimized vs. severity-first</h4>
+                            <h4>SETU vs severity-first</h4>
                             {[
-                              ["Exact optimizer", plan.best],
-                              ["Severity baseline", plan.baseline],
+                              ["SETU plan", plan.best],
+                              ["Severity-first", plan.baseline],
                             ].map(([label, p]) => {
                               const result = p as typeof plan.best;
                               return (
@@ -1544,13 +1625,6 @@ export default function App() {
                                     <strong>
                                       +{result.reconnected} communities
                                     </strong>
-                                  </div>
-                                  <div className="compare-track">
-                                    <i
-                                      style={{
-                                        width: `${result.metrics.coverage}%`,
-                                      }}
-                                    />
                                   </div>
                                   <small>
                                     {money(result.cost)} · {result.ids.length}{" "}
@@ -1568,13 +1642,13 @@ export default function App() {
                       <div className="divider" />
                       <PanelTitle
                         icon={<Bridge size={17} />}
-                        title="Candidate interventions"
+                        title="Candidates"
                         tag={`${closed.length} CLOSED`}
                       />
                       {closed.length === 0 ? (
-                        <p className="panel-note">
-                          All connections are operational or uncertain.
-                        </p>
+                        <div className="empty-state">
+                          No closed connections.
+                        </div>
                       ) : (
                         plan.candidates.map((r) => (
                           <div className="candidate" key={r.id}>
@@ -1588,7 +1662,7 @@ export default function App() {
                               </small>
                             </div>
                             <button
-                              className="icon-button"
+                              className="secondary compact"
                               aria-label={`Apply repair ${r.name}`}
                               disabled={
                                 (demo !== null && demo >= 5) ||
@@ -1597,60 +1671,28 @@ export default function App() {
                               }
                               onClick={() => apply([r.id])}
                             >
-                              <Wrench size={15} />
+                              Repair
                             </button>
                           </div>
                         ))
                       )}
-                      <p className="panel-note">
-                        Objective: resident × reachable service points, plus 250
-                        points per community with both services. Combined
-                        repairs can unlock gains unavailable from individual
-                        repairs.
-                      </p>
                     </>
                   )}
                 </aside>
               </div>
             </>
           )}
-          <footer className="app-footer">
-            <span>
-              SETU <span className="muted">/</span> Predict. Protect. Recover.
-            </span>
-            <span>
-              Illustrative data · Planning use only · No live emergency feeds
-            </span>
-          </footer>
+          {page === "About SETU" && (
+            <footer className="app-footer">
+              <span>SETU</span>
+              <span>
+                Illustrative planning data · USGS gauges are observational
+              </span>
+            </footer>
+          )}
         </main>
       </div>
     </div>
-  );
-}
-function Metric({
-  icon,
-  label,
-  value,
-  sub,
-  tone,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  sub: string;
-  tone: string;
-}) {
-  return (
-    <article className={`metric ${tone}`}>
-      <div className="metric-label">
-        {label}
-        <span>{icon}</span>
-      </div>
-      <strong className="metric-value" data-metric={label}>
-        {value}
-      </strong>
-      <p>{sub}</p>
-    </article>
   );
 }
 function PanelTitle({

@@ -50,18 +50,28 @@ export default function Appendix() {
         Run benchmark
       </button>{" "}
       <span role="status">{state}</span>
-      {times.map((t) => (
-        <div className="bench" key={t.size}>
-          <span>{t.size} nodes</span>
-          <progress
-            max={Math.max(0.01, ...times.map((t) => t.elapsed))}
-            value={t.elapsed}
-          />
-          <span>
-            {t.elapsed.toFixed(2)} ms · {t.evaluated} subsets
-          </span>
+      {times.length > 0 ? (
+        <div className="audit-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nodes</th>
+                <th>Elapsed</th>
+                <th>Subsets evaluated</th>
+              </tr>
+            </thead>
+            <tbody>
+              {times.map((t) => (
+                <tr key={t.size}>
+                  <td>{t.size.toLocaleString()}</td>
+                  <td className="mono">{t.elapsed.toFixed(2)} ms</td>
+                  <td className="mono">{t.evaluated.toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      ))}
+      ) : null}
       <p>
         With k closures the worst case is 2ᵏ subsets. The frontier stops at{" "}
         {limit} candidates. The optimizer itself has no hard cutoff and prunes

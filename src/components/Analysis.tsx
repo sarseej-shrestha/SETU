@@ -33,9 +33,12 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
       p.cost < baseline.cost &&
       p.servedPopulation > baseline.metrics.servedPopulation,
   );
-  const max = points.at(-1)?.cost || 1;
+  const max =
+    Math.ceil(Math.max(points.at(-1)?.cost ?? 0, budget, 1) / 200) * 200;
+  const step = max <= 1000 ? 200 : Math.ceil(max / 1000) * 200;
   const x = (v: number) => 45 + (v / max) * 435,
     y = (v: number) => 193 - (165 * v) / base.population;
+
   const communities = [...base.communities].sort(
     (a, b) => a.population - b.population,
   );
@@ -47,6 +50,9 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
       : n.shelter
         ? "Shelter only"
         : "Neither";
+  const winPct = runs ? (100 * sim.wins) / runs : 0;
+  const tiePct = runs ? (100 * sim.ties) / runs : 0;
+  const topCount = Math.max(...sim.stats.flatMap((stat) => stat.counts), 1);
   return (
     <section className="evidence proof">
       <h2>Exact given inputs · synthetic repairs</h2>
@@ -76,20 +82,37 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
           </p>
           <h3>Cost vs. residents with both services</h3>
           <svg
-            viewBox="0 0 510 235"
+            viewBox="0 0 510 260"
             role="img"
-            aria-label="Pareto frontier of cost and access. Square is SETU, amber triangle is severity-first."
+            aria-label="Pareto frontier of cost and access"
           >
-            {[0, 50, 100].map((t) => (
+            {[0, 5000, 10000, 15000].map((t) => (
               <g key={t}>
-                <path
-                  stroke="var(--border-subtle)"
-                  d={`M45 ${193 - 1.65 * t}H480`}
-                />
-                <text x="2" y={197 - 1.65 * t}>
-                  {t}%
+                <path stroke="rgba(255,255,255,.06)" d={`M45 ${y(t)}H480`} />
+                <text
+                  x="2"
+                  y={y(t) + 4}
+                  fill="var(--text-muted)"
+                  fontSize="11"
+                  fontFamily="var(--mono)"
+                >
+                  {t.toLocaleString()}
                 </text>
               </g>
+            ))}
+            {Array.from(
+              { length: Math.floor(max / step) + 1 },
+              (_, i) => i * step,
+            ).map((t) => (
+              <text
+                key={t}
+                x={x(t)}
+                y="216"
+                textAnchor="middle"
+                className="axis-label"
+              >
+                {s.id === "nepal" ? (t * 0.14).toFixed(0) : t}
+              </text>
             ))}
             <polyline
               fill="none"
@@ -102,12 +125,23 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
                 ])
                 .join(" ")}
             />
+            <text
+              x="480"
+              textAnchor="end"
+              y={y(curve.at(-1)?.servedPopulation ?? 0) - 7}
+              fill="var(--accent)"
+              fontSize="11"
+              fontFamily="var(--mono)"
+              fontWeight="590"
+            >
+              SETU frontier
+            </text>
             {points.map((p, i) => (
               <circle
                 key={i}
                 cx={x(p.cost)}
                 cy={y(p.servedPopulation)}
-                r="4"
+                r="3.5"
                 fill={
                   p.cost <= budget ? "var(--text-primary)" : "var(--border)"
                 }
@@ -119,39 +153,52 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
               </circle>
             ))}
             <path
-              d={`M${x(Math.min(max, budget))} 16V193`}
+              d={`M${x(budget)} 18V193`}
               stroke="var(--text-muted)"
-              strokeDasharray="4 4"
+              strokeWidth="1"
+              strokeDasharray="4 3"
             />
-            <rect
-              x={x(best.cost) - 8}
-              y={y(best.metrics.servedPopulation) - 8}
-              width="16"
-              height="16"
-              stroke="var(--accent)"
-              strokeWidth="4"
-              fill="none"
-            />
-            <path
-              transform={`translate(${x(baseline.cost)},${y(baseline.metrics.servedPopulation)})`}
-              d="M0 -9L9 8H-9Z"
-              fill="var(--warning)"
-            />
-            <text x="45" y="220">
-              $0
+            <text
+              x={x(budget)}
+              y="14"
+              textAnchor={budget > max * 0.65 ? "end" : "start"}
+              className="axis-label"
+            >
+              Budget {money(budget).split(" (")[0]}
             </text>
-            <text x="480" y="220" textAnchor="end">
-              {money(max)}
+            <g>
+              <path
+                d={`M${x(baseline.cost) - 6} ${y(baseline.metrics.servedPopulation) - 6}L${x(baseline.cost) + 6} ${y(baseline.metrics.servedPopulation) + 6}M${x(baseline.cost) + 6} ${y(baseline.metrics.servedPopulation) - 6}L${x(baseline.cost) - 6} ${y(baseline.metrics.servedPopulation) + 6}`}
+                stroke="var(--severity-first)"
+                strokeWidth="1.5"
+                strokeDasharray="6 3"
+                strokeLinecap="round"
+              />
+            </g>
+            <text
+              x={x(baseline.cost) + 9}
+              y={y(baseline.metrics.servedPopulation) + 4}
+              fill="var(--severity-first)"
+              fontSize="11"
+              fontFamily="var(--mono)"
+              fontWeight="590"
+            >
+              {dom ? "Severity-first · dominated" : "Severity-first"}
+            </text>
+            <text x="480" y="241" textAnchor="end" className="axis-label">
+              Repair cost ·{" "}
+              {s.id === "nepal" ? "NPR millions" : "USD thousands"}
             </text>
           </svg>
-          <p>
-            □ SETU {money(best.cost)} · {best.metrics.coverage}%　▲
+          <p className="mono">
+            □ SETU {money(best.cost)} · {best.metrics.coverage}% access ·
             Severity-first {money(baseline.cost)} · {baseline.metrics.coverage}%
+            access
           </p>
           <p>
             {points.length} subsets across budgets · {curve.length} efficient
-            outcomes in green. Dashed line marks the budget up to total repair
-            cost. Overlapping points share outcomes.
+            outcomes. Solid = SETU plan, dashed = severity-first. Dashed line
+            marks the planning budget. Overlapping points share outcomes.
           </p>
           <p>
             {dom
@@ -180,12 +227,9 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
         “none” for one extra closure. Independent uniform ±30% costs. Both fixed
         plans face each draw and skip unaffordable repairs in listed order.
       </p>
-      <p>
-        <strong>
-          SETU serves more residents in {((100 * sim.wins) / runs).toFixed(1)}%
-        </strong>{" "}
-        of trials ({sim.wins}/{runs}) · {((100 * sim.ties) / runs).toFixed(1)}%
-        tied. Exercise frequencies only.
+      <p className="mono">
+        SETU serves more residents in {winPct.toFixed(1)}% of trials ({sim.wins}
+        /{runs}) · {tiePct.toFixed(1)}% tied. Exercise frequencies only.
       </p>
       <div className="e-pair">
         {sim.stats.map((stat, i) => (
@@ -194,15 +238,23 @@ export function Analysis({ s, status, budget, plan, money }: Props) {
             <p>
               Median {stat.median}% · worst sampled {stat.min}%
             </p>
-            {stat.counts.map((n, j) => (
-              <div className="distribution" key={j}>
-                <span>
-                  {20 * j}–{j === 4 ? 100 : 20 * j + 19}%
-                </span>
-                <progress max={runs} value={n} />
-                {n}
-              </div>
-            ))}
+            <div className="histogram">
+              {stat.counts.map((n, j) => {
+                const height = (n / topCount) * 72;
+                return (
+                  <div key={j} className="hist-bin">
+                    <div
+                      className={`hist-bar ${i ? "hist-gray" : "hist-blue"}`}
+                      style={{ height: `${height}px` }}
+                    ></div>
+                    <span className="hist-count">{n}</span>
+                    <span className="hist-interval">
+                      {20 * j}–{j === 4 ? 100 : 20 * j + 19}%
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </article>
         ))}
       </div>

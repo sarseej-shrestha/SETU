@@ -17,9 +17,7 @@ export async function walkthrough(
     if (m.type() === "error") errors.push(m.text());
   });
   await page.goto(app.target, { waitUntil: "networkidle" });
-  await page
-    .getByRole("heading", { name: "A clearer path to resilience." })
-    .waitFor();
+  await page.locator(".status-strip").waitFor();
   await page
     .getByRole("button", { name: "Reset scenario", exact: true })
     .click();
@@ -82,7 +80,7 @@ export async function walkthrough(
   async function checkpoint(step, filename) {
     if (record) {
       // Rest over the active navigation icon while viewers read the result.
-      await pointTo(page, page.locator('.nav[aria-current="page"] svg'), true);
+      await pointTo(page, page.locator('.tab[aria-current="page"]'), true);
       await page.waitForTimeout(650);
       const cursor = await page.evaluate(() => {
         const el = document.querySelector("#demo-cursor"),
@@ -146,7 +144,7 @@ export async function walkthrough(
     "02-anticipate.png",
   );
   await at(25);
-  await click(nav("Run Disaster Simulation"));
+  await click(nav("Run simulation"));
   await click(nav("Step 3: Disaster impact"));
   await click(nav("Close guided demo"));
   await visibleMetric("Essential-service access", `${impact.coverage}%`);
@@ -213,9 +211,11 @@ export async function walkthrough(
   await page
     .getByRole("heading", { name: "Community access matrix" })
     .scrollIntoViewIfNeeded();
-  assert.equal(await page.locator("tbody tr").count(), 10);
+  assert.equal(await page.locator(".access-matrix-table tbody tr").count(), 10);
   for (const community of impact.communities) {
-    const row = page.locator("tbody tr").filter({ hasText: community.name });
+    const row = page
+      .locator(".access-matrix-table tbody tr")
+      .filter({ hasText: community.name });
     assert.equal(
       await row.locator("td").nth(2).innerText(),
       community.hospital ? "Connected" : "No access",
@@ -236,7 +236,7 @@ export async function walkthrough(
   await click(nav("Recover"));
   await top();
   await page
-    .getByRole("heading", { name: "Candidate interventions" })
+    .getByRole("heading", { name: "Candidates" })
     .scrollIntoViewIfNeeded();
   assert.equal(await page.locator(".candidate").count(), 6);
   await at(73);
@@ -254,12 +254,12 @@ export async function walkthrough(
     })
     .waitFor();
   assert.ok(
-    (
-      await page.locator(".optimization-result .mini-stats").innerText()
-    ).includes(`$${small.best.cost}k`),
+    (await page.locator(".work-order-table tfoot").innerText()).includes(
+      `$${small.best.cost}k`,
+    ),
   );
   await page
-    .getByText("Optimized vs. severity-first", { exact: true })
+    .getByText("SETU vs severity-first", { exact: true })
     .scrollIntoViewIfNeeded();
   await checkpoint("$150k constrained plan matches exact search");
   await at(85);
@@ -283,7 +283,7 @@ export async function walkthrough(
     plan.best.ids.map((id) => s.roads.find((r) => r.id === id).name),
   );
   await page
-    .getByText("Optimized vs. severity-first", { exact: true })
+    .getByText("SETU vs severity-first", { exact: true })
     .scrollIntoViewIfNeeded();
   const comparison = await page.locator(".comparison").innerText();
   assert.ok(comparison.includes(`+${plan.baseline.reconnected} communities`));
@@ -302,10 +302,7 @@ export async function walkthrough(
     "Essential-service access",
     `${plan.best.metrics.coverage}%`,
   );
-  assert.equal(
-    await page.locator("#budget").inputValue(),
-    String(300 - plan.best.cost),
-  );
+  assert.equal(await page.locator("#budget").inputValue(), "300");
   assert.equal(
     await page.locator(".candidate").count(),
     6 - plan.best.ids.length,

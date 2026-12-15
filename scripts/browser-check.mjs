@@ -35,9 +35,8 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(target);
-  await page
-    .getByRole("heading", { name: "A clearer path to resilience." })
-    .waitFor();
+  await page.locator(".status-strip").waitFor();
+  await page.getByRole("button", { name: "Overview", exact: true }).waitFor();
   const metric = async (label) =>
     page.locator(`[data-metric="${label}"]`).innerText();
   assert.equal(await metric("Essential-service access"), "100%");
@@ -46,7 +45,7 @@ try {
     path: "demo-assets/.qa/01-dashboard.png",
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Run Disaster Simulation" }).click();
+  await page.getByRole("button", { name: "Run simulation" }).click();
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   assert.notEqual(await metric("Flood-exposed connections"), "0");
   await page.screenshot({
@@ -55,7 +54,7 @@ try {
   });
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   assert.equal(await metric("Infrastructure disruptions"), "6");
-  assert.equal(await metric("Communities connected"), "5 / 10");
+  assert.equal(await metric("Communities connected"), "5/10");
   assert.equal(await metric("Essential-service access"), "58%");
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await page.screenshot({
@@ -82,14 +81,14 @@ try {
   assert.equal(await metric("Infrastructure disruptions"), "0");
   await page.getByLabel("Scenario", { exact: true }).selectOption("nepal");
   assert.equal(await metric("Essential-service access"), "100%");
-  await page.getByRole("button", { name: "Run Disaster Simulation" }).click();
+  await page.getByRole("button", { name: "Run simulation" }).click();
   await page
     .getByRole("button", { name: "Step 6: Restoration optimization" })
     .click();
   await page.getByRole("button", { name: "Apply recommended plan" }).click();
   assert.equal(await metric("Essential-service access"), "100%");
   assert.equal(
-    await page.getByLabel("Available restoration budget ($1,000)").inputValue(),
+    await page.getByLabel("Planning budget ($1,000)").inputValue(),
     "300",
   );
   await page
@@ -105,7 +104,7 @@ try {
   );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await context.setOffline(true); // All code/data is already loaded; run complete lifecycle offline.
-  await page.getByRole("button", { name: "Run Disaster Simulation" }).click();
+  await page.getByRole("button", { name: "Run simulation" }).click();
   for (let i = 0; i < 7; i++)
     await page
       .getByRole("button", {
@@ -147,7 +146,7 @@ try {
         }
         if (name === "Recover") {
           await auditPage
-            .getByRole("button", { name: "Run Disaster Simulation" })
+            .getByRole("button", { name: "Run simulation" })
             .click();
           await auditPage
             .getByRole("button", { name: "Step 6: Restoration optimization" })

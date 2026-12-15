@@ -40,7 +40,17 @@ export function observations(data: {
   }
   return rows.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
 }
-export default function Gauges() {
+export const centralTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+export default function Gauges({
+  onObservation,
+}: {
+  onObservation: (time: string) => void;
+}) {
   const [rows, setRows] = useState<Reading[]>(() => {
     try {
       return observations(JSON.parse(localStorage.getItem(cache) || "null"));
@@ -63,6 +73,7 @@ export default function Gauges() {
         if (!values.length) throw Error();
         if (!active) return;
         setRows(values);
+        onObservation(values[0].time);
         setState("loaded");
         try {
           localStorage.setItem(cache, JSON.stringify(data));
@@ -79,7 +90,7 @@ export default function Gauges() {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [refresh]);
+  }, [refresh, onObservation]);
   return (
     <section className="evidence gauges">
       <h2>Real observations · Tangipahoa River</h2>
@@ -92,45 +103,56 @@ export default function Gauges() {
               ? "Live data unavailable — showing cached observations"
               : "Live data unavailable — no cached readings"}
       </p>
-      <div className="e-pair">
-        {Object.entries(sites).map(([site, name]) => (
-          <article key={site}>
-            <a
-              href={
-                "https://waterdata.usgs.gov/monitoring-location/USGS-" +
-                site +
-                "/"
-              }
-              target="_blank"
-              rel="noreferrer"
-            >
-              River {name} · {site}
-            </a>
-            {["00065", "00060"].map((code) => {
-              const r = rows.find((v) => v.site === site && v.code === code);
-              return (
-                <p key={code}>
-                  {code === "00065" ? "Gage height" : "Discharge"} ·{" "}
-                  {r ? (
-                    <>
-                      <strong>
-                        {r.value} {code === "00065" ? "ft" : "ft³/s"}
-                      </strong>
-                      <br />
-                      {Date.now() - Date.parse(r.time) > 7200000 && (
-                        <b>Stale · over two hours old · </b>
-                      )}
-                      {new Date(r.time).toUTCString()} · {r.quality}
-                    </>
-                  ) : (
-                    "Unavailable"
-                  )}
-                </p>
+      <table className="compact-table gauge-readings">
+        <thead>
+          <tr>
+            <th>Station / parameter</th>
+            <th>Reading</th>
+            <th>Observation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(sites).flatMap(([site, name]) =>
+            ["00065", "00060"].map((code) => {
+              const reading = rows.find(
+                (value) => value.site === site && value.code === code,
               );
-            })}
-          </article>
-        ))}
-      </div>
+              const stale =
+                reading && Date.now() - Date.parse(reading.time) > 7200000;
+              return (
+                <tr key={`${site}-${code}`}>
+                  <td>
+                    {name} · {code === "00065" ? "Stage" : "Discharge"}
+                  </td>
+                  <td className="mono">
+                    {reading
+                      ? `${reading.value} ${code === "00065" ? "ft" : "ft³/s"}`
+                      : "—"}
+                  </td>
+                  <td className="mono">
+                    <a
+                      href={`https://waterdata.usgs.gov/monitoring-location/USGS-${site}/`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      USGS {site}
+                    </a>
+                    {reading
+                      ? ` · ${reading.quality || "Quality unavailable"} · ${centralTime.format(new Date(reading.time))} CT`
+                      : " · Unavailable"}
+                    {stale && (
+                      <>
+                        {" "}
+                        · <strong>Stale</strong> ({reading.time.slice(0, 10)})
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            }),
+          )}
+        </tbody>
+      </table>
       <a href={feed} target="_blank" rel="noreferrer">
         USGS source data
       </a>{" "}
@@ -142,10 +164,7 @@ export default function Gauges() {
       >
         Refresh gauges
       </button>
-      <p>
-        Each height uses its station’s datum. These readings provide context
-        only. The flood slider and road closures are synthetic.
-      </p>
+      <p>Station datum · synthetic stage modeled independently</p>
     </section>
   );
 }

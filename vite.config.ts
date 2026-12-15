@@ -25,7 +25,9 @@ export default defineConfig({
         background_color: "#0b1211",
         icons: [{ src: "/setu.svg", sizes: "any", type: "image/svg+xml" }],
       },
-      injectManifest: { globPatterns: ["**/*.{html,js,css,webmanifest,svg}"] },
+      injectManifest: {
+        globPatterns: ["**/*.{html,js,css,webmanifest,svg,woff2}"],
+      },
     }),
   ],
 });

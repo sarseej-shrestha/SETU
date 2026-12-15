@@ -11,8 +11,11 @@ try {
   const metric = (name) =>
     page.locator('[data-metric="' + name + '"]').innerText();
   await page.goto(url);
-  await page.getByText(/SETU helps parish emergency planners/).waitFor();
-  assert.match(await page.locator(".stakes").innerText(), /58%.*\$240k.*100%/s);
+  await page.locator(".status-strip").waitFor();
+  assert.match(
+    await page.locator(".status-strip").innerText(),
+    /ACCESS\s+100%/,
+  );
   for (const severity of [30, 100]) {
     await click("Anticipate");
     await page.locator("#severity").fill(String(severity));
@@ -27,17 +30,22 @@ try {
     await page.getByLabel("Select infrastructure").innerText(),
     /East[–-]East|West[–-]West/i,
   );
-  await click("Run Disaster Simulation");
+  await click("Run simulation");
   assert.equal(await metric("Essential-service access"), "100%");
   for (let i = 0; i < 5; i++) await click("Next step");
   assert.equal(await metric("Essential-service access"), "58%");
-  assert.equal(await metric("Communities connected"), "5 / 10");
+  assert.equal(await metric("Communities connected"), "5/10");
   assert.equal(await button("Next step").count(), 0);
   const comparison = await page.locator(".comparison").innerText();
   assert.ok(comparison.includes("$240k · 2 repairs · 100% access"));
+  const work = await page.locator(".work-order-table").innerText();
+  assert.match(work, /South crossing\s+\$155k/);
+  assert.match(work, /Central river bridge\s+\$85k/);
+  assert.match(work, /Unspent\s+\$60k/);
+  assert.match(await page.locator(".proof").innerText(), /Seed 2026/);
   assert.match(
     comparison,
-    /Severity baseline\s+\+3 communities\s+\$285k · 2 repairs · 85% access/,
+    /Severity-first\s+\+3 communities\s+\$285k · 2 repairs · 85% access/,
   );
   console.log(comparison);
   await click("Apply recommended plan");
@@ -57,24 +65,19 @@ try {
   JSON.parse(await readFile(await file.path(), "utf8"));
   await page.getByText(/Report download started/).waitFor();
   await page.locator(".notice").waitFor({ state: "hidden" });
-  await click("Pilot SETU");
+  await click("Request pilot");
   const about = await page.locator("#pilot").innerText();
-  for (const term of [
-    "How SETU reaches real data",
-    "annual subscription",
-    "emergency management office",
-    "FEMA",
-  ])
-    assert.ok(about.includes(term));
+  for (const term of ["Request pilot", "FEMA", "90-day pilot"])
+    assert.ok(about.includes(term), term);
   await page.getByLabel("Scenario", { exact: true }).selectOption("nepal");
-  await click("Run Disaster Simulation");
+  await click("Run simulation");
   await click("Step 6: Restoration optimization");
-  assert.notEqual(await metric("Essential-service access"), "58%");
-  assert.match(await page.locator(".comparison").innerText(), /NPR/);
+  assert.equal(await metric("Essential-service access"), "53%");
+  assert.match(await page.locator(".comparison").innerText(), /NPR 20\.02M/);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok(
     await page
-      .locator(".nav")
+      .locator(".top-tabs .tab")
       .first()
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) > 0),
   );
@@ -84,8 +87,23 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   await button("Apply recommended plan").waitFor();
-  assert.match(await page.locator(".comparison").innerText(), /NPR/);
+  assert.match(await page.locator(".comparison").innerText(), /NPR 20\.02M/);
   await page.context().setOffline(false);
+  await click("Apply recommended plan");
+  assert.equal(await metric("Essential-service access"), "100%");
+  assert.equal(await page.locator("#budget").inputValue(), "300");
+  await page.keyboard.press("r");
+  assert.equal(await button("Overview").getAttribute("aria-current"), "page");
+  await page.keyboard.press("2");
+  assert.equal(await button("Anticipate").getAttribute("aria-current"), "page");
+  await click("Run simulation");
+  await page.locator("body").press("Space");
+  assert.equal(await button("Anticipate").getAttribute("aria-current"), "page");
+  await page.goto(new URL("?view=pilot", url).href);
+  await page
+    .locator("#pilot")
+    .getByRole("link", { name: "Open pilot request" })
+    .waitFor();
   console.log("Guided entry verified", url);
 } finally {
   await browser.close();
