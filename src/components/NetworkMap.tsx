@@ -175,19 +175,17 @@ export default function NetworkMap({
                 </g>
               )}
               {isClosed && (
-                <text
-                  x={(a[0] + b[0]) / 2}
-                  y={(a[1] + b[1]) / 2 + 4}
-                  textAnchor="middle"
-                  fill="var(--disrupted)"
-                  className="closure-mark"
+                <g
+                  transform={`translate(${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2})`}
                   aria-hidden="true"
-                  fontSize="13"
-                  fontFamily="var(--mono)"
-                  fontWeight="590"
                 >
-                  ✕
-                </text>
+                  <circle r="8" fill="#10161c" />
+                  <path
+                    d="M-4 -4L4 4M4 -4L-4 4"
+                    stroke="var(--disrupted)"
+                    strokeWidth="2.5"
+                  />
+                </g>
               )}
               {critical.includes(r.id) && (
                 <circle

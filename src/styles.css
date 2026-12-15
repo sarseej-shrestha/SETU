@@ -2470,11 +2470,6 @@ h3 {
 .compact-table td {
   padding-block: 4px;
 }
-.closure-mark {
-  paint-order: stroke;
-  stroke: #10161c;
-  stroke-width: 4px;
-}
 .map-legend {
   display: grid;
   gap: 4px;
