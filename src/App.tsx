@@ -38,6 +38,10 @@ import {
   stepNames,
   stepState,
 } from "./features/respond/simulation";
+import { Analysis } from "./components/Analysis";
+import Appendix, { version } from "./components/Appendix";
+import Gauges from "./components/Gauges";
+import { failures, seed, runs } from "./lib/audit";
 import Bridge from "./components/Bridge";
 import NetworkMap from "./components/NetworkMap";
 import type { Incident, Status, Statuses } from "./types";
@@ -185,6 +189,12 @@ export default function App() {
   const guidedBudget = demo === null ? 300 : (repair?.budget ?? budget);
   const demoPlan = optimize(s, impact, guidedBudget);
 
+  const ranking = useMemo(() => failures(s, statuses), [s, statuses]);
+  const intact = useMemo(() => failures(s, {}), [s]);
+  const topBridge = ranking.find((r) => r.bridge && r.lost > 0);
+  const affected = demoPlan.base.communities
+    .filter((n) => !n.hospital || !n.shelter)
+    .sort((a, b) => a.population - b.population)[0];
   const recovered = demo !== null && demo >= 6;
   function reset() {
     setInvalid(null);
@@ -296,31 +306,44 @@ export default function App() {
   const repairs = s.roads.filter((r) => ids.includes(r.id));
   const cost = repairs.reduce((n, r) => n + r.cost, 0);
   const total = repair?.budget ?? budget;
-  function exportReport() {
-    const blob = new Blob(
-      [
-        JSON.stringify(
-          {
-            scenario: s.name,
-            disclaimer: s.provenance,
-            statuses,
-            metrics,
-            incidents,
-            budget,
-            generatedAt: new Date().toISOString(),
-            severity,
-            budgetUnit: "thousands USD",
-            planningResult: repair ? { ids, cost, metrics } : plan.best,
-            planStatus: repair ? "applied" : "proposed",
-            originalBudget: total,
-            baseline: result.baseline,
-          },
-          null,
-          2,
-        ),
-      ],
-      { type: "application/json" },
-    );
+  async function exportReport() {
+    const report = {
+      schema: "setu.repairs.v2",
+      revision: version,
+      actor: "Exercise planner",
+      inputs: {
+        network: s,
+        before: repair?.before ?? statuses,
+        unit: "thousands USD",
+        seed,
+        runs,
+      },
+      scenario: s.name,
+      disclaimer: s.provenance,
+      statuses,
+      metrics,
+      incidents,
+      budget,
+      generatedAt: new Date().toISOString(),
+      severity,
+      budgetUnit: "thousands USD",
+      planningResult: repair ? { ids, cost, metrics } : plan.best,
+      planStatus: repair ? "applied" : "proposed",
+      originalBudget: total,
+      baseline: result.baseline,
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(report));
+    if (!crypto.subtle) {
+      setNotice("Export requires a secure connection");
+      return;
+    }
+    const sha256 = Array.from(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+      (b) => b.toString(16).padStart(2, "0"),
+    ).join("");
+    const blob = new Blob([JSON.stringify({ ...report, sha256 }, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob),
       a = document.createElement("a");
     a.href = url;
@@ -522,8 +545,47 @@ export default function App() {
               )}
               {page === "Overview" && s.id === "louisiana" && (
                 <p className="stakes">
-                  Simulated Tangipahoa flood: essential-service access falls to
-                  58% — SETU finds the $240k repair plan that restores 100%.
+                  Simulated Tangipahoa flood: essential-service access falls to{" "}
+                  {demoPlan.base.coverage}% — SETU finds the{" "}
+                  {money(demoPlan.best.cost)} repair plan that restores{" "}
+                  {demoPlan.best.metrics.coverage}%.
+                </p>
+              )}
+              {page === "Overview" && (
+                <p className="stakes-history">
+                  {nepal ? (
+                    <>
+                      <a
+                        href="https://www.icimod.org/article/the-melamchi-flood-disaster/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        ICIMOD · June 2021
+                      </a>{" "}
+                      — flooding cut road access to villages near Melamchi.
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href="https://pubs.usgs.gov/sir/2017/5005/sir20175005.pdf#page=25"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        USGS · August 2016
+                      </a>{" "}
+                      — the river at Robert reached 27.33 ft above gage datum.
+                    </>
+                  )}{" "}
+                  {affected && (
+                    <>
+                      In the synthetic exercise, a resident of {affected.name}{" "}
+                      loses access to{" "}
+                      {!affected.hospital ? "medical care" : "shelter"}. Which
+                      crossings should the planner reopen with{" "}
+                      {money(guidedBudget)}? SETU’s plan reconnects{" "}
+                      {demoPlan.best.reconnected} communities.
+                    </>
+                  )}
                 </p>
               )}
             </div>
@@ -652,7 +714,29 @@ export default function App() {
                   Proposed pricing: an annual subscription per parish. Ask
                   Sarseej Shrestha and Raman about testing a local network.
                 </p>
+                <h3>One parish · one flood season</h3>
+                <p>
+                  Buyer · parish administration. Daily users · emergency
+                  planners and public works dispatchers. Champion · emergency
+                  management director. Replay a past closure exercise with
+                  staff, then compare time to an approved plan, verified
+                  residents reconnected per dollar and remaining service gaps
+                  against current practice.
+                </p>
+                <p>
+                  Pricing hypotheses only · $12k–$20k paid 90-day pilot, then
+                  $30k–$60k per parish per year.
+                </p>
+                <a
+                  href="https://github.com/sarseej-shrestha/SETU/issues/new?title=SETU%20parish%20pilot&amp;body=Parish%3A%20%0AExercise%20goals%3A%20"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Request a pilot via GitHub
+                </a>{" "}
+                · Public form, GitHub sign-in required. Omit sensitive details.
               </article>
+              <Appendix />
               <p>
                 <a href="/demo?sandbox=public">Open operations sandbox</a> ·{" "}
                 <a href="/operations">Private operations</a>
@@ -759,6 +843,9 @@ export default function App() {
                     }}
                     route={routeOn ? path.roads : []}
                     critical={critical}
+                    priority={ranking
+                      .filter((r) => r.bridge && r.lost === topBridge?.lost)
+                      .map((r) => r.id)}
                   />
                   <div className="map-footer">
                     <span>
@@ -769,6 +856,73 @@ export default function App() {
                       <span className="live-dot" />
                     </span>
                   </div>
+                  {page === "Anticipate" && !nepal && <Gauges />}
+                  {page === "Recover" && optimized && (
+                    <Analysis
+                      s={s}
+                      plan={plan}
+                      status={statuses}
+                      budget={budget}
+                      money={money}
+                    />
+                  )}
+                  {page === "Recover" && repair && !optimized && (
+                    <details className="evidence">
+                      <summary>
+                        Review the alternatives before these repairs
+                      </summary>
+                      <Analysis
+                        s={s}
+                        plan={result}
+                        status={repair.before}
+                        budget={repair.budget}
+                        money={money}
+                      />
+                    </details>
+                  )}
+                  {page === "Respond" && (
+                    <section className="evidence failures">
+                      <h2>Single-link failures · synthetic network</h2>
+                      <p>
+                        Residents who would lose access to at least one service
+                        after a single failure, among those currently able to
+                        reach both. Ranked by additional loss now. The intact
+                        column starts with every link open.
+                      </p>
+                      <p>
+                        {topBridge
+                          ? "Amber rings mark the highest-impact open bridges. " +
+                            topBridge.name +
+                            " puts " +
+                            topBridge.lost.toLocaleString() +
+                            " residents at risk."
+                          : "No open bridge currently causes additional loss of full service on its own."}
+                      </p>
+                      <details>
+                        <summary>
+                          Inspect all {ranking.length} connections
+                        </summary>
+                        {ranking.map((r) => (
+                          <button
+                            className="loss"
+                            key={r.id}
+                            onClick={() => {
+                              setSelected(r.id);
+                              document
+                                .querySelector(".map-frame")
+                                ?.scrollIntoView({ block: "center" });
+                            }}
+                          >
+                            {r.name}
+                            <span>
+                              Intact {intact.find((i) => i.id === r.id)?.lost} ·
+                              Now {r.lost}
+                            </span>
+                          </button>
+                        ))}
+                      </details>
+                    </section>
+                  )}
                   <div className="lifecycle-cards">
                     {[
                       ["Anticipate", "Explore flood exposure", "01", Waves],
@@ -1366,6 +1520,16 @@ export default function App() {
                             {plan.evaluated} affordable subsets evaluated.
                             Planning scenario; requires engineering review.
                           </p>
+                          <button
+                            className="text-button"
+                            onClick={() =>
+                              document
+                                .querySelector(".proof")
+                                ?.scrollIntoView({ block: "start" })
+                            }
+                          >
+                            See proof, frontier and equity ↓
+                          </button>
                           <div className="comparison">
                             <h4>Optimized vs. severity-first</h4>
                             {[

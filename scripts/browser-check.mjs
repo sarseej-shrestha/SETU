@@ -24,6 +24,10 @@ try {
   await context.route("**/*", (route) => {
     if (new URL(route.request().url()).origin === new URL(target).origin)
       return route.fallback();
+    if (
+      new URL(route.request().url()).origin === "https://api.waterdata.usgs.gov"
+    )
+      return route.abort();
     unexpected.push(route.request().url());
     return route.abort();
   });
@@ -113,7 +117,7 @@ try {
   assert.deepEqual(unexpected, []);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: both scenarios, all eight steps, calculated metrics, applied budget, responsive layout, offline lifecycle, no external requests or page errors. Four genuine screenshots saved.",
+    "PASS: both scenarios, all eight steps, calculated metrics, applied budget, responsive layout, offline lifecycle, no unexpected requests or page errors. Four genuine screenshots saved.",
   );
   await context.close();
   const audits = [];

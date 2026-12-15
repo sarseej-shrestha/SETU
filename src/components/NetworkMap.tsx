@@ -12,6 +12,7 @@ interface Props {
   onSelect: (id: string) => void;
   route: string[];
   critical: string[];
+  priority?: string[];
   onNode: (id: string) => void;
 }
 export default function NetworkMap({
@@ -23,6 +24,7 @@ export default function NetworkMap({
   onSelect,
   route,
   critical,
+  priority = [],
   onNode,
 }: Props) {
   const [zoom, setZoom] = useState(1);
@@ -200,6 +202,16 @@ export default function NetworkMap({
                     ≋
                   </text>
                 </g>
+              )}
+              {priority.includes(r.id) && (
+                <circle
+                  cx={(a[0] + b[0]) / 2}
+                  cy={(a[1] + b[1]) / 2}
+                  r="19"
+                  stroke="var(--warning)"
+                  strokeWidth="3"
+                  fill="none"
+                />
               )}
               {critical.includes(r.id) && (
                 <circle

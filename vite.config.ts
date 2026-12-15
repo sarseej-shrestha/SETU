@@ -1,6 +1,13 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_REVISION": JSON.stringify(
+      loadEnv("production", ".", "RENDER_GIT_COMMIT").RENDER_GIT_COMMIT ||
+        loadEnv("production", ".", "GITHUB_SHA").GITHUB_SHA ||
+        "local build",
+    ),
+  },
   esbuild: { jsx: "automatic" },
   plugins: [
     VitePWA({

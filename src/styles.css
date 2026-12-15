@@ -1814,3 +1814,94 @@ input[type="range"]::-webkit-slider-thumb {
     grid-template-columns: 1fr;
   }
 }
+.evidence {
+  margin: 18px 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--surface);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.evidence h2,
+.evidence h3,
+.evidence strong,
+.evidence b {
+  color: var(--text-primary);
+}
+.evidence h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.evidence h3,
+.evidence h2:not(:first-child) {
+  margin-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 18px;
+}
+.evidence a,
+.stakes-history a,
+#pilot a,
+.evidence summary {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.evidence svg {
+  width: 100%;
+  display: block;
+  max-width: 680px;
+  margin: auto;
+  fill: var(--text-primary);
+  font-size: 14px;
+}
+.e-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.e-pair article {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.evidence progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.distribution,
+.bench {
+  display: grid;
+  grid-template-columns: auto minmax(30px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}
+.distribution {
+  grid-template-columns: 66px 1fr 30px;
+}
+.audit-scroll {
+  overflow-x: auto;
+}
+.evidence .loss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px;
+  color: var(--text-primary);
+  text-align: left;
+}
+.loss span {
+  color: var(--accent);
+}
+.evidence .loss:hover {
+  background: var(--surface-raised);
+}
