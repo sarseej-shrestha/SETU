@@ -8,6 +8,6 @@ cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("/index.html"), {
-    allowlist: [/^\/(?:operations)?(?:\?.*)?$/],
+    allowlist: [/^\/(?:operations|demo)?(?:\?.*)?$/],
   }),
 );

@@ -51,6 +51,8 @@ async function change(
   });
 }
 beforeEach(async () => {
+  localStorage.clear();
+  history.replaceState(null, "", "/");
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
     x: 0,
     y: 0,

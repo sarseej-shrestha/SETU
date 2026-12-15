@@ -84,7 +84,7 @@ export async function attachApplication(context, app) {
     const file = path.resolve(
       root,
       "dist",
-      pathname === "/" ? "index.html" : `.${pathname}`,
+      pathname === "/" || pathname === "/demo" ? "index.html" : `.${pathname}`,
     );
     if (
       !file.startsWith(path.join(root, "dist") + path.sep) ||

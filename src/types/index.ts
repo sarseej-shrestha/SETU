@@ -30,6 +30,7 @@ export interface Scenario {
 }
 export type Statuses = Record<string, Status>;
 export interface Incident {
+  actor: string;
   id: number;
   road: string;
   note: string;

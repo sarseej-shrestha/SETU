@@ -35,6 +35,10 @@ try {
   assert.equal(await button("Next step").count(), 0);
   const comparison = await page.locator(".comparison").innerText();
   assert.ok(comparison.includes("$240k · 2 repairs · 100% access"));
+  assert.match(
+    comparison,
+    /Severity baseline\s+\+3 communities\s+\$285k · 2 repairs · 85% access/,
+  );
   console.log(comparison);
   await click("Apply recommended plan");
   assert.equal(await metric("Essential-service access"), "100%");
@@ -74,8 +78,14 @@ try {
       .first()
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) > 0),
   );
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.context().setOffline(true);
   await page.reload();
-  await button("Run Disaster Simulation").waitFor();
+  await button("Apply recommended plan").waitFor();
+  assert.match(await page.locator(".comparison").innerText(), /NPR/);
+  await page.context().setOffline(false);
   console.log("Guided entry verified", url);
 } finally {
   await browser.close();

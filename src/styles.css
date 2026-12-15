@@ -7,8 +7,8 @@
   --surface: #111e18;
   --surface-raised: #20372a;
   --text-primary: #e4eee8;
-  --text-secondary: #b9cdc0;
-  --text-muted: #c7dacf;
+  --text-secondary: #c9dbd0;
+  --text-muted: #d3e6da;
   --border: #779584;
   --border-subtle: #3e5749;
   --accent: #91dfb9;
@@ -1678,4 +1678,139 @@ input[type="range"]::-webkit-slider-thumb {
   border-left: 3px solid currentColor;
   padding-left: 0.75rem;
   font-weight: 600;
+}
+.print-report {
+  display: none;
+}
+@media print {
+  :root,
+  body,
+  .app-shell {
+    background: white;
+    color: black;
+    display: block;
+  }
+  .app-shell > :not(.print-report) {
+    display: none;
+  }
+  .print-report {
+    display: block;
+    font: 12pt/1.45 system-ui;
+    overflow-wrap: anywhere;
+  }
+}
+.app-shell button:disabled {
+  cursor: not-allowed;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+.map-controls button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.incident,
+.demo-description,
+.candidate,
+.comparison,
+.about-panel {
+  overflow-wrap: anywhere;
+}
+.section-heading,
+.demo-buttons,
+.budget-presets,
+.demo-panel {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 6px;
+    display: block;
+  }
+  .sidebar .brand {
+    display: none;
+  }
+  .sidebar nav {
+    display: flex;
+    margin: 0;
+    justify-content: space-around;
+    gap: 2px;
+  }
+  .sidebar .nav {
+    padding: 7px 2px;
+    min-width: 0;
+    text-align: center;
+  }
+  .app-shell {
+    display: block;
+  }
+  .main-shell {
+    width: 100%;
+    margin: 0;
+  }
+  .topbar {
+    height: auto;
+    padding: 10px;
+  }
+  .top-actions {
+    flex-wrap: wrap;
+  }
+  .top-actions select {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .map-top,
+  .map-legend,
+  .map-credit,
+  .map-controls {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none;
+    width: auto;
+    padding: 5px;
+    text-align: center;
+  }
+  .map-controls {
+    flex-direction: row;
+  }
+  .map-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .compass {
+    display: none;
+  }
+  .app-footer,
+  .map-footer,
+  .budget-presets {
+    flex-wrap: wrap;
+  }
+  .demo-buttons button,
+  .budget-presets button,
+  .candidate strong,
+  .comparison small {
+    white-space: normal;
+  }
+  .insights-panel {
+    padding: 12px;
+    min-width: 0;
+  }
+}
+@media (max-width: 420px) {
+  .lifecycle-cards {
+    grid-template-columns: 1fr;
+  }
 }

@@ -49,35 +49,118 @@ const stepCopy = [
   "Raise the simulated flood corridor. Exposure is calculated from road and corridor geometry.",
   "Six simulated disruptions remove usable connections from the shared infrastructure graph.",
   "Communities on the east bank lose essential-service access. Uncertain links are excluded from confirmed access.",
-  "A $300k budget makes tradeoffs necessary. Repair costs and populations are illustrative.",
+  "Repair costs and populations are illustrative.",
   "Exact search evaluates affordable combinations and compares their accessibility gains with a severity-first baseline.",
   "The recommended plan is applied to the network. Accessibility is recalculated from operational roads.",
   "Compare normal conditions, disaster impact and restored service access. All values come from the graph engine.",
 ];
+type Repair = { before: Statuses; ids: string[]; budget: number };
+type Session = {
+  scenarioId: string;
+  page: string;
+  statuses: Statuses;
+  severity: number;
+  budget: number;
+  incidents: Incident[];
+  demo: number | null;
+  optimized: boolean;
+  repair: Repair | null;
+};
+const storageKey = "setu-simulator-v1";
+function restore() {
+  const params = new URLSearchParams(location.search);
+  let saved: Partial<Session> = {};
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (
+      data &&
+      scenarios.some((s) => s.id === data.scenarioId) &&
+      Array.isArray(data.incidents) &&
+      Number.isInteger(data.budget) &&
+      data.budget >= 0 &&
+      data.budget <= 10000 &&
+      (data.demo === null ||
+        (Number.isInteger(data.demo) && stepNames[data.demo]))
+    )
+      saved = data;
+  } catch {
+    /* Private browsing can block storage. */
+  }
+  const scenarioId =
+    scenarios.find((s) => s.id === params.get("scenario"))?.id ??
+    saved.scenarioId ??
+    "louisiana";
+  if (saved.scenarioId !== scenarioId) saved = {};
+  const page =
+    pages.find((p) => p.toLowerCase().split(" ")[0] === params.get("view")) ??
+    saved.page;
+  return {
+    ...saved,
+    scenarioId,
+    page: page && pages.includes(page) ? page : "Overview",
+  };
+}
 export default function App() {
-  const [scenarioId, setScenarioId] = useState("louisiana"),
-    [page, setPage] = useState("Overview"),
-    [statuses, setStatuses] = useState<Statuses>({}),
-    [severity, setSeverity] = useState(0),
-    [budget, setBudget] = useState(300),
+  const [saved] = useState(restore);
+  const [repair, setRepair] = useState<Repair | null>(saved.repair ?? null);
+  const [scenarioId, setScenarioId] = useState(saved.scenarioId),
+    [page, setPage] = useState(saved.page),
+    [statuses, setStatuses] = useState<Statuses>(saved.statuses ?? {}),
+    [severity, setSeverity] = useState(saved.severity ?? 0),
+    [budget, setBudget] = useState(saved.budget ?? 300),
     [selected, setSelected] = useState("r12"),
     [node, setNode] = useState("n2"),
     [destination, setDestination] = useState("n11"),
     [routeOn, setRouteOn] = useState(false),
-    [incidents, setIncidents] = useState<Incident[]>([]),
+    [incidents, setIncidents] = useState<Incident[]>(saved.incidents ?? []),
     [note, setNote] = useState(""),
     [evidence, setEvidence] = useState(""),
     [verification, setVerification] = useState<"unverified" | "corroborated">(
       "unverified",
     ),
-    [demo, setDemo] = useState<number | null>(null),
-    [optimized, setOptimized] = useState(false),
+    [demo, setDemo] = useState<number | null>(saved.demo ?? null),
+    [optimized, setOptimized] = useState(saved.optimized ?? false),
     [notice, setNotice] = useState("");
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(""), 4000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+  useEffect(() => {
+    const state: Session = {
+      scenarioId,
+      page,
+      statuses,
+      severity,
+      budget,
+      incidents,
+      demo,
+      optimized,
+      repair,
+    };
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      setNotice("Browser storage unavailable · changes may be lost on reload");
+    }
+    const url = new URL(location.href);
+    if (page === "Overview") url.searchParams.delete("view");
+    else url.searchParams.set("view", page.toLowerCase().split(" ")[0]);
+    if (scenarioId === "louisiana" && page === "Overview")
+      url.searchParams.delete("scenario");
+    else url.searchParams.set("scenario", scenarioId);
+    history.replaceState(null, "", url);
+  }, [
+    scenarioId,
+    page,
+    statuses,
+    severity,
+    budget,
+    incidents,
+    demo,
+    optimized,
+    repair,
+  ]);
   const s = scenarios.find((s) => s.id === scenarioId)!;
   const nepal = s.id === "nepal";
   function money(n: number) {
@@ -97,11 +180,18 @@ export default function App() {
     uncertain = s.roads.filter((r) => statuses[r.id] === "uncertain");
   const path = shortestPath(s, statuses, node, destination);
   const impact = stepState(s, 2).statuses;
-  const impactMetrics = analyze(s, impact);
-  const demoPlan = optimize(s, impact, 300);
-  const repaired = analyze(s, stepState(s, 6, demoPlan.best.ids).statuses);
+  const impactMetrics = analyze(s, repair?.before ?? impact);
+  const [invalid, setInvalid] = useState<string | null>(null);
+  const guidedBudget = demo === null ? 300 : (repair?.budget ?? budget);
+  const demoPlan = optimize(s, impact, guidedBudget);
+
   const recovered = demo !== null && demo >= 6;
   function reset() {
+    setInvalid(null);
+    setNote("");
+    setEvidence("");
+    setVerification("unverified");
+    setRepair(null);
     const v = initialState();
     setStatuses(v.statuses);
     setSeverity(v.severity);
@@ -121,10 +211,16 @@ export default function App() {
       setNote("");
       setEvidence("");
     }
+    setInvalid(null);
+    setRepair(
+      step >= 6
+        ? { before: impact, ids: demoPlan.best.ids, budget: guidedBudget }
+        : null,
+    );
     const v = stepState(s, step, demoPlan.best.ids);
     setStatuses(v.statuses);
     setSeverity(v.severity);
-    setBudget(v.budget);
+    setBudget(guidedBudget - (step >= 6 ? demoPlan.best.cost : 0));
     setDemo(step);
     setOptimized(step === 5);
     setRouteOn(false);
@@ -140,7 +236,9 @@ export default function App() {
     setNotice("");
   }
   function updateStatus(state: Status) {
-    if (demo !== null && demo >= 5) setDemo(null);
+    setInvalid(null);
+    setDemo(null);
+    setRepair(null);
     setStatuses({ ...statuses, [selected]: state });
     setOptimized(false);
     setNotice(`${road.name}: ${state}`);
@@ -150,6 +248,7 @@ export default function App() {
     setIncidents([
       {
         id: Date.now(),
+        actor: "Exercise planner",
         road: selected,
         note: note.trim(),
         evidence: evidence.trim() || "No evidence supplied",
@@ -160,7 +259,7 @@ export default function App() {
     ]);
     setNote("");
     setEvidence("");
-    setNotice("Simulated incident recorded in this session");
+    setNotice("Simulated incident recorded");
   }
   function apply(ids: string[]) {
     const cost = ids.reduce(
@@ -168,6 +267,8 @@ export default function App() {
       0,
     );
     if (cost > budget) return;
+    setDemo(null);
+    setRepair({ before: statuses, ids, budget });
     setBudget((b) => b - cost);
     setStatuses((current) => {
       const next = { ...current };
@@ -179,6 +280,22 @@ export default function App() {
       `Applied ${ids.length} planning repairs; service access recalculated`,
     );
   }
+  const [printed, setPrinted] = useState("");
+  useEffect(() => {
+    function prepare() {
+      setPrinted(new Date().toLocaleString());
+    }
+    window.addEventListener("beforeprint", prepare);
+    return () => window.removeEventListener("beforeprint", prepare);
+  }, []);
+  const result = useMemo(
+    () => (repair ? optimize(s, repair.before, repair.budget) : plan),
+    [s, repair, plan],
+  );
+  const ids = repair?.ids ?? plan.best.ids;
+  const repairs = s.roads.filter((r) => ids.includes(r.id));
+  const cost = repairs.reduce((n, r) => n + r.cost, 0);
+  const total = repair?.budget ?? budget;
   function exportReport() {
     const blob = new Blob(
       [
@@ -190,7 +307,13 @@ export default function App() {
             metrics,
             incidents,
             budget,
-            planningResult: plan.best,
+            generatedAt: new Date().toISOString(),
+            severity,
+            budgetUnit: "thousands USD",
+            planningResult: repair ? { ids, cost, metrics } : plan.best,
+            planStatus: repair ? "applied" : "proposed",
+            originalBudget: total,
+            baseline: result.baseline,
           },
           null,
           2,
@@ -204,10 +327,47 @@ export default function App() {
     a.download = "setu-planning-report.json";
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice("Report download started · setu-planning-report.json");
+    setNotice("Report download started · JSON export complete");
   }
   return (
     <div className="app-shell">
+      <article className="print-report">
+        <h1>SETU · {s.name}</h1>
+        <p>Exercise report · {printed || new Date().toLocaleString()}</p>
+        <h2>{repair ? "Applied repairs" : "Proposed repairs"}</h2>
+        <p>
+          Access {result.base.coverage}% →{" "}
+          {(repair ? metrics : plan.best.metrics).coverage}% ·{" "}
+          {(repair ? metrics : plan.best.metrics).served} of 10 communities with
+          both services
+        </p>
+        <p>
+          {money(cost)} of {money(total)} · {money(total - cost)} remaining
+        </p>
+        {repairs.length
+          ? repairs.map((r) => (
+              <p key={r.id}>
+                {r.name} · {money(r.cost)}
+              </p>
+            ))
+          : "No repairs selected"}
+        <p>
+          Severity-first comparison · +{result.baseline.reconnected} communities
+          · {money(result.baseline.cost)} · {result.baseline.metrics.coverage}%
+          access
+        </p>
+        <h2>Assumptions</h2>
+        <p>
+          {s.provenance} Access requires routes to medical care and shelter.
+          Closed and uncertain connections are excluded.{" "}
+          {nepal ? "Illustrative conversion of 140 NPR per USD." : ""}
+        </p>
+        {incidents.map((i) => (
+          <p key={i.id}>
+            {new Date(i.id).toLocaleString()} · {i.actor} · {i.road} · {i.note}
+          </p>
+        ))}
+      </article>
       <aside className="sidebar">
         <a
           className="brand"
@@ -267,7 +427,7 @@ export default function App() {
             University
           </div>
           <div className="prototype">
-            <a href="/demo?public-demo=1">Operations sandbox</a> · EXERCISE
+            <a href="/demo?sandbox=public">Operations sandbox</a> · EXERCISE
           </div>
         </div>
       </aside>
@@ -295,6 +455,10 @@ export default function App() {
               value={scenarioId}
               onChange={(e) => {
                 setScenarioId(e.target.value);
+                setNode("n2");
+                setDestination("n11");
+                setSelected("r12");
+                setPage("Overview");
                 reset();
               }}
             >
@@ -338,7 +502,9 @@ export default function App() {
               </h1>
               <p>
                 {page === "Overview"
-                  ? "SETU helps parish emergency planners decide which infrastructure repairs reconnect communities to medical care and shelter fastest when floods cut them off."
+                  ? nepal
+                    ? "SETU helps Melamchi Valley planners prioritize repairs that restore access to medical care and shelter during monsoon floods."
+                    : "SETU helps parish emergency planners decide which infrastructure repairs reconnect communities to medical care and shelter fastest when floods cut them off."
                   : page === "Anticipate"
                     ? "Explore simulated flood exposure across the shared infrastructure network."
                     : page === "Respond"
@@ -384,15 +550,19 @@ export default function App() {
                     ? "Monsoon flooding cuts five valley links."
                     : nepal && demo === 3
                       ? "Check which settlements can reach both services."
-                      : nepal && demo === 4
-                        ? `The repair budget is ${money(300)}.`
+                      : demo === 4
+                        ? `The repair budget is ${money(guidedBudget)}. Costs and populations are illustrative.`
                         : stepCopy[demo]}
                 </p>
                 {recovered && (
                   <p>
-                    {money(300)} budget · {money(budget)} unspent.{" "}
-                    {closed.length} connections still closed, but every
-                    community is reconnected to medical care and shelter.
+                    {money(guidedBudget)} budget · {money(budget)} unspent.{" "}
+                    {closed.length} connections still closed
+                    {metrics.served === 10
+                      ? ", but every community is reconnected to medical care and shelter."
+                      : ". " +
+                        (10 - metrics.served) +
+                        " communities still lack access to both services."}
                   </p>
                 )}
                 <div className="step-dots">
@@ -403,7 +573,9 @@ export default function App() {
                       className={
                         i === demo ? "current" : i < demo ? "done" : ""
                       }
-                      disabled={i >= 6 && !recovered}
+                      disabled={
+                        (invalid !== null && i >= 5) || (i >= 6 && !recovered)
+                      }
                       onClick={() => goStep(i)}
                     />
                   ))}
@@ -420,6 +592,10 @@ export default function App() {
                 </button>
                 <button
                   className="primary"
+                  disabled={
+                    invalid !== null ||
+                    (demo === 5 && !demoPlan.best.ids.length)
+                  }
                   onClick={() => (demo === 7 ? reset() : goStep(demo + 1))}
                 >
                   {demo === 5
@@ -478,7 +654,7 @@ export default function App() {
                 </p>
               </article>
               <p>
-                <a href="/demo?public-demo=1">Open operations sandbox</a> ·{" "}
+                <a href="/demo?sandbox=public">Open operations sandbox</a> ·{" "}
                 <a href="/operations">Private operations</a>
               </p>
               <div className="about-grid">
@@ -548,6 +724,20 @@ export default function App() {
                         </span>
                       </span>
                     </div>
+                    <button
+                      className="text-button"
+                      onClick={() => {
+                        setPrinted(new Date().toLocaleString());
+                        requestAnimationFrame(() => {
+                          window.print();
+                          setNotice(
+                            "Printable report generated · use Save as PDF in Print",
+                          );
+                        });
+                      }}
+                    >
+                      Print / PDF
+                    </button>
                     <button className="text-button" onClick={exportReport}>
                       Export report <Download size={14} />
                     </button>
@@ -609,14 +799,13 @@ export default function App() {
                       );
                     })}
                   </div>
-                  {(page === "Overview" || page === "Recover") && (
+                  {repair && (page === "Overview" || page === "Recover") && (
                     <section className="chart-panel">
                       <div className="section-heading">
                         <div>
                           <h2>Recovery impact</h2>
                           <span>
-                            Guided-scenario preview · residents with both
-                            services
+                            Calculated results · residents with both services
                           </span>
                         </div>
                         <span className="small-badge">CALCULATED</span>
@@ -635,8 +824,8 @@ export default function App() {
                                 residents: impactMetrics.servedPopulation,
                               },
                               {
-                                name: "Optimized",
-                                residents: repaired.servedPopulation,
+                                name: "After repairs",
+                                residents: metrics.servedPopulation,
                               },
                             ]}
                             margin={{ top: 12, right: 20, left: 0, bottom: 0 }}
@@ -820,6 +1009,7 @@ export default function App() {
                               exposed.map((id) => [id, "closed" as const]),
                             ),
                           );
+                          setRepair(null);
                           setPage("Respond");
                           setOptimized(false);
                         }}
@@ -963,9 +1153,11 @@ export default function App() {
                       </button>
                       {routeOn && (
                         <p className="route-result">
-                          {Number.isFinite(path.minutes)
-                            ? `${path.minutes} simulated min · ${path.roads.length} links highlighted`
-                            : "No confirmed route. The destination is unreachable."}
+                          {node === destination
+                            ? "Already at the selected facility · 0 min, no travel needed."
+                            : Number.isFinite(path.minutes)
+                              ? `${path.minutes} simulated min · ${path.roads.length} links highlighted`
+                              : "No confirmed route. Closed or uncertain links prevent access in this scenario."}
                         </p>
                       )}
                       <div className="divider" />
@@ -1021,6 +1213,11 @@ export default function App() {
                           </strong>
                           <p>{i.note}</p>
                           <small>
+                            <time dateTime={new Date(i.id).toISOString()}>
+                              {new Date(i.id).toLocaleString()}
+                            </time>{" "}
+                            · {i.actor}
+                            <br />
                             {i.verification} · {i.status}
                             <br />
                             {i.evidence}
@@ -1050,29 +1247,42 @@ export default function App() {
                           type="number"
                           min="0"
                           max="10000"
-                          value={recovered ? 300 : budget}
+                          required
+                          aria-invalid={invalid !== null}
+                          value={invalid ?? (recovered ? guidedBudget : budget)}
                           readOnly={demo !== null && demo >= 5}
                           onChange={(e) => {
-                            setBudget(
-                              Math.max(
-                                0,
-                                Math.min(10000, Number(e.target.value) || 0),
-                              ),
-                            );
+                            if (!e.target.validity.valid) {
+                              setInvalid(e.target.value);
+                            } else {
+                              setInvalid(null);
+                              setRepair(null);
+                              setBudget(e.target.valueAsNumber);
+                            }
                             setOptimized(false);
                           }}
                         />
                         <span>k USD</span>
                       </div>
+                      {invalid !== null && (
+                        <p role="alert" style={{ color: "var(--danger)" }}>
+                          Enter a whole number from 0 to 10,000. Budget remains{" "}
+                          {money(budget)}.
+                        </p>
+                      )}
                       <div className="budget-presets">
                         {[150, 300, 500].map((n) => (
                           <button
                             disabled={demo !== null && demo >= 5}
                             className={
-                              (recovered ? 300 : budget) === n ? "selected" : ""
+                              (recovered ? guidedBudget : budget) === n
+                                ? "selected"
+                                : ""
                             }
                             key={n}
                             onClick={() => {
+                              setInvalid(null);
+                              setRepair(null);
                               setBudget(n);
                               setOptimized(false);
                             }}
@@ -1083,7 +1293,9 @@ export default function App() {
                       </div>
                       <button
                         className="primary full"
-                        disabled={recovered || !closed.length}
+                        disabled={
+                          invalid !== null || recovered || !closed.length
+                        }
                         onClick={() => setOptimized(true)}
                       >
                         <Sparkles size={16} /> Optimize restoration
@@ -1119,7 +1331,10 @@ export default function App() {
                             </div>
                           </div>
                           {plan.best.ids.length === 0 ? (
-                            <p>No affordable repairs improve the objective.</p>
+                            <p>
+                              No affordable repair improves access. Choose a
+                              larger budget in Resource constraints.
+                            </p>
                           ) : (
                             plan.best.ids.map((id, i) => (
                               <div className="repair-row" key={id}>
@@ -1175,7 +1390,10 @@ export default function App() {
                                   </div>
                                   <small>
                                     {money(result.cost)} · {result.ids.length}{" "}
-                                    repairs · {result.metrics.coverage}% access
+                                    {result.ids.length === 1
+                                      ? "repair"
+                                      : "repairs"}{" "}
+                                    · {result.metrics.coverage}% access
                                   </small>
                                 </div>
                               );
@@ -1209,7 +1427,9 @@ export default function App() {
                               className="icon-button"
                               aria-label={`Apply repair ${r.name}`}
                               disabled={
-                                (demo !== null && demo >= 5) || r.cost > budget
+                                (demo !== null && demo >= 5) ||
+                                invalid !== null ||
+                                r.cost > budget
                               }
                               onClick={() => apply([r.id])}
                             >

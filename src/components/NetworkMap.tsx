@@ -180,7 +180,8 @@ export default function NetworkMap({
                 x2={b[0]}
                 y2={b[1]}
                 stroke="transparent"
-                strokeWidth="22"
+                strokeWidth="28"
+                vectorEffect="non-scaling-stroke"
               />
               {r.bridge && (
                 <g
@@ -240,7 +241,10 @@ export default function NetworkMap({
               <circle
                 cx={n.xy[0]}
                 cy={n.xy[1]}
-                r="18"
+                r="26"
+                stroke="transparent"
+                strokeWidth="18"
+                vectorEffect="non-scaling-stroke"
                 fill={color}
                 opacity=".07"
               />
