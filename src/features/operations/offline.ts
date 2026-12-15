@@ -97,9 +97,7 @@ export async function synchronize(
 export async function synchronizeOutbox(
   s: Scope,
   force: boolean,
-  send: (
-    item: Entry,
-  ) => PromiseLike<{
+  send: (item: Entry) => PromiseLike<{
     data: unknown;
     error: { message: string } | null;
     status: number;
